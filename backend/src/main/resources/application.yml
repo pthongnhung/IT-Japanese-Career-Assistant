@@ -70,6 +70,10 @@ springdoc:
 app:
   cors:
     allowed-origins: ${CORS_ALLOWED_ORIGINS:http://localhost:5173}
+  api:
+    preferences:
+      # Tắt mặc định cho đến khi T029 hoàn thiện lớp xác thực JWT (không mở công khai API cần đăng nhập).
+      enabled: false
   seed:
     demo:
       # Mặc định TẮT ở cấu hình chung (production an toàn tuyệt đối).

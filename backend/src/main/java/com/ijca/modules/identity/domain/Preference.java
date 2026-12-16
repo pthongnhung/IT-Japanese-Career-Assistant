@@ -97,6 +97,10 @@ public class Preference {
         return rev;
     }
 
+    public String toEtag() {
+        return "\"v" + rev + "\"";
+    }
+
     public Instant getCreatedAt() {
         return createdAt;
     }

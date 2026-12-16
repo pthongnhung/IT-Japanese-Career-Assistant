@@ -35,9 +35,12 @@ class CandidateNoSeedTest extends PostgresContainerSupport {
     @Test
     void migrationSucceedsFromEmptyDatabaseAndDoesNotLoadDemoSeedWhenDisabled() {
         MigrationInfo[] applied = flyway.info().applied();
-        assertThat(applied).hasSize(1);
+        assertThat(applied).hasSizeGreaterThanOrEqualTo(2);
+        assertThat(flyway.info().pending()).isEmpty();
         assertThat(applied[0].getVersion().getVersion()).isEqualTo("1");
         assertThat(applied[0].getScript()).isEqualTo("V1__init_identity_and_career_schema.sql");
+        assertThat(applied[1].getVersion().getVersion()).isEqualTo("2");
+        assertThat(applied[1].getScript()).isEqualTo("V2__add_idempotency_record_table.sql");
 
         assertThat(seederProvider.getIfAvailable()).isNull();
 
@@ -47,6 +50,7 @@ class CandidateNoSeedTest extends PostgresContainerSupport {
         assertThat(countRows("profile_version")).isZero();
         assertThat(countRows("profile_project")).isZero();
         assertThat(countRows("profile_fact")).isZero();
+        assertThat(countRows("idempotency_record")).isZero();
     }
 
     private Integer countRows(String table) {

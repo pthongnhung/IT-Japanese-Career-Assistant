@@ -2,7 +2,7 @@
 
 Ứng dụng web song ngữ **Việt – Nhật** hỗ trợ ứng viên IT chuẩn bị hồ sơ ứng tuyển: đối chiếu mô tả công việc (JD), biên soạn & rà soát CV, luyện phỏng vấn, soạn thư tuyển dụng và theo dõi đơn ứng tuyển.
 
-> **Trạng thái hiện tại:** Đã hoàn thành và nghiệm thu **T001** (khởi tạo dự án & kết nối), **T002** (Database 6 bảng, Flyway `V1`, seed 2 ứng viên mẫu tách biệt), **T003A** (Springdoc OpenAPI 3.1 / Swagger UI cho local, validate `openapi.yaml`, ArchUnit kiểm tra 8 module, GitHub Actions CI) và **T003B** (Design System **Pine Teal & Warm Stone** trên Google Stitch gồm màn hình Desktop `b696de555d1842088b05b1c1a003505e` & Mobile `6afbb687d0c04386921c4c1aced32664`, giao diện React + Tailwind song ngữ Việt – Nhật responsive toàn diện đã kiểm thử Playwright 19/19 PASS trên 8 kích thước Mobile/Tablet/Desktop). Sẵn sàng cho **T004** khi có yêu cầu.
+> **Trạng thái hiện tại:** Đã hoàn thành và nghiệm thu **T001** (khởi tạo dự án & kết nối), **T002** (Database 6 bảng, Flyway `V1`, seed 2 ứng viên mẫu tách biệt), **T003A** (Springdoc OpenAPI 3.1 / Swagger UI cho local, validate `openapi.yaml`, ArchUnit kiểm tra 8 module, GitHub Actions CI), **T003B** (Design System **Pine Teal & Warm Stone** trên Google Stitch gồm màn hình Desktop `b696de555d1842088b05b1c1a003505e` & Mobile `6afbb687d0c04386921c4c1aced32664`, giao diện React + Tailwind song ngữ Việt – Nhật responsive toàn diện đã kiểm thử Playwright 19/19 PASS) và đang hoàn thiện **T004A** trên nhánh `feature/T004-preferences` (Backend quản lý 4 tùy chọn ngôn ngữ & múi giờ độc lập `GET`/`PUT /api/v1/me/preferences`, Flyway `V2` bảng `idempotency_record`, ETag `If-Match`/`If-None-Match`, 36/36 Backend test PASS; chờ lớp JWT Authentication ở T029 và giao diện biểu mẫu ở T004B).
 
 ---
 
