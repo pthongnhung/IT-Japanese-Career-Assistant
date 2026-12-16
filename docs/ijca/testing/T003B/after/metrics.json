@@ -1,0 +1,2234 @@
+{
+  "generatedAt": "2026-12-16T05:49:48.676Z",
+  "viewportRuns": [
+    {
+      "group": "mobile",
+      "viewport": "360x800",
+      "width": 360,
+      "height": 800,
+      "lang": "vi",
+      "screenshot": "docs/ijca/testing/T003B/after/screenshots/mobile-360x800-vi.png",
+      "expandedScreenshot": "docs/ijca/testing/T003B/after/screenshots/mobile-360x800-vi-json-open.png",
+      "overflowOverride": {
+        "before": {
+          "htmlOverflowX": "visible",
+          "bodyOverflowX": "visible"
+        },
+        "after": {
+          "htmlOverflowX": "visible",
+          "bodyOverflowX": "visible"
+        }
+      },
+      "collapsedMetrics": {
+        "viewportWidth": 360,
+        "viewportHeight": 800,
+        "docScrollWidth": 360,
+        "docClientWidth": 360,
+        "bodyScrollWidth": 360,
+        "bodyClientWidth": 360,
+        "hasHorizontalOverflow": false,
+        "maxElementRight": 360,
+        "overflowingElements": [],
+        "clippedTexts": [],
+        "overlaps": [],
+        "header": {
+          "height": 57,
+          "brandText": "IT Japanese Career Assistant",
+          "brandScrollWidth": 169,
+          "brandClientWidth": 169,
+          "brandTruncated": false,
+          "langButtonsHeights": [
+            44,
+            44
+          ],
+          "langButtonsWidths": [
+            44,
+            56
+          ]
+        },
+        "recheckButtonHeight": 44,
+        "overallStripHeight": 95,
+        "serviceRows": [
+          {
+            "index": 1,
+            "name": "",
+            "rowHeight": 118,
+            "techPaddingLeftPx": 0,
+            "techText": "http://localhost:8081",
+            "techWidthPx": 294,
+            "techWordBreak": "normal",
+            "badgeRightPx": 327,
+            "badgeTopOffsetFromRowPx": 14,
+            "techLineCountEstimate": 1
+          },
+          {
+            "index": 2,
+            "name": "",
+            "rowHeight": 99,
+            "techPaddingLeftPx": 0,
+            "techText": "HTTP 200 OK · 51 ms · Actuator Health: UP",
+            "techWidthPx": 294,
+            "techWordBreak": "normal",
+            "badgeRightPx": 327,
+            "badgeTopOffsetFromRowPx": 14,
+            "techLineCountEstimate": 1
+          },
+          {
+            "index": 3,
+            "name": "",
+            "rowHeight": 98,
+            "techPaddingLeftPx": 0,
+            "techText": "ijca_db · SELECT 1 thành công",
+            "techWidthPx": 294,
+            "techWordBreak": "normal",
+            "badgeRightPx": 327,
+            "badgeTopOffsetFromRowPx": 14,
+            "techLineCountEstimate": 1
+          }
+        ],
+        "accordionHeader": {
+          "buttonHeight": 102,
+          "toggleWrappedToNewLine": false,
+          "toggleBottomOffsetFromTitleTop": 2
+        },
+        "expandedPanelMetrics": null,
+        "collapsedFitsAboveTheFold": false,
+        "contentBottomPx": 821
+      },
+      "expandedMetrics": {
+        "docScrollWidth": 360,
+        "docClientWidth": 360,
+        "hasHorizontalOverflow": false,
+        "maxElementRight": 360,
+        "overflowingElements": [],
+        "clippedTexts": [],
+        "overlaps": [],
+        "expandedPanelMetrics": {
+          "panelCount": 2,
+          "stackedVertically": true,
+          "sideBySide": false,
+          "panelWidths": [
+            294,
+            294
+          ],
+          "preMetrics": [
+            {
+              "scrollWidth": 518,
+              "clientWidth": 292,
+              "scrollsInternally": true,
+              "rectRight": 326
+            },
+            {
+              "scrollWidth": 482,
+              "clientWidth": 292,
+              "scrollsInternally": true,
+              "rectRight": 326
+            }
+          ]
+        }
+      },
+      "copyJson": {
+        "buttonChangedToCopied": true,
+        "clipboardValidJson": true,
+        "clipboardHasStatusUp": true
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "apiResponseCount": 6,
+      "api200All": true
+    },
+    {
+      "group": "mobile",
+      "viewport": "360x800",
+      "width": 360,
+      "height": 800,
+      "lang": "ja",
+      "screenshot": "docs/ijca/testing/T003B/after/screenshots/mobile-360x800-ja.png",
+      "expandedScreenshot": "docs/ijca/testing/T003B/after/screenshots/mobile-360x800-ja-json-open.png",
+      "overflowOverride": {
+        "before": {
+          "htmlOverflowX": "visible",
+          "bodyOverflowX": "visible"
+        },
+        "after": {
+          "htmlOverflowX": "visible",
+          "bodyOverflowX": "visible"
+        }
+      },
+      "collapsedMetrics": {
+        "viewportWidth": 360,
+        "viewportHeight": 800,
+        "docScrollWidth": 360,
+        "docClientWidth": 360,
+        "bodyScrollWidth": 360,
+        "bodyClientWidth": 360,
+        "hasHorizontalOverflow": false,
+        "maxElementRight": 360,
+        "overflowingElements": [],
+        "clippedTexts": [],
+        "overlaps": [],
+        "header": {
+          "height": 57,
+          "brandText": "IT Japanese Career Assistant",
+          "brandScrollWidth": 182,
+          "brandClientWidth": 182,
+          "brandTruncated": false,
+          "langButtonsHeights": [
+            44,
+            44
+          ],
+          "langButtonsWidths": [
+            44,
+            56
+          ]
+        },
+        "recheckButtonHeight": 44,
+        "overallStripHeight": 94,
+        "serviceRows": [
+          {
+            "index": 1,
+            "name": "",
+            "rowHeight": 118,
+            "techPaddingLeftPx": 0,
+            "techText": "http://localhost:8081",
+            "techWidthPx": 294,
+            "techWordBreak": "normal",
+            "badgeRightPx": 327,
+            "badgeTopOffsetFromRowPx": 14,
+            "techLineCountEstimate": 1
+          },
+          {
+            "index": 2,
+            "name": "",
+            "rowHeight": 118,
+            "techPaddingLeftPx": 0,
+            "techText": "HTTP 200 OK · 47 ms · Actuator Health: UP",
+            "techWidthPx": 294,
+            "techWordBreak": "normal",
+            "badgeRightPx": 327,
+            "badgeTopOffsetFromRowPx": 14,
+            "techLineCountEstimate": 2
+          },
+          {
+            "index": 3,
+            "name": "",
+            "rowHeight": 98,
+            "techPaddingLeftPx": 0,
+            "techText": "ijca_db · SELECT 1 正常",
+            "techWidthPx": 294,
+            "techWordBreak": "normal",
+            "badgeRightPx": 327,
+            "badgeTopOffsetFromRowPx": 14,
+            "techLineCountEstimate": 1
+          }
+        ],
+        "accordionHeader": {
+          "buttonHeight": 102,
+          "toggleWrappedToNewLine": false,
+          "toggleBottomOffsetFromTitleTop": 2
+        },
+        "expandedPanelMetrics": null,
+        "collapsedFitsAboveTheFold": false,
+        "contentBottomPx": 839
+      },
+      "expandedMetrics": {
+        "docScrollWidth": 360,
+        "docClientWidth": 360,
+        "hasHorizontalOverflow": false,
+        "maxElementRight": 360,
+        "overflowingElements": [],
+        "clippedTexts": [],
+        "overlaps": [],
+        "expandedPanelMetrics": {
+          "panelCount": 2,
+          "stackedVertically": true,
+          "sideBySide": false,
+          "panelWidths": [
+            294,
+            294
+          ],
+          "preMetrics": [
+            {
+              "scrollWidth": 518,
+              "clientWidth": 292,
+              "scrollsInternally": true,
+              "rectRight": 326
+            },
+            {
+              "scrollWidth": 482,
+              "clientWidth": 292,
+              "scrollsInternally": true,
+              "rectRight": 326
+            }
+          ]
+        }
+      },
+      "copyJson": {
+        "buttonChangedToCopied": true,
+        "clipboardValidJson": true,
+        "clipboardHasStatusUp": true
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "apiResponseCount": 6,
+      "api200All": true
+    },
+    {
+      "group": "mobile",
+      "viewport": "390x844",
+      "width": 390,
+      "height": 844,
+      "lang": "vi",
+      "screenshot": "docs/ijca/testing/T003B/after/screenshots/mobile-390x844-vi.png",
+      "expandedScreenshot": "docs/ijca/testing/T003B/after/screenshots/mobile-390x844-vi-json-open.png",
+      "overflowOverride": {
+        "before": {
+          "htmlOverflowX": "visible",
+          "bodyOverflowX": "visible"
+        },
+        "after": {
+          "htmlOverflowX": "visible",
+          "bodyOverflowX": "visible"
+        }
+      },
+      "collapsedMetrics": {
+        "viewportWidth": 390,
+        "viewportHeight": 844,
+        "docScrollWidth": 390,
+        "docClientWidth": 390,
+        "bodyScrollWidth": 390,
+        "bodyClientWidth": 390,
+        "hasHorizontalOverflow": false,
+        "maxElementRight": 390,
+        "overflowingElements": [],
+        "clippedTexts": [],
+        "overlaps": [],
+        "header": {
+          "height": 57,
+          "brandText": "IT Japanese Career Assistant",
+          "brandScrollWidth": 194,
+          "brandClientWidth": 194,
+          "brandTruncated": false,
+          "langButtonsHeights": [
+            44,
+            44
+          ],
+          "langButtonsWidths": [
+            44,
+            56
+          ]
+        },
+        "recheckButtonHeight": 44,
+        "overallStripHeight": 94,
+        "serviceRows": [
+          {
+            "index": 1,
+            "name": "",
+            "rowHeight": 99,
+            "techPaddingLeftPx": 0,
+            "techText": "http://localhost:8081",
+            "techWidthPx": 324,
+            "techWordBreak": "normal",
+            "badgeRightPx": 357,
+            "badgeTopOffsetFromRowPx": 14,
+            "techLineCountEstimate": 1
+          },
+          {
+            "index": 2,
+            "name": "",
+            "rowHeight": 99,
+            "techPaddingLeftPx": 0,
+            "techText": "HTTP 200 OK · 42 ms · Actuator Health: UP",
+            "techWidthPx": 324,
+            "techWordBreak": "normal",
+            "badgeRightPx": 357,
+            "badgeTopOffsetFromRowPx": 14,
+            "techLineCountEstimate": 1
+          },
+          {
+            "index": 3,
+            "name": "",
+            "rowHeight": 98,
+            "techPaddingLeftPx": 0,
+            "techText": "ijca_db · SELECT 1 thành công",
+            "techWidthPx": 324,
+            "techWordBreak": "normal",
+            "badgeRightPx": 357,
+            "badgeTopOffsetFromRowPx": 14,
+            "techLineCountEstimate": 1
+          }
+        ],
+        "accordionHeader": {
+          "buttonHeight": 102,
+          "toggleWrappedToNewLine": false,
+          "toggleBottomOffsetFromTitleTop": 2
+        },
+        "expandedPanelMetrics": null,
+        "collapsedFitsAboveTheFold": true,
+        "contentBottomPx": 800
+      },
+      "expandedMetrics": {
+        "docScrollWidth": 390,
+        "docClientWidth": 390,
+        "hasHorizontalOverflow": false,
+        "maxElementRight": 390,
+        "overflowingElements": [],
+        "clippedTexts": [],
+        "overlaps": [],
+        "expandedPanelMetrics": {
+          "panelCount": 2,
+          "stackedVertically": true,
+          "sideBySide": false,
+          "panelWidths": [
+            324,
+            324
+          ],
+          "preMetrics": [
+            {
+              "scrollWidth": 518,
+              "clientWidth": 322,
+              "scrollsInternally": true,
+              "rectRight": 356
+            },
+            {
+              "scrollWidth": 482,
+              "clientWidth": 322,
+              "scrollsInternally": true,
+              "rectRight": 356
+            }
+          ]
+        }
+      },
+      "copyJson": {
+        "buttonChangedToCopied": true,
+        "clipboardValidJson": true,
+        "clipboardHasStatusUp": true
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "apiResponseCount": 6,
+      "api200All": true
+    },
+    {
+      "group": "mobile",
+      "viewport": "390x844",
+      "width": 390,
+      "height": 844,
+      "lang": "ja",
+      "screenshot": "docs/ijca/testing/T003B/after/screenshots/mobile-390x844-ja.png",
+      "expandedScreenshot": "docs/ijca/testing/T003B/after/screenshots/mobile-390x844-ja-json-open.png",
+      "overflowOverride": {
+        "before": {
+          "htmlOverflowX": "visible",
+          "bodyOverflowX": "visible"
+        },
+        "after": {
+          "htmlOverflowX": "visible",
+          "bodyOverflowX": "visible"
+        }
+      },
+      "collapsedMetrics": {
+        "viewportWidth": 390,
+        "viewportHeight": 844,
+        "docScrollWidth": 390,
+        "docClientWidth": 390,
+        "bodyScrollWidth": 390,
+        "bodyClientWidth": 390,
+        "hasHorizontalOverflow": false,
+        "maxElementRight": 390,
+        "overflowingElements": [],
+        "clippedTexts": [],
+        "overlaps": [],
+        "header": {
+          "height": 57,
+          "brandText": "IT Japanese Career Assistant",
+          "brandScrollWidth": 194,
+          "brandClientWidth": 194,
+          "brandTruncated": false,
+          "langButtonsHeights": [
+            44,
+            44
+          ],
+          "langButtonsWidths": [
+            44,
+            56
+          ]
+        },
+        "recheckButtonHeight": 44,
+        "overallStripHeight": 94,
+        "serviceRows": [
+          {
+            "index": 1,
+            "name": "",
+            "rowHeight": 99,
+            "techPaddingLeftPx": 0,
+            "techText": "http://localhost:8081",
+            "techWidthPx": 324,
+            "techWordBreak": "normal",
+            "badgeRightPx": 357,
+            "badgeTopOffsetFromRowPx": 14,
+            "techLineCountEstimate": 1
+          },
+          {
+            "index": 2,
+            "name": "",
+            "rowHeight": 99,
+            "techPaddingLeftPx": 0,
+            "techText": "HTTP 200 OK · 143 ms · Actuator Health: UP",
+            "techWidthPx": 324,
+            "techWordBreak": "normal",
+            "badgeRightPx": 357,
+            "badgeTopOffsetFromRowPx": 14,
+            "techLineCountEstimate": 1
+          },
+          {
+            "index": 3,
+            "name": "",
+            "rowHeight": 98,
+            "techPaddingLeftPx": 0,
+            "techText": "ijca_db · SELECT 1 正常",
+            "techWidthPx": 324,
+            "techWordBreak": "normal",
+            "badgeRightPx": 357,
+            "badgeTopOffsetFromRowPx": 14,
+            "techLineCountEstimate": 1
+          }
+        ],
+        "accordionHeader": {
+          "buttonHeight": 102,
+          "toggleWrappedToNewLine": false,
+          "toggleBottomOffsetFromTitleTop": 2
+        },
+        "expandedPanelMetrics": null,
+        "collapsedFitsAboveTheFold": true,
+        "contentBottomPx": 800
+      },
+      "expandedMetrics": {
+        "docScrollWidth": 390,
+        "docClientWidth": 390,
+        "hasHorizontalOverflow": false,
+        "maxElementRight": 390,
+        "overflowingElements": [],
+        "clippedTexts": [],
+        "overlaps": [],
+        "expandedPanelMetrics": {
+          "panelCount": 2,
+          "stackedVertically": true,
+          "sideBySide": false,
+          "panelWidths": [
+            324,
+            324
+          ],
+          "preMetrics": [
+            {
+              "scrollWidth": 518,
+              "clientWidth": 322,
+              "scrollsInternally": true,
+              "rectRight": 356
+            },
+            {
+              "scrollWidth": 482,
+              "clientWidth": 322,
+              "scrollsInternally": true,
+              "rectRight": 356
+            }
+          ]
+        }
+      },
+      "copyJson": {
+        "buttonChangedToCopied": true,
+        "clipboardValidJson": true,
+        "clipboardHasStatusUp": true
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "apiResponseCount": 6,
+      "api200All": true
+    },
+    {
+      "group": "mobile",
+      "viewport": "430x932",
+      "width": 430,
+      "height": 932,
+      "lang": "vi",
+      "screenshot": "docs/ijca/testing/T003B/after/screenshots/mobile-430x932-vi.png",
+      "expandedScreenshot": null,
+      "overflowOverride": {
+        "before": {
+          "htmlOverflowX": "visible",
+          "bodyOverflowX": "visible"
+        },
+        "after": {
+          "htmlOverflowX": "visible",
+          "bodyOverflowX": "visible"
+        }
+      },
+      "collapsedMetrics": {
+        "viewportWidth": 430,
+        "viewportHeight": 932,
+        "docScrollWidth": 430,
+        "docClientWidth": 430,
+        "bodyScrollWidth": 430,
+        "bodyClientWidth": 430,
+        "hasHorizontalOverflow": false,
+        "maxElementRight": 430,
+        "overflowingElements": [],
+        "clippedTexts": [],
+        "overlaps": [],
+        "header": {
+          "height": 57,
+          "brandText": "IT Japanese Career Assistant",
+          "brandScrollWidth": 194,
+          "brandClientWidth": 194,
+          "brandTruncated": false,
+          "langButtonsHeights": [
+            44,
+            44
+          ],
+          "langButtonsWidths": [
+            44,
+            56
+          ]
+        },
+        "recheckButtonHeight": 44,
+        "overallStripHeight": 94,
+        "serviceRows": [
+          {
+            "index": 1,
+            "name": "",
+            "rowHeight": 99,
+            "techPaddingLeftPx": 0,
+            "techText": "http://localhost:8081",
+            "techWidthPx": 364,
+            "techWordBreak": "normal",
+            "badgeRightPx": 397,
+            "badgeTopOffsetFromRowPx": 14,
+            "techLineCountEstimate": 1
+          },
+          {
+            "index": 2,
+            "name": "",
+            "rowHeight": 99,
+            "techPaddingLeftPx": 0,
+            "techText": "HTTP 200 OK · 112 ms · Actuator Health: UP",
+            "techWidthPx": 364,
+            "techWordBreak": "normal",
+            "badgeRightPx": 397,
+            "badgeTopOffsetFromRowPx": 14,
+            "techLineCountEstimate": 1
+          },
+          {
+            "index": 3,
+            "name": "",
+            "rowHeight": 98,
+            "techPaddingLeftPx": 0,
+            "techText": "ijca_db · SELECT 1 thành công",
+            "techWidthPx": 364,
+            "techWordBreak": "normal",
+            "badgeRightPx": 397,
+            "badgeTopOffsetFromRowPx": 14,
+            "techLineCountEstimate": 1
+          }
+        ],
+        "accordionHeader": {
+          "buttonHeight": 102,
+          "toggleWrappedToNewLine": false,
+          "toggleBottomOffsetFromTitleTop": 2
+        },
+        "expandedPanelMetrics": null,
+        "collapsedFitsAboveTheFold": true,
+        "contentBottomPx": 800
+      },
+      "expandedMetrics": {
+        "docScrollWidth": 430,
+        "docClientWidth": 430,
+        "hasHorizontalOverflow": false,
+        "maxElementRight": 430,
+        "overflowingElements": [],
+        "clippedTexts": [],
+        "overlaps": [],
+        "expandedPanelMetrics": {
+          "panelCount": 2,
+          "stackedVertically": true,
+          "sideBySide": false,
+          "panelWidths": [
+            364,
+            364
+          ],
+          "preMetrics": [
+            {
+              "scrollWidth": 518,
+              "clientWidth": 362,
+              "scrollsInternally": true,
+              "rectRight": 396
+            },
+            {
+              "scrollWidth": 482,
+              "clientWidth": 362,
+              "scrollsInternally": true,
+              "rectRight": 396
+            }
+          ]
+        }
+      },
+      "copyJson": {
+        "buttonChangedToCopied": true,
+        "clipboardValidJson": true,
+        "clipboardHasStatusUp": true
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "apiResponseCount": 6,
+      "api200All": true
+    },
+    {
+      "group": "mobile",
+      "viewport": "430x932",
+      "width": 430,
+      "height": 932,
+      "lang": "ja",
+      "screenshot": "docs/ijca/testing/T003B/after/screenshots/mobile-430x932-ja.png",
+      "expandedScreenshot": null,
+      "overflowOverride": {
+        "before": {
+          "htmlOverflowX": "visible",
+          "bodyOverflowX": "visible"
+        },
+        "after": {
+          "htmlOverflowX": "visible",
+          "bodyOverflowX": "visible"
+        }
+      },
+      "collapsedMetrics": {
+        "viewportWidth": 430,
+        "viewportHeight": 932,
+        "docScrollWidth": 430,
+        "docClientWidth": 430,
+        "bodyScrollWidth": 430,
+        "bodyClientWidth": 430,
+        "hasHorizontalOverflow": false,
+        "maxElementRight": 430,
+        "overflowingElements": [],
+        "clippedTexts": [],
+        "overlaps": [],
+        "header": {
+          "height": 57,
+          "brandText": "IT Japanese Career Assistant",
+          "brandScrollWidth": 194,
+          "brandClientWidth": 194,
+          "brandTruncated": false,
+          "langButtonsHeights": [
+            44,
+            44
+          ],
+          "langButtonsWidths": [
+            44,
+            56
+          ]
+        },
+        "recheckButtonHeight": 44,
+        "overallStripHeight": 94,
+        "serviceRows": [
+          {
+            "index": 1,
+            "name": "",
+            "rowHeight": 99,
+            "techPaddingLeftPx": 0,
+            "techText": "http://localhost:8081",
+            "techWidthPx": 364,
+            "techWordBreak": "normal",
+            "badgeRightPx": 397,
+            "badgeTopOffsetFromRowPx": 14,
+            "techLineCountEstimate": 1
+          },
+          {
+            "index": 2,
+            "name": "",
+            "rowHeight": 99,
+            "techPaddingLeftPx": 0,
+            "techText": "HTTP 200 OK · 55 ms · Actuator Health: UP",
+            "techWidthPx": 364,
+            "techWordBreak": "normal",
+            "badgeRightPx": 397,
+            "badgeTopOffsetFromRowPx": 14,
+            "techLineCountEstimate": 1
+          },
+          {
+            "index": 3,
+            "name": "",
+            "rowHeight": 98,
+            "techPaddingLeftPx": 0,
+            "techText": "ijca_db · SELECT 1 正常",
+            "techWidthPx": 364,
+            "techWordBreak": "normal",
+            "badgeRightPx": 397,
+            "badgeTopOffsetFromRowPx": 14,
+            "techLineCountEstimate": 1
+          }
+        ],
+        "accordionHeader": {
+          "buttonHeight": 102,
+          "toggleWrappedToNewLine": false,
+          "toggleBottomOffsetFromTitleTop": 2
+        },
+        "expandedPanelMetrics": null,
+        "collapsedFitsAboveTheFold": true,
+        "contentBottomPx": 800
+      },
+      "expandedMetrics": {
+        "docScrollWidth": 430,
+        "docClientWidth": 430,
+        "hasHorizontalOverflow": false,
+        "maxElementRight": 430,
+        "overflowingElements": [],
+        "clippedTexts": [],
+        "overlaps": [],
+        "expandedPanelMetrics": {
+          "panelCount": 2,
+          "stackedVertically": true,
+          "sideBySide": false,
+          "panelWidths": [
+            364,
+            364
+          ],
+          "preMetrics": [
+            {
+              "scrollWidth": 518,
+              "clientWidth": 362,
+              "scrollsInternally": true,
+              "rectRight": 396
+            },
+            {
+              "scrollWidth": 482,
+              "clientWidth": 362,
+              "scrollsInternally": true,
+              "rectRight": 396
+            }
+          ]
+        }
+      },
+      "copyJson": {
+        "buttonChangedToCopied": true,
+        "clipboardValidJson": true,
+        "clipboardHasStatusUp": true
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "apiResponseCount": 6,
+      "api200All": true
+    },
+    {
+      "group": "tablet",
+      "viewport": "768x1024",
+      "width": 768,
+      "height": 1024,
+      "lang": "vi",
+      "screenshot": "docs/ijca/testing/T003B/after/screenshots/tablet-768x1024-vi.png",
+      "expandedScreenshot": "docs/ijca/testing/T003B/after/screenshots/tablet-768x1024-vi-json-open.png",
+      "overflowOverride": {
+        "before": {
+          "htmlOverflowX": "visible",
+          "bodyOverflowX": "visible"
+        },
+        "after": {
+          "htmlOverflowX": "visible",
+          "bodyOverflowX": "visible"
+        }
+      },
+      "collapsedMetrics": {
+        "viewportWidth": 768,
+        "viewportHeight": 1024,
+        "docScrollWidth": 768,
+        "docClientWidth": 768,
+        "bodyScrollWidth": 768,
+        "bodyClientWidth": 768,
+        "hasHorizontalOverflow": false,
+        "maxElementRight": 768,
+        "overflowingElements": [],
+        "clippedTexts": [],
+        "overlaps": [],
+        "header": {
+          "height": 65,
+          "brandText": "IT Japanese Career Assistant",
+          "brandScrollWidth": 222,
+          "brandClientWidth": 222,
+          "brandTruncated": false,
+          "langButtonsHeights": [
+            29,
+            29
+          ],
+          "langButtonsWidths": [
+            90,
+            63
+          ]
+        },
+        "recheckButtonHeight": 42,
+        "overallStripHeight": 79,
+        "serviceRows": [
+          {
+            "index": 1,
+            "name": "",
+            "rowHeight": 94,
+            "techPaddingLeftPx": 44,
+            "techText": "http://localhost:8081",
+            "techWidthPx": 678,
+            "techWordBreak": "normal",
+            "badgeRightPx": 723,
+            "badgeTopOffsetFromRowPx": 16,
+            "techLineCountEstimate": 1
+          },
+          {
+            "index": 2,
+            "name": "",
+            "rowHeight": 94,
+            "techPaddingLeftPx": 44,
+            "techText": "HTTP 200 OK · 55 ms · Actuator Health: UP",
+            "techWidthPx": 678,
+            "techWordBreak": "normal",
+            "badgeRightPx": 723,
+            "badgeTopOffsetFromRowPx": 16,
+            "techLineCountEstimate": 1
+          },
+          {
+            "index": 3,
+            "name": "",
+            "rowHeight": 93,
+            "techPaddingLeftPx": 44,
+            "techText": "ijca_db · SELECT 1 thành công",
+            "techWidthPx": 678,
+            "techWordBreak": "normal",
+            "badgeRightPx": 723,
+            "badgeTopOffsetFromRowPx": 16,
+            "techLineCountEstimate": 1
+          }
+        ],
+        "accordionHeader": {
+          "buttonHeight": 79,
+          "toggleWrappedToNewLine": false,
+          "toggleBottomOffsetFromTitleTop": 2
+        },
+        "expandedPanelMetrics": null,
+        "collapsedFitsAboveTheFold": true,
+        "contentBottomPx": 730
+      },
+      "expandedMetrics": {
+        "docScrollWidth": 768,
+        "docClientWidth": 768,
+        "hasHorizontalOverflow": false,
+        "maxElementRight": 768,
+        "overflowingElements": [],
+        "clippedTexts": [],
+        "overlaps": [],
+        "expandedPanelMetrics": {
+          "panelCount": 2,
+          "stackedVertically": true,
+          "sideBySide": false,
+          "panelWidths": [
+            678,
+            678
+          ],
+          "preMetrics": [
+            {
+              "scrollWidth": 676,
+              "clientWidth": 676,
+              "scrollsInternally": false,
+              "rectRight": 722
+            },
+            {
+              "scrollWidth": 676,
+              "clientWidth": 676,
+              "scrollsInternally": false,
+              "rectRight": 722
+            }
+          ]
+        }
+      },
+      "copyJson": {
+        "buttonChangedToCopied": true,
+        "clipboardValidJson": true,
+        "clipboardHasStatusUp": true
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "apiResponseCount": 6,
+      "api200All": true
+    },
+    {
+      "group": "tablet",
+      "viewport": "768x1024",
+      "width": 768,
+      "height": 1024,
+      "lang": "ja",
+      "screenshot": "docs/ijca/testing/T003B/after/screenshots/tablet-768x1024-ja.png",
+      "expandedScreenshot": "docs/ijca/testing/T003B/after/screenshots/tablet-768x1024-ja-json-open.png",
+      "overflowOverride": {
+        "before": {
+          "htmlOverflowX": "visible",
+          "bodyOverflowX": "visible"
+        },
+        "after": {
+          "htmlOverflowX": "visible",
+          "bodyOverflowX": "visible"
+        }
+      },
+      "collapsedMetrics": {
+        "viewportWidth": 768,
+        "viewportHeight": 1024,
+        "docScrollWidth": 768,
+        "docClientWidth": 768,
+        "bodyScrollWidth": 768,
+        "bodyClientWidth": 768,
+        "hasHorizontalOverflow": false,
+        "maxElementRight": 768,
+        "overflowingElements": [],
+        "clippedTexts": [],
+        "overlaps": [],
+        "header": {
+          "height": 65,
+          "brandText": "IT Japanese Career Assistant",
+          "brandScrollWidth": 222,
+          "brandClientWidth": 222,
+          "brandTruncated": false,
+          "langButtonsHeights": [
+            29,
+            29
+          ],
+          "langButtonsWidths": [
+            90,
+            63
+          ]
+        },
+        "recheckButtonHeight": 42,
+        "overallStripHeight": 79,
+        "serviceRows": [
+          {
+            "index": 1,
+            "name": "",
+            "rowHeight": 94,
+            "techPaddingLeftPx": 44,
+            "techText": "http://localhost:8081",
+            "techWidthPx": 678,
+            "techWordBreak": "normal",
+            "badgeRightPx": 723,
+            "badgeTopOffsetFromRowPx": 16,
+            "techLineCountEstimate": 1
+          },
+          {
+            "index": 2,
+            "name": "",
+            "rowHeight": 94,
+            "techPaddingLeftPx": 44,
+            "techText": "HTTP 200 OK · 34 ms · Actuator Health: UP",
+            "techWidthPx": 678,
+            "techWordBreak": "normal",
+            "badgeRightPx": 723,
+            "badgeTopOffsetFromRowPx": 16,
+            "techLineCountEstimate": 1
+          },
+          {
+            "index": 3,
+            "name": "",
+            "rowHeight": 93,
+            "techPaddingLeftPx": 44,
+            "techText": "ijca_db · SELECT 1 正常",
+            "techWidthPx": 678,
+            "techWordBreak": "normal",
+            "badgeRightPx": 723,
+            "badgeTopOffsetFromRowPx": 16,
+            "techLineCountEstimate": 1
+          }
+        ],
+        "accordionHeader": {
+          "buttonHeight": 79,
+          "toggleWrappedToNewLine": false,
+          "toggleBottomOffsetFromTitleTop": 2
+        },
+        "expandedPanelMetrics": null,
+        "collapsedFitsAboveTheFold": true,
+        "contentBottomPx": 730
+      },
+      "expandedMetrics": {
+        "docScrollWidth": 768,
+        "docClientWidth": 768,
+        "hasHorizontalOverflow": false,
+        "maxElementRight": 768,
+        "overflowingElements": [],
+        "clippedTexts": [],
+        "overlaps": [],
+        "expandedPanelMetrics": {
+          "panelCount": 2,
+          "stackedVertically": true,
+          "sideBySide": false,
+          "panelWidths": [
+            678,
+            678
+          ],
+          "preMetrics": [
+            {
+              "scrollWidth": 676,
+              "clientWidth": 676,
+              "scrollsInternally": false,
+              "rectRight": 722
+            },
+            {
+              "scrollWidth": 676,
+              "clientWidth": 676,
+              "scrollsInternally": false,
+              "rectRight": 722
+            }
+          ]
+        }
+      },
+      "copyJson": {
+        "buttonChangedToCopied": true,
+        "clipboardValidJson": true,
+        "clipboardHasStatusUp": true
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "apiResponseCount": 6,
+      "api200All": true
+    },
+    {
+      "group": "desktop",
+      "viewport": "1280x620",
+      "width": 1280,
+      "height": 620,
+      "lang": "vi",
+      "screenshot": "docs/ijca/testing/T003B/after/screenshots/desktop-1280x620-vi.png",
+      "expandedScreenshot": null,
+      "overflowOverride": {
+        "before": {
+          "htmlOverflowX": "visible",
+          "bodyOverflowX": "visible"
+        },
+        "after": {
+          "htmlOverflowX": "visible",
+          "bodyOverflowX": "visible"
+        }
+      },
+      "collapsedMetrics": {
+        "viewportWidth": 1280,
+        "viewportHeight": 620,
+        "docScrollWidth": 1280,
+        "docClientWidth": 1280,
+        "bodyScrollWidth": 1280,
+        "bodyClientWidth": 1280,
+        "hasHorizontalOverflow": false,
+        "maxElementRight": 1280,
+        "overflowingElements": [],
+        "clippedTexts": [],
+        "overlaps": [],
+        "header": {
+          "height": 65,
+          "brandText": "IT Japanese Career Assistant",
+          "brandScrollWidth": 222,
+          "brandClientWidth": 222,
+          "brandTruncated": false,
+          "langButtonsHeights": [
+            29,
+            29
+          ],
+          "langButtonsWidths": [
+            90,
+            63
+          ]
+        },
+        "recheckButtonHeight": 42,
+        "overallStripHeight": 51,
+        "serviceRows": [
+          {
+            "index": 1,
+            "name": "",
+            "rowHeight": 65,
+            "techPaddingLeftPx": 0,
+            "techText": "http://localhost:8081",
+            "techWidthPx": 164,
+            "techWordBreak": "normal",
+            "badgeRightPx": 1155,
+            "badgeTopOffsetFromRowPx": 20,
+            "techLineCountEstimate": 1
+          },
+          {
+            "index": 2,
+            "name": "",
+            "rowHeight": 65,
+            "techPaddingLeftPx": 0,
+            "techText": "HTTP 200 OK · 35 ms · Actuator Health: UP",
+            "techWidthPx": 320,
+            "techWordBreak": "normal",
+            "badgeRightPx": 1155,
+            "badgeTopOffsetFromRowPx": 20,
+            "techLineCountEstimate": 1
+          },
+          {
+            "index": 3,
+            "name": "",
+            "rowHeight": 64,
+            "techPaddingLeftPx": 0,
+            "techText": "ijca_db · SELECT 1 thành công",
+            "techWidthPx": 226,
+            "techWordBreak": "normal",
+            "badgeRightPx": 1155,
+            "badgeTopOffsetFromRowPx": 20,
+            "techLineCountEstimate": 1
+          }
+        ],
+        "accordionHeader": {
+          "buttonHeight": 50,
+          "toggleWrappedToNewLine": false,
+          "toggleBottomOffsetFromTitleTop": 2
+        },
+        "expandedPanelMetrics": null,
+        "collapsedFitsAboveTheFold": true,
+        "contentBottomPx": 565
+      },
+      "expandedMetrics": {
+        "docScrollWidth": 1280,
+        "docClientWidth": 1280,
+        "hasHorizontalOverflow": false,
+        "maxElementRight": 1280,
+        "overflowingElements": [],
+        "clippedTexts": [],
+        "overlaps": [],
+        "expandedPanelMetrics": {
+          "panelCount": 2,
+          "stackedVertically": false,
+          "sideBySide": true,
+          "panelWidths": [
+            507,
+            507
+          ],
+          "preMetrics": [
+            {
+              "scrollWidth": 558,
+              "clientWidth": 505,
+              "scrollsInternally": true,
+              "rectRight": 631
+            },
+            {
+              "scrollWidth": 519,
+              "clientWidth": 505,
+              "scrollsInternally": true,
+              "rectRight": 1154
+            }
+          ]
+        }
+      },
+      "copyJson": {
+        "buttonChangedToCopied": true,
+        "clipboardValidJson": true,
+        "clipboardHasStatusUp": true
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "apiResponseCount": 6,
+      "api200All": true
+    },
+    {
+      "group": "desktop",
+      "viewport": "1280x620",
+      "width": 1280,
+      "height": 620,
+      "lang": "ja",
+      "screenshot": "docs/ijca/testing/T003B/after/screenshots/desktop-1280x620-ja.png",
+      "expandedScreenshot": null,
+      "overflowOverride": {
+        "before": {
+          "htmlOverflowX": "visible",
+          "bodyOverflowX": "visible"
+        },
+        "after": {
+          "htmlOverflowX": "visible",
+          "bodyOverflowX": "visible"
+        }
+      },
+      "collapsedMetrics": {
+        "viewportWidth": 1280,
+        "viewportHeight": 620,
+        "docScrollWidth": 1280,
+        "docClientWidth": 1280,
+        "bodyScrollWidth": 1280,
+        "bodyClientWidth": 1280,
+        "hasHorizontalOverflow": false,
+        "maxElementRight": 1280,
+        "overflowingElements": [],
+        "clippedTexts": [],
+        "overlaps": [],
+        "header": {
+          "height": 65,
+          "brandText": "IT Japanese Career Assistant",
+          "brandScrollWidth": 222,
+          "brandClientWidth": 222,
+          "brandTruncated": false,
+          "langButtonsHeights": [
+            29,
+            29
+          ],
+          "langButtonsWidths": [
+            90,
+            63
+          ]
+        },
+        "recheckButtonHeight": 42,
+        "overallStripHeight": 51,
+        "serviceRows": [
+          {
+            "index": 1,
+            "name": "",
+            "rowHeight": 65,
+            "techPaddingLeftPx": 0,
+            "techText": "http://localhost:8081",
+            "techWidthPx": 164,
+            "techWordBreak": "normal",
+            "badgeRightPx": 1155,
+            "badgeTopOffsetFromRowPx": 20,
+            "techLineCountEstimate": 1
+          },
+          {
+            "index": 2,
+            "name": "",
+            "rowHeight": 65,
+            "techPaddingLeftPx": 0,
+            "techText": "HTTP 200 OK · 89 ms · Actuator Health: UP",
+            "techWidthPx": 320,
+            "techWordBreak": "normal",
+            "badgeRightPx": 1155,
+            "badgeTopOffsetFromRowPx": 20,
+            "techLineCountEstimate": 1
+          },
+          {
+            "index": 3,
+            "name": "",
+            "rowHeight": 64,
+            "techPaddingLeftPx": 0,
+            "techText": "ijca_db · SELECT 1 正常",
+            "techWidthPx": 176,
+            "techWordBreak": "normal",
+            "badgeRightPx": 1155,
+            "badgeTopOffsetFromRowPx": 20,
+            "techLineCountEstimate": 1
+          }
+        ],
+        "accordionHeader": {
+          "buttonHeight": 50,
+          "toggleWrappedToNewLine": false,
+          "toggleBottomOffsetFromTitleTop": 2
+        },
+        "expandedPanelMetrics": null,
+        "collapsedFitsAboveTheFold": true,
+        "contentBottomPx": 565
+      },
+      "expandedMetrics": {
+        "docScrollWidth": 1280,
+        "docClientWidth": 1280,
+        "hasHorizontalOverflow": false,
+        "maxElementRight": 1280,
+        "overflowingElements": [],
+        "clippedTexts": [],
+        "overlaps": [],
+        "expandedPanelMetrics": {
+          "panelCount": 2,
+          "stackedVertically": false,
+          "sideBySide": true,
+          "panelWidths": [
+            507,
+            507
+          ],
+          "preMetrics": [
+            {
+              "scrollWidth": 558,
+              "clientWidth": 505,
+              "scrollsInternally": true,
+              "rectRight": 631
+            },
+            {
+              "scrollWidth": 519,
+              "clientWidth": 505,
+              "scrollsInternally": true,
+              "rectRight": 1154
+            }
+          ]
+        }
+      },
+      "copyJson": {
+        "buttonChangedToCopied": true,
+        "clipboardValidJson": true,
+        "clipboardHasStatusUp": true
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "apiResponseCount": 6,
+      "api200All": true
+    },
+    {
+      "group": "desktop",
+      "viewport": "1366x650",
+      "width": 1366,
+      "height": 650,
+      "lang": "vi",
+      "screenshot": "docs/ijca/testing/T003B/after/screenshots/desktop-1366x650-vi.png",
+      "expandedScreenshot": "docs/ijca/testing/T003B/after/screenshots/desktop-1366x650-vi-json-open.png",
+      "overflowOverride": {
+        "before": {
+          "htmlOverflowX": "visible",
+          "bodyOverflowX": "visible"
+        },
+        "after": {
+          "htmlOverflowX": "visible",
+          "bodyOverflowX": "visible"
+        }
+      },
+      "collapsedMetrics": {
+        "viewportWidth": 1366,
+        "viewportHeight": 650,
+        "docScrollWidth": 1366,
+        "docClientWidth": 1366,
+        "bodyScrollWidth": 1366,
+        "bodyClientWidth": 1366,
+        "hasHorizontalOverflow": false,
+        "maxElementRight": 1366,
+        "overflowingElements": [],
+        "clippedTexts": [],
+        "overlaps": [],
+        "header": {
+          "height": 65,
+          "brandText": "IT Japanese Career Assistant",
+          "brandScrollWidth": 222,
+          "brandClientWidth": 222,
+          "brandTruncated": false,
+          "langButtonsHeights": [
+            29,
+            29
+          ],
+          "langButtonsWidths": [
+            90,
+            63
+          ]
+        },
+        "recheckButtonHeight": 42,
+        "overallStripHeight": 51,
+        "serviceRows": [
+          {
+            "index": 1,
+            "name": "",
+            "rowHeight": 65,
+            "techPaddingLeftPx": 0,
+            "techText": "http://localhost:8081",
+            "techWidthPx": 164,
+            "techWordBreak": "normal",
+            "badgeRightPx": 1198,
+            "badgeTopOffsetFromRowPx": 20,
+            "techLineCountEstimate": 1
+          },
+          {
+            "index": 2,
+            "name": "",
+            "rowHeight": 65,
+            "techPaddingLeftPx": 0,
+            "techText": "HTTP 200 OK · 37 ms · Actuator Health: UP",
+            "techWidthPx": 320,
+            "techWordBreak": "normal",
+            "badgeRightPx": 1198,
+            "badgeTopOffsetFromRowPx": 20,
+            "techLineCountEstimate": 1
+          },
+          {
+            "index": 3,
+            "name": "",
+            "rowHeight": 64,
+            "techPaddingLeftPx": 0,
+            "techText": "ijca_db · SELECT 1 thành công",
+            "techWidthPx": 226,
+            "techWordBreak": "normal",
+            "badgeRightPx": 1198,
+            "badgeTopOffsetFromRowPx": 20,
+            "techLineCountEstimate": 1
+          }
+        ],
+        "accordionHeader": {
+          "buttonHeight": 50,
+          "toggleWrappedToNewLine": false,
+          "toggleBottomOffsetFromTitleTop": 2
+        },
+        "expandedPanelMetrics": null,
+        "collapsedFitsAboveTheFold": true,
+        "contentBottomPx": 565
+      },
+      "expandedMetrics": {
+        "docScrollWidth": 1366,
+        "docClientWidth": 1366,
+        "hasHorizontalOverflow": false,
+        "maxElementRight": 1366,
+        "overflowingElements": [],
+        "clippedTexts": [],
+        "overlaps": [],
+        "expandedPanelMetrics": {
+          "panelCount": 2,
+          "stackedVertically": false,
+          "sideBySide": true,
+          "panelWidths": [
+            507,
+            507
+          ],
+          "preMetrics": [
+            {
+              "scrollWidth": 558,
+              "clientWidth": 505,
+              "scrollsInternally": true,
+              "rectRight": 674
+            },
+            {
+              "scrollWidth": 519,
+              "clientWidth": 505,
+              "scrollsInternally": true,
+              "rectRight": 1197
+            }
+          ]
+        }
+      },
+      "copyJson": {
+        "buttonChangedToCopied": true,
+        "clipboardValidJson": true,
+        "clipboardHasStatusUp": true
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "apiResponseCount": 6,
+      "api200All": true
+    },
+    {
+      "group": "desktop",
+      "viewport": "1366x650",
+      "width": 1366,
+      "height": 650,
+      "lang": "ja",
+      "screenshot": "docs/ijca/testing/T003B/after/screenshots/desktop-1366x650-ja.png",
+      "expandedScreenshot": "docs/ijca/testing/T003B/after/screenshots/desktop-1366x650-ja-json-open.png",
+      "overflowOverride": {
+        "before": {
+          "htmlOverflowX": "visible",
+          "bodyOverflowX": "visible"
+        },
+        "after": {
+          "htmlOverflowX": "visible",
+          "bodyOverflowX": "visible"
+        }
+      },
+      "collapsedMetrics": {
+        "viewportWidth": 1366,
+        "viewportHeight": 650,
+        "docScrollWidth": 1366,
+        "docClientWidth": 1366,
+        "bodyScrollWidth": 1366,
+        "bodyClientWidth": 1366,
+        "hasHorizontalOverflow": false,
+        "maxElementRight": 1366,
+        "overflowingElements": [],
+        "clippedTexts": [],
+        "overlaps": [],
+        "header": {
+          "height": 65,
+          "brandText": "IT Japanese Career Assistant",
+          "brandScrollWidth": 222,
+          "brandClientWidth": 222,
+          "brandTruncated": false,
+          "langButtonsHeights": [
+            29,
+            29
+          ],
+          "langButtonsWidths": [
+            90,
+            63
+          ]
+        },
+        "recheckButtonHeight": 42,
+        "overallStripHeight": 51,
+        "serviceRows": [
+          {
+            "index": 1,
+            "name": "",
+            "rowHeight": 65,
+            "techPaddingLeftPx": 0,
+            "techText": "http://localhost:8081",
+            "techWidthPx": 164,
+            "techWordBreak": "normal",
+            "badgeRightPx": 1198,
+            "badgeTopOffsetFromRowPx": 20,
+            "techLineCountEstimate": 1
+          },
+          {
+            "index": 2,
+            "name": "",
+            "rowHeight": 65,
+            "techPaddingLeftPx": 0,
+            "techText": "HTTP 200 OK · 47 ms · Actuator Health: UP",
+            "techWidthPx": 320,
+            "techWordBreak": "normal",
+            "badgeRightPx": 1198,
+            "badgeTopOffsetFromRowPx": 20,
+            "techLineCountEstimate": 1
+          },
+          {
+            "index": 3,
+            "name": "",
+            "rowHeight": 64,
+            "techPaddingLeftPx": 0,
+            "techText": "ijca_db · SELECT 1 正常",
+            "techWidthPx": 176,
+            "techWordBreak": "normal",
+            "badgeRightPx": 1198,
+            "badgeTopOffsetFromRowPx": 20,
+            "techLineCountEstimate": 1
+          }
+        ],
+        "accordionHeader": {
+          "buttonHeight": 50,
+          "toggleWrappedToNewLine": false,
+          "toggleBottomOffsetFromTitleTop": 2
+        },
+        "expandedPanelMetrics": null,
+        "collapsedFitsAboveTheFold": true,
+        "contentBottomPx": 565
+      },
+      "expandedMetrics": {
+        "docScrollWidth": 1366,
+        "docClientWidth": 1366,
+        "hasHorizontalOverflow": false,
+        "maxElementRight": 1366,
+        "overflowingElements": [],
+        "clippedTexts": [],
+        "overlaps": [],
+        "expandedPanelMetrics": {
+          "panelCount": 2,
+          "stackedVertically": false,
+          "sideBySide": true,
+          "panelWidths": [
+            507,
+            507
+          ],
+          "preMetrics": [
+            {
+              "scrollWidth": 558,
+              "clientWidth": 505,
+              "scrollsInternally": true,
+              "rectRight": 674
+            },
+            {
+              "scrollWidth": 519,
+              "clientWidth": 505,
+              "scrollsInternally": true,
+              "rectRight": 1197
+            }
+          ]
+        }
+      },
+      "copyJson": {
+        "buttonChangedToCopied": true,
+        "clipboardValidJson": true,
+        "clipboardHasStatusUp": true
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "apiResponseCount": 6,
+      "api200All": true
+    },
+    {
+      "group": "desktop",
+      "viewport": "1536x730",
+      "width": 1536,
+      "height": 730,
+      "lang": "vi",
+      "screenshot": "docs/ijca/testing/T003B/after/screenshots/desktop-1536x730-vi.png",
+      "expandedScreenshot": null,
+      "overflowOverride": {
+        "before": {
+          "htmlOverflowX": "visible",
+          "bodyOverflowX": "visible"
+        },
+        "after": {
+          "htmlOverflowX": "visible",
+          "bodyOverflowX": "visible"
+        }
+      },
+      "collapsedMetrics": {
+        "viewportWidth": 1536,
+        "viewportHeight": 730,
+        "docScrollWidth": 1536,
+        "docClientWidth": 1536,
+        "bodyScrollWidth": 1536,
+        "bodyClientWidth": 1536,
+        "hasHorizontalOverflow": false,
+        "maxElementRight": 1536,
+        "overflowingElements": [],
+        "clippedTexts": [],
+        "overlaps": [],
+        "header": {
+          "height": 65,
+          "brandText": "IT Japanese Career Assistant",
+          "brandScrollWidth": 222,
+          "brandClientWidth": 222,
+          "brandTruncated": false,
+          "langButtonsHeights": [
+            29,
+            29
+          ],
+          "langButtonsWidths": [
+            90,
+            63
+          ]
+        },
+        "recheckButtonHeight": 42,
+        "overallStripHeight": 51,
+        "serviceRows": [
+          {
+            "index": 1,
+            "name": "",
+            "rowHeight": 65,
+            "techPaddingLeftPx": 0,
+            "techText": "http://localhost:8081",
+            "techWidthPx": 164,
+            "techWordBreak": "normal",
+            "badgeRightPx": 1283,
+            "badgeTopOffsetFromRowPx": 20,
+            "techLineCountEstimate": 1
+          },
+          {
+            "index": 2,
+            "name": "",
+            "rowHeight": 65,
+            "techPaddingLeftPx": 0,
+            "techText": "HTTP 200 OK · 40 ms · Actuator Health: UP",
+            "techWidthPx": 320,
+            "techWordBreak": "normal",
+            "badgeRightPx": 1283,
+            "badgeTopOffsetFromRowPx": 20,
+            "techLineCountEstimate": 1
+          },
+          {
+            "index": 3,
+            "name": "",
+            "rowHeight": 64,
+            "techPaddingLeftPx": 0,
+            "techText": "ijca_db · SELECT 1 thành công",
+            "techWidthPx": 226,
+            "techWordBreak": "normal",
+            "badgeRightPx": 1283,
+            "badgeTopOffsetFromRowPx": 20,
+            "techLineCountEstimate": 1
+          }
+        ],
+        "accordionHeader": {
+          "buttonHeight": 50,
+          "toggleWrappedToNewLine": false,
+          "toggleBottomOffsetFromTitleTop": 2
+        },
+        "expandedPanelMetrics": null,
+        "collapsedFitsAboveTheFold": true,
+        "contentBottomPx": 565
+      },
+      "expandedMetrics": {
+        "docScrollWidth": 1536,
+        "docClientWidth": 1536,
+        "hasHorizontalOverflow": false,
+        "maxElementRight": 1536,
+        "overflowingElements": [],
+        "clippedTexts": [],
+        "overlaps": [],
+        "expandedPanelMetrics": {
+          "panelCount": 2,
+          "stackedVertically": false,
+          "sideBySide": true,
+          "panelWidths": [
+            507,
+            507
+          ],
+          "preMetrics": [
+            {
+              "scrollWidth": 558,
+              "clientWidth": 505,
+              "scrollsInternally": true,
+              "rectRight": 759
+            },
+            {
+              "scrollWidth": 519,
+              "clientWidth": 505,
+              "scrollsInternally": true,
+              "rectRight": 1282
+            }
+          ]
+        }
+      },
+      "copyJson": {
+        "buttonChangedToCopied": true,
+        "clipboardValidJson": true,
+        "clipboardHasStatusUp": true
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "apiResponseCount": 6,
+      "api200All": true
+    },
+    {
+      "group": "desktop",
+      "viewport": "1536x730",
+      "width": 1536,
+      "height": 730,
+      "lang": "ja",
+      "screenshot": "docs/ijca/testing/T003B/after/screenshots/desktop-1536x730-ja.png",
+      "expandedScreenshot": null,
+      "overflowOverride": {
+        "before": {
+          "htmlOverflowX": "visible",
+          "bodyOverflowX": "visible"
+        },
+        "after": {
+          "htmlOverflowX": "visible",
+          "bodyOverflowX": "visible"
+        }
+      },
+      "collapsedMetrics": {
+        "viewportWidth": 1536,
+        "viewportHeight": 730,
+        "docScrollWidth": 1536,
+        "docClientWidth": 1536,
+        "bodyScrollWidth": 1536,
+        "bodyClientWidth": 1536,
+        "hasHorizontalOverflow": false,
+        "maxElementRight": 1536,
+        "overflowingElements": [],
+        "clippedTexts": [],
+        "overlaps": [],
+        "header": {
+          "height": 65,
+          "brandText": "IT Japanese Career Assistant",
+          "brandScrollWidth": 222,
+          "brandClientWidth": 222,
+          "brandTruncated": false,
+          "langButtonsHeights": [
+            29,
+            29
+          ],
+          "langButtonsWidths": [
+            90,
+            63
+          ]
+        },
+        "recheckButtonHeight": 42,
+        "overallStripHeight": 51,
+        "serviceRows": [
+          {
+            "index": 1,
+            "name": "",
+            "rowHeight": 65,
+            "techPaddingLeftPx": 0,
+            "techText": "http://localhost:8081",
+            "techWidthPx": 164,
+            "techWordBreak": "normal",
+            "badgeRightPx": 1283,
+            "badgeTopOffsetFromRowPx": 20,
+            "techLineCountEstimate": 1
+          },
+          {
+            "index": 2,
+            "name": "",
+            "rowHeight": 65,
+            "techPaddingLeftPx": 0,
+            "techText": "HTTP 200 OK · 43 ms · Actuator Health: UP",
+            "techWidthPx": 320,
+            "techWordBreak": "normal",
+            "badgeRightPx": 1283,
+            "badgeTopOffsetFromRowPx": 20,
+            "techLineCountEstimate": 1
+          },
+          {
+            "index": 3,
+            "name": "",
+            "rowHeight": 64,
+            "techPaddingLeftPx": 0,
+            "techText": "ijca_db · SELECT 1 正常",
+            "techWidthPx": 176,
+            "techWordBreak": "normal",
+            "badgeRightPx": 1283,
+            "badgeTopOffsetFromRowPx": 20,
+            "techLineCountEstimate": 1
+          }
+        ],
+        "accordionHeader": {
+          "buttonHeight": 50,
+          "toggleWrappedToNewLine": false,
+          "toggleBottomOffsetFromTitleTop": 2
+        },
+        "expandedPanelMetrics": null,
+        "collapsedFitsAboveTheFold": true,
+        "contentBottomPx": 565
+      },
+      "expandedMetrics": {
+        "docScrollWidth": 1536,
+        "docClientWidth": 1536,
+        "hasHorizontalOverflow": false,
+        "maxElementRight": 1536,
+        "overflowingElements": [],
+        "clippedTexts": [],
+        "overlaps": [],
+        "expandedPanelMetrics": {
+          "panelCount": 2,
+          "stackedVertically": false,
+          "sideBySide": true,
+          "panelWidths": [
+            507,
+            507
+          ],
+          "preMetrics": [
+            {
+              "scrollWidth": 558,
+              "clientWidth": 505,
+              "scrollsInternally": true,
+              "rectRight": 759
+            },
+            {
+              "scrollWidth": 519,
+              "clientWidth": 505,
+              "scrollsInternally": true,
+              "rectRight": 1282
+            }
+          ]
+        }
+      },
+      "copyJson": {
+        "buttonChangedToCopied": true,
+        "clipboardValidJson": true,
+        "clipboardHasStatusUp": true
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "apiResponseCount": 6,
+      "api200All": true
+    },
+    {
+      "group": "desktop",
+      "viewport": "1920x1080",
+      "width": 1920,
+      "height": 1080,
+      "lang": "vi",
+      "screenshot": "docs/ijca/testing/T003B/after/screenshots/desktop-1920x1080-vi.png",
+      "expandedScreenshot": null,
+      "overflowOverride": {
+        "before": {
+          "htmlOverflowX": "visible",
+          "bodyOverflowX": "visible"
+        },
+        "after": {
+          "htmlOverflowX": "visible",
+          "bodyOverflowX": "visible"
+        }
+      },
+      "collapsedMetrics": {
+        "viewportWidth": 1920,
+        "viewportHeight": 1080,
+        "docScrollWidth": 1920,
+        "docClientWidth": 1920,
+        "bodyScrollWidth": 1920,
+        "bodyClientWidth": 1920,
+        "hasHorizontalOverflow": false,
+        "maxElementRight": 1920,
+        "overflowingElements": [],
+        "clippedTexts": [],
+        "overlaps": [],
+        "header": {
+          "height": 65,
+          "brandText": "IT Japanese Career Assistant",
+          "brandScrollWidth": 222,
+          "brandClientWidth": 222,
+          "brandTruncated": false,
+          "langButtonsHeights": [
+            29,
+            29
+          ],
+          "langButtonsWidths": [
+            90,
+            63
+          ]
+        },
+        "recheckButtonHeight": 42,
+        "overallStripHeight": 51,
+        "serviceRows": [
+          {
+            "index": 1,
+            "name": "",
+            "rowHeight": 65,
+            "techPaddingLeftPx": 0,
+            "techText": "http://localhost:8081",
+            "techWidthPx": 164,
+            "techWordBreak": "normal",
+            "badgeRightPx": 1475,
+            "badgeTopOffsetFromRowPx": 20,
+            "techLineCountEstimate": 1
+          },
+          {
+            "index": 2,
+            "name": "",
+            "rowHeight": 65,
+            "techPaddingLeftPx": 0,
+            "techText": "HTTP 200 OK · 35 ms · Actuator Health: UP",
+            "techWidthPx": 320,
+            "techWordBreak": "normal",
+            "badgeRightPx": 1475,
+            "badgeTopOffsetFromRowPx": 20,
+            "techLineCountEstimate": 1
+          },
+          {
+            "index": 3,
+            "name": "",
+            "rowHeight": 64,
+            "techPaddingLeftPx": 0,
+            "techText": "ijca_db · SELECT 1 thành công",
+            "techWidthPx": 226,
+            "techWordBreak": "normal",
+            "badgeRightPx": 1475,
+            "badgeTopOffsetFromRowPx": 20,
+            "techLineCountEstimate": 1
+          }
+        ],
+        "accordionHeader": {
+          "buttonHeight": 50,
+          "toggleWrappedToNewLine": false,
+          "toggleBottomOffsetFromTitleTop": 2
+        },
+        "expandedPanelMetrics": null,
+        "collapsedFitsAboveTheFold": true,
+        "contentBottomPx": 565
+      },
+      "expandedMetrics": {
+        "docScrollWidth": 1920,
+        "docClientWidth": 1920,
+        "hasHorizontalOverflow": false,
+        "maxElementRight": 1920,
+        "overflowingElements": [],
+        "clippedTexts": [],
+        "overlaps": [],
+        "expandedPanelMetrics": {
+          "panelCount": 2,
+          "stackedVertically": false,
+          "sideBySide": true,
+          "panelWidths": [
+            507,
+            507
+          ],
+          "preMetrics": [
+            {
+              "scrollWidth": 558,
+              "clientWidth": 505,
+              "scrollsInternally": true,
+              "rectRight": 951
+            },
+            {
+              "scrollWidth": 519,
+              "clientWidth": 505,
+              "scrollsInternally": true,
+              "rectRight": 1474
+            }
+          ]
+        }
+      },
+      "copyJson": {
+        "buttonChangedToCopied": true,
+        "clipboardValidJson": true,
+        "clipboardHasStatusUp": true
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "apiResponseCount": 6,
+      "api200All": true
+    },
+    {
+      "group": "desktop",
+      "viewport": "1920x1080",
+      "width": 1920,
+      "height": 1080,
+      "lang": "ja",
+      "screenshot": "docs/ijca/testing/T003B/after/screenshots/desktop-1920x1080-ja.png",
+      "expandedScreenshot": null,
+      "overflowOverride": {
+        "before": {
+          "htmlOverflowX": "visible",
+          "bodyOverflowX": "visible"
+        },
+        "after": {
+          "htmlOverflowX": "visible",
+          "bodyOverflowX": "visible"
+        }
+      },
+      "collapsedMetrics": {
+        "viewportWidth": 1920,
+        "viewportHeight": 1080,
+        "docScrollWidth": 1920,
+        "docClientWidth": 1920,
+        "bodyScrollWidth": 1920,
+        "bodyClientWidth": 1920,
+        "hasHorizontalOverflow": false,
+        "maxElementRight": 1920,
+        "overflowingElements": [],
+        "clippedTexts": [],
+        "overlaps": [],
+        "header": {
+          "height": 65,
+          "brandText": "IT Japanese Career Assistant",
+          "brandScrollWidth": 222,
+          "brandClientWidth": 222,
+          "brandTruncated": false,
+          "langButtonsHeights": [
+            29,
+            29
+          ],
+          "langButtonsWidths": [
+            90,
+            63
+          ]
+        },
+        "recheckButtonHeight": 42,
+        "overallStripHeight": 51,
+        "serviceRows": [
+          {
+            "index": 1,
+            "name": "",
+            "rowHeight": 65,
+            "techPaddingLeftPx": 0,
+            "techText": "http://localhost:8081",
+            "techWidthPx": 164,
+            "techWordBreak": "normal",
+            "badgeRightPx": 1475,
+            "badgeTopOffsetFromRowPx": 20,
+            "techLineCountEstimate": 1
+          },
+          {
+            "index": 2,
+            "name": "",
+            "rowHeight": 65,
+            "techPaddingLeftPx": 0,
+            "techText": "HTTP 200 OK · 79 ms · Actuator Health: UP",
+            "techWidthPx": 320,
+            "techWordBreak": "normal",
+            "badgeRightPx": 1475,
+            "badgeTopOffsetFromRowPx": 20,
+            "techLineCountEstimate": 1
+          },
+          {
+            "index": 3,
+            "name": "",
+            "rowHeight": 64,
+            "techPaddingLeftPx": 0,
+            "techText": "ijca_db · SELECT 1 正常",
+            "techWidthPx": 176,
+            "techWordBreak": "normal",
+            "badgeRightPx": 1475,
+            "badgeTopOffsetFromRowPx": 20,
+            "techLineCountEstimate": 1
+          }
+        ],
+        "accordionHeader": {
+          "buttonHeight": 50,
+          "toggleWrappedToNewLine": false,
+          "toggleBottomOffsetFromTitleTop": 2
+        },
+        "expandedPanelMetrics": null,
+        "collapsedFitsAboveTheFold": true,
+        "contentBottomPx": 565
+      },
+      "expandedMetrics": {
+        "docScrollWidth": 1920,
+        "docClientWidth": 1920,
+        "hasHorizontalOverflow": false,
+        "maxElementRight": 1920,
+        "overflowingElements": [],
+        "clippedTexts": [],
+        "overlaps": [],
+        "expandedPanelMetrics": {
+          "panelCount": 2,
+          "stackedVertically": false,
+          "sideBySide": true,
+          "panelWidths": [
+            507,
+            507
+          ],
+          "preMetrics": [
+            {
+              "scrollWidth": 558,
+              "clientWidth": 505,
+              "scrollsInternally": true,
+              "rectRight": 951
+            },
+            {
+              "scrollWidth": 519,
+              "clientWidth": 505,
+              "scrollsInternally": true,
+              "rectRight": 1474
+            }
+          ]
+        }
+      },
+      "copyJson": {
+        "buttonChangedToCopied": true,
+        "clipboardValidJson": true,
+        "clipboardHasStatusUp": true
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "apiResponseCount": 6,
+      "api200All": true
+    }
+  ],
+  "stateChecks": [
+    {
+      "scenario": "loading-390x844",
+      "viVerified": true,
+      "jaVerified": true,
+      "hasHorizontalOverflow": false,
+      "screenshots": [
+        "docs/ijca/testing/T003B/after/screenshots/state-loading-390x844-vi.png",
+        "docs/ijca/testing/T003B/after/screenshots/state-loading-390x844-ja.png"
+      ]
+    },
+    {
+      "scenario": "error-backend-390x844",
+      "viVerified": true,
+      "jaVerified": true,
+      "viOverflow": false,
+      "jaOverflow": false,
+      "backendErrorDetailInVi": "Không thể kết nối tới máy chủ Backend",
+      "backendErrorDetailInJa": "Backend サーバーに接続できません",
+      "errorJsonContainsNetworkCode": true,
+      "screenshots": [
+        "docs/ijca/testing/T003B/after/screenshots/state-error-backend-390x844-vi.png",
+        "docs/ijca/testing/T003B/after/screenshots/state-error-backend-390x844-ja.png"
+      ]
+    },
+    {
+      "scenario": "degraded-db-390x844",
+      "viVerified": true,
+      "jaVerified": true,
+      "viOverflow": false,
+      "jaOverflow": false,
+      "screenshots": [
+        "docs/ijca/testing/T003B/after/screenshots/state-degraded-db-390x844-vi.png",
+        "docs/ijca/testing/T003B/after/screenshots/state-degraded-db-390x844-ja.png"
+      ]
+    }
+  ]
+}

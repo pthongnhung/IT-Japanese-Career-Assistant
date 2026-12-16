@@ -1,0 +1,24 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: ijca-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-ijca_db}
+      POSTGRES_USER: ${POSTGRES_USER:-ijca_user}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-ijca_dev_password_change_me}
+      TZ: UTC
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - ijca_postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-ijca_user} -d ${POSTGRES_DB:-ijca_db}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 10s
+
+volumes:
+  ijca_postgres_data:
+    name: ijca_postgres_data

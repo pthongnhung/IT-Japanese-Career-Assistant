@@ -1,0 +1,76 @@
+spring:
+  application:
+    name: it-japanese-career-assistant
+  config:
+    # Tự động nạp file .env ở thư mục gốc dự án hoặc thư mục backend nếu có.
+    # Biến môi trường của hệ điều hành luôn có độ ưu tiên cao hơn file .env.
+    import: optional:file:../.env[.properties],optional:file:.env[.properties]
+  datasource:
+    url: jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5432}/${DB_NAME:ijca_db}
+    username: ${DB_USERNAME:ijca_user}
+    password: ${DB_PASSWORD:ijca_dev_password_change_me}
+    driver-class-name: org.postgresql.Driver
+    hikari:
+      pool-name: ijca-hikari-pool
+      connection-timeout: 5000
+      maximum-pool-size: 10
+      minimum-idle: 2
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+    # Không tự động baseline để đảm bảo kiểm soát chặt lịch sử schema.
+    baseline-on-migrate: false
+    validate-on-migrate: true
+  jpa:
+    # Hibernate chỉ kiểm tra Entity Java khớp schema PostgreSQL (Flyway quản lý DDL).
+    hibernate:
+      ddl-auto: validate
+    # Best practice Backend: tắt Open Session in View để tránh query ngầm ngoài @Transactional.
+    open-in-view: false
+
+server:
+  port: ${SERVER_PORT:8080}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+      cors:
+        allowed-origins: ${CORS_ALLOWED_ORIGINS:http://localhost:5173}
+        allowed-methods: GET,OPTIONS
+        allowed-headers: "*"
+  endpoint:
+    health:
+      show-details: ${ACTUATOR_HEALTH_SHOW_DETAILS:always}
+      probes:
+        enabled: true
+  info:
+    env:
+      enabled: true
+
+info:
+  app:
+    name: IT Japanese Career Assistant
+    architecture: Modular Monolith
+    stage: T003A-OpenAPI-ArchUnit-CI
+
+# Mặc định TẮT Swagger UI và OpenAPI docs ở cấu hình chung (an toàn cho production).
+# Chỉ bật trong profile local (application-local.yml).
+springdoc:
+  api-docs:
+    enabled: false
+    path: /v3/api-docs
+    version: OPENAPI_3_1
+  swagger-ui:
+    enabled: false
+    path: /swagger-ui.html
+  show-actuator: false
+
+app:
+  cors:
+    allowed-origins: ${CORS_ALLOWED_ORIGINS:http://localhost:5173}
+  seed:
+    demo:
+      # Mặc định TẮT ở cấu hình chung (production an toàn tuyệt đối).
+      enabled: false

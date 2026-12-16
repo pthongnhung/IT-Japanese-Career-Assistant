@@ -1,0 +1,55 @@
+{
+  "mucDich": "Dữ liệu giả để nạp thử tại máy từ T002. Đây là ví dụ nghiệp vụ, cần ánh xạ vào mô hình dự án trước khi dùng. Không phải yêu cầu HTTP hoặc bản ghi xác thực.",
+  "ungVien": [
+    {
+      "ownerId": "10000000-0000-4000-8000-000000000001",
+      "email": "demo-a@example.com",
+      "uiLang": "vi",
+      "taskLang": "ja",
+      "feedbackLang": "vi",
+      "zone": "Asia/Ho_Chi_Minh",
+      "target": {
+        "roleCode": "BACKEND",
+        "level": "Intern",
+        "japaneseLevel": "N4",
+        "goal": "Chuẩn bị phỏng vấn Backend Intern bằng tiếng Nhật."
+      },
+      "projects": [
+        {
+          "name": "Lịch mượn sách",
+          "teamSize": 3,
+          "contribution": "Viết REST API mượn và trả sách bằng Java, Spring Boot và PostgreSQL.",
+          "result": null
+        }
+      ]
+    },
+    {
+      "ownerId": "10000000-0000-4000-8000-000000000002",
+      "email": "demo-b@example.com",
+      "uiLang": "ja",
+      "taskLang": "ja",
+      "feedbackLang": "vi",
+      "zone": "Asia/Tokyo",
+      "target": {
+        "roleCode": "FRONTEND",
+        "level": "Intern",
+        "japaneseLevel": "N3",
+        "goal": "Trình bày dự án giao diện bằng tiếng Nhật."
+      },
+      "projects": [
+        {
+          "name": "Trình quản lý sự kiện",
+          "teamSize": 1,
+          "contribution": "Xây dựng biểu mẫu và bộ lọc sự kiện bằng React.",
+          "result": null
+        }
+      ]
+    }
+  ],
+  "jdThuChoT007": "バックエンド開発インターンを募集します。Javaの基礎知識は必須です。Spring Bootを使った開発経験と日本語能力試験N2以上の資格をお持ちの方を歓迎します。",
+  "kiemTra": [
+    "Tài khoản A chỉ có dự án Lịch mượn sách. Tài khoản B chỉ có dự án Trình quản lý sự kiện.",
+    "Với JD mẫu, Java là bắt buộc. Spring Boot và N2 trở lên là ưu tiên.",
+    "Không tự thêm số liệu vào kết quả dự án đang để trống."
+  ]
+}

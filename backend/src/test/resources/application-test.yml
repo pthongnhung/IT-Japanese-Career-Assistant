@@ -1,0 +1,22 @@
+# Profile test: kết nối PostgreSQL 16 thật qua Testcontainers (@ServiceConnection).
+# Mặc định tắt demo seed; từng test cần seed sẽ chủ động bật app.seed.demo.enabled=true.
+spring:
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+    baseline-on-migrate: false
+    validate-on-migrate: true
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+
+management:
+  endpoint:
+    health:
+      show-details: always
+
+app:
+  seed:
+    demo:
+      enabled: false

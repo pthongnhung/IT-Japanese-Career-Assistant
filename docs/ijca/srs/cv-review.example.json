@@ -1,0 +1,30 @@
+{
+  "schemaVersion": "1.0",
+  "taskLang": "ja",
+  "feedbackLang": "vi",
+  "items": [
+    {
+      "kind": "REWRITE",
+      "field": "projects[0].role",
+      "reason": "Nêu rõ phần việc cá nhân trong nhóm ba người.",
+      "proposal": "3人チームで、バックエンドのAPI開発を担当しました。",
+      "evidence": [
+        {
+          "sourceId": "00000000-0000-4000-8000-000000000001",
+          "versionId": "00000000-0000-4000-8000-000000000002",
+          "locator": "projects[0].contribution"
+        }
+      ]
+    },
+    {
+      "kind": "MISSING",
+      "field": "projects[0].result",
+      "reason": "Chưa có kết quả kiểm chứng.",
+      "proposal": "",
+      "evidence": []
+    }
+  ],
+  "questions": [
+    "Bạn có kết quả kiểm thử hoặc số liệu nào cho API này không?"
+  ]
+}

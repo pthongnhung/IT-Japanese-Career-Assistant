@@ -1,0 +1,2028 @@
+[
+  {
+    "business": "BIZ-01",
+    "functional": "FR-AUTH-001",
+    "priority": "P0",
+    "phase": 1,
+    "useCase": "UC-001",
+    "rules": [
+      "BR-001",
+      "BR-002",
+      "BR-011"
+    ],
+    "acceptance": "AC-001",
+    "api": "API-001",
+    "supportingApis": [
+      "AUX-001"
+    ],
+    "test": "TC-001"
+  },
+  {
+    "business": "BIZ-01",
+    "functional": "FR-AUTH-001",
+    "priority": "P0",
+    "phase": 1,
+    "useCase": "UC-001",
+    "rules": [
+      "BR-001",
+      "BR-002",
+      "BR-011"
+    ],
+    "acceptance": "AC-002",
+    "api": "API-001",
+    "supportingApis": [
+      "AUX-001"
+    ],
+    "test": "TC-002"
+  },
+  {
+    "business": "BIZ-01",
+    "functional": "FR-AUTH-002",
+    "priority": "P0",
+    "phase": 1,
+    "useCase": "UC-001",
+    "rules": [
+      "BR-001",
+      "BR-002"
+    ],
+    "acceptance": "AC-003",
+    "api": "API-002",
+    "supportingApis": [],
+    "test": "TC-003"
+  },
+  {
+    "business": "BIZ-01",
+    "functional": "FR-AUTH-002",
+    "priority": "P0",
+    "phase": 1,
+    "useCase": "UC-001",
+    "rules": [
+      "BR-001",
+      "BR-002"
+    ],
+    "acceptance": "AC-004",
+    "api": "API-002",
+    "supportingApis": [],
+    "test": "TC-004"
+  },
+  {
+    "business": "BIZ-01",
+    "functional": "FR-AUTH-003",
+    "priority": "P0",
+    "phase": 1,
+    "useCase": "UC-002",
+    "rules": [
+      "BR-001",
+      "BR-003",
+      "BR-020"
+    ],
+    "acceptance": "AC-005",
+    "api": "API-003",
+    "supportingApis": [],
+    "test": "TC-005"
+  },
+  {
+    "business": "BIZ-01",
+    "functional": "FR-AUTH-003",
+    "priority": "P0",
+    "phase": 1,
+    "useCase": "UC-002",
+    "rules": [
+      "BR-001",
+      "BR-003",
+      "BR-020"
+    ],
+    "acceptance": "AC-006",
+    "api": "API-003",
+    "supportingApis": [],
+    "test": "TC-006"
+  },
+  {
+    "business": "BIZ-01",
+    "functional": "FR-AUTH-004",
+    "priority": "P0",
+    "phase": 1,
+    "useCase": "UC-002",
+    "rules": [
+      "BR-003",
+      "BR-023"
+    ],
+    "acceptance": "AC-007",
+    "api": "API-004",
+    "supportingApis": [],
+    "test": "TC-007"
+  },
+  {
+    "business": "BIZ-01",
+    "functional": "FR-AUTH-004",
+    "priority": "P0",
+    "phase": 1,
+    "useCase": "UC-002",
+    "rules": [
+      "BR-003",
+      "BR-023"
+    ],
+    "acceptance": "AC-008",
+    "api": "API-004",
+    "supportingApis": [],
+    "test": "TC-008"
+  },
+  {
+    "business": "BIZ-01",
+    "functional": "FR-AUTH-005",
+    "priority": "P0",
+    "phase": 1,
+    "useCase": "UC-002",
+    "rules": [
+      "BR-003",
+      "BR-004"
+    ],
+    "acceptance": "AC-009",
+    "api": "API-005",
+    "supportingApis": [
+      "AUX-002"
+    ],
+    "test": "TC-009"
+  },
+  {
+    "business": "BIZ-01",
+    "functional": "FR-AUTH-005",
+    "priority": "P0",
+    "phase": 1,
+    "useCase": "UC-002",
+    "rules": [
+      "BR-003",
+      "BR-004"
+    ],
+    "acceptance": "AC-010",
+    "api": "API-005",
+    "supportingApis": [
+      "AUX-002"
+    ],
+    "test": "TC-010"
+  },
+  {
+    "business": "BIZ-01",
+    "functional": "FR-AUTH-006",
+    "priority": "P0",
+    "phase": 1,
+    "useCase": "UC-001",
+    "rules": [
+      "BR-001",
+      "BR-002",
+      "BR-003"
+    ],
+    "acceptance": "AC-011",
+    "api": "API-006",
+    "supportingApis": [],
+    "test": "TC-011"
+  },
+  {
+    "business": "BIZ-01",
+    "functional": "FR-AUTH-006",
+    "priority": "P0",
+    "phase": 1,
+    "useCase": "UC-001",
+    "rules": [
+      "BR-001",
+      "BR-002",
+      "BR-003"
+    ],
+    "acceptance": "AC-012",
+    "api": "API-006",
+    "supportingApis": [],
+    "test": "TC-012"
+  },
+  {
+    "business": "BIZ-01",
+    "functional": "FR-AUTH-007",
+    "priority": "P0",
+    "phase": 1,
+    "useCase": "UC-001",
+    "rules": [
+      "BR-002",
+      "BR-003"
+    ],
+    "acceptance": "AC-013",
+    "api": "API-007",
+    "supportingApis": [],
+    "test": "TC-013"
+  },
+  {
+    "business": "BIZ-01",
+    "functional": "FR-AUTH-007",
+    "priority": "P0",
+    "phase": 1,
+    "useCase": "UC-001",
+    "rules": [
+      "BR-002",
+      "BR-003"
+    ],
+    "acceptance": "AC-014",
+    "api": "API-007",
+    "supportingApis": [],
+    "test": "TC-014"
+  },
+  {
+    "business": "BIZ-01",
+    "functional": "FR-DATA-001",
+    "priority": "P0",
+    "phase": 1,
+    "useCase": "UC-003",
+    "rules": [
+      "BR-004",
+      "BR-006",
+      "BR-033"
+    ],
+    "acceptance": "AC-015",
+    "api": "API-008",
+    "supportingApis": [
+      "AUX-003",
+      "AUX-030"
+    ],
+    "test": "TC-015"
+  },
+  {
+    "business": "BIZ-01",
+    "functional": "FR-DATA-001",
+    "priority": "P0",
+    "phase": 1,
+    "useCase": "UC-003",
+    "rules": [
+      "BR-004",
+      "BR-006",
+      "BR-033"
+    ],
+    "acceptance": "AC-016",
+    "api": "API-008",
+    "supportingApis": [
+      "AUX-003",
+      "AUX-030"
+    ],
+    "test": "TC-016"
+  },
+  {
+    "business": "BIZ-01",
+    "functional": "FR-DATA-002",
+    "priority": "P0",
+    "phase": 1,
+    "useCase": "UC-003",
+    "rules": [
+      "BR-004",
+      "BR-006",
+      "BR-024"
+    ],
+    "acceptance": "AC-017",
+    "api": "API-009",
+    "supportingApis": [
+      "AUX-004"
+    ],
+    "test": "TC-017"
+  },
+  {
+    "business": "BIZ-01",
+    "functional": "FR-DATA-002",
+    "priority": "P0",
+    "phase": 1,
+    "useCase": "UC-003",
+    "rules": [
+      "BR-004",
+      "BR-006",
+      "BR-024"
+    ],
+    "acceptance": "AC-018",
+    "api": "API-009",
+    "supportingApis": [
+      "AUX-004"
+    ],
+    "test": "TC-018"
+  },
+  {
+    "business": "BIZ-02",
+    "functional": "FR-LANG-001",
+    "priority": "P0",
+    "phase": 1,
+    "useCase": "UC-004",
+    "rules": [
+      "BR-009",
+      "BR-015",
+      "BR-030"
+    ],
+    "acceptance": "AC-019",
+    "api": "API-010",
+    "supportingApis": [
+      "AUX-005"
+    ],
+    "test": "TC-019"
+  },
+  {
+    "business": "BIZ-02",
+    "functional": "FR-LANG-001",
+    "priority": "P0",
+    "phase": 1,
+    "useCase": "UC-004",
+    "rules": [
+      "BR-009",
+      "BR-015",
+      "BR-030"
+    ],
+    "acceptance": "AC-020",
+    "api": "API-010",
+    "supportingApis": [
+      "AUX-005"
+    ],
+    "test": "TC-020"
+  },
+  {
+    "business": "BIZ-03",
+    "functional": "FR-PRO-001",
+    "priority": "P0",
+    "phase": 1,
+    "useCase": "UC-005",
+    "rules": [
+      "BR-004",
+      "BR-005",
+      "BR-030"
+    ],
+    "acceptance": "AC-021",
+    "api": "API-011",
+    "supportingApis": [],
+    "test": "TC-021"
+  },
+  {
+    "business": "BIZ-03",
+    "functional": "FR-PRO-001",
+    "priority": "P0",
+    "phase": 1,
+    "useCase": "UC-005",
+    "rules": [
+      "BR-004",
+      "BR-005",
+      "BR-030"
+    ],
+    "acceptance": "AC-022",
+    "api": "API-011",
+    "supportingApis": [],
+    "test": "TC-022"
+  },
+  {
+    "business": "BIZ-03",
+    "functional": "FR-PRO-002",
+    "priority": "P0",
+    "phase": 1,
+    "useCase": "UC-005",
+    "rules": [
+      "BR-004",
+      "BR-007",
+      "BR-030",
+      "BR-031"
+    ],
+    "acceptance": "AC-023",
+    "api": "API-012",
+    "supportingApis": [
+      "AUX-006"
+    ],
+    "test": "TC-023"
+  },
+  {
+    "business": "BIZ-03",
+    "functional": "FR-PRO-002",
+    "priority": "P0",
+    "phase": 1,
+    "useCase": "UC-005",
+    "rules": [
+      "BR-004",
+      "BR-007",
+      "BR-030",
+      "BR-031"
+    ],
+    "acceptance": "AC-024",
+    "api": "API-012",
+    "supportingApis": [
+      "AUX-006"
+    ],
+    "test": "TC-024"
+  },
+  {
+    "business": "BIZ-03",
+    "functional": "FR-AI-001",
+    "priority": "P0",
+    "phase": 1,
+    "useCase": "UC-006",
+    "rules": [
+      "BR-005",
+      "BR-006",
+      "BR-007",
+      "BR-012",
+      "BR-029"
+    ],
+    "acceptance": "AC-025",
+    "api": "API-013",
+    "supportingApis": [],
+    "test": "TC-025"
+  },
+  {
+    "business": "BIZ-03",
+    "functional": "FR-AI-001",
+    "priority": "P0",
+    "phase": 1,
+    "useCase": "UC-006",
+    "rules": [
+      "BR-005",
+      "BR-006",
+      "BR-007",
+      "BR-012",
+      "BR-029"
+    ],
+    "acceptance": "AC-026",
+    "api": "API-013",
+    "supportingApis": [],
+    "test": "TC-026"
+  },
+  {
+    "business": "BIZ-03",
+    "functional": "FR-AI-002",
+    "priority": "P1",
+    "phase": 2,
+    "useCase": "UC-006",
+    "rules": [
+      "BR-004",
+      "BR-006",
+      "BR-009",
+      "BR-033"
+    ],
+    "acceptance": "AC-027",
+    "api": "API-014",
+    "supportingApis": [
+      "AUX-007"
+    ],
+    "test": "TC-027"
+  },
+  {
+    "business": "BIZ-03",
+    "functional": "FR-AI-002",
+    "priority": "P1",
+    "phase": 2,
+    "useCase": "UC-006",
+    "rules": [
+      "BR-004",
+      "BR-006",
+      "BR-009",
+      "BR-033"
+    ],
+    "acceptance": "AC-028",
+    "api": "API-014",
+    "supportingApis": [
+      "AUX-007"
+    ],
+    "test": "TC-028"
+  },
+  {
+    "business": "BIZ-10",
+    "functional": "FR-AI-003",
+    "priority": "P0",
+    "phase": 1,
+    "useCase": "UC-006",
+    "rules": [
+      "BR-004",
+      "BR-006",
+      "BR-011",
+      "BR-012",
+      "BR-022"
+    ],
+    "acceptance": "AC-029",
+    "api": "API-015",
+    "supportingApis": [],
+    "test": "TC-029"
+  },
+  {
+    "business": "BIZ-10",
+    "functional": "FR-AI-003",
+    "priority": "P0",
+    "phase": 1,
+    "useCase": "UC-006",
+    "rules": [
+      "BR-004",
+      "BR-006",
+      "BR-011",
+      "BR-012",
+      "BR-022"
+    ],
+    "acceptance": "AC-030",
+    "api": "API-015",
+    "supportingApis": [],
+    "test": "TC-030"
+  },
+  {
+    "business": "BIZ-01",
+    "functional": "FR-AI-004",
+    "priority": "P0",
+    "phase": 1,
+    "useCase": "UC-006",
+    "rules": [
+      "BR-006",
+      "BR-012",
+      "BR-022"
+    ],
+    "acceptance": "AC-031",
+    "api": "API-016",
+    "supportingApis": [],
+    "test": "TC-031"
+  },
+  {
+    "business": "BIZ-01",
+    "functional": "FR-AI-004",
+    "priority": "P0",
+    "phase": 1,
+    "useCase": "UC-006",
+    "rules": [
+      "BR-006",
+      "BR-012",
+      "BR-022"
+    ],
+    "acceptance": "AC-032",
+    "api": "API-016",
+    "supportingApis": [],
+    "test": "TC-032"
+  },
+  {
+    "business": "BIZ-04",
+    "functional": "FR-CV-001",
+    "priority": "P0",
+    "phase": 1,
+    "useCase": "UC-007",
+    "rules": [
+      "BR-004",
+      "BR-010",
+      "BR-029"
+    ],
+    "acceptance": "AC-033",
+    "api": "API-017",
+    "supportingApis": [
+      "AUX-008",
+      "AUX-029"
+    ],
+    "test": "TC-033"
+  },
+  {
+    "business": "BIZ-04",
+    "functional": "FR-CV-001",
+    "priority": "P0",
+    "phase": 1,
+    "useCase": "UC-007",
+    "rules": [
+      "BR-004",
+      "BR-010",
+      "BR-029"
+    ],
+    "acceptance": "AC-034",
+    "api": "API-017",
+    "supportingApis": [
+      "AUX-008",
+      "AUX-029"
+    ],
+    "test": "TC-034"
+  },
+  {
+    "business": "BIZ-03",
+    "functional": "FR-CV-002",
+    "priority": "P0",
+    "phase": 1,
+    "useCase": "UC-007",
+    "rules": [
+      "BR-007",
+      "BR-008",
+      "BR-030"
+    ],
+    "acceptance": "AC-035",
+    "api": "API-018",
+    "supportingApis": [],
+    "test": "TC-035"
+  },
+  {
+    "business": "BIZ-03",
+    "functional": "FR-CV-002",
+    "priority": "P0",
+    "phase": 1,
+    "useCase": "UC-007",
+    "rules": [
+      "BR-007",
+      "BR-008",
+      "BR-030"
+    ],
+    "acceptance": "AC-036",
+    "api": "API-018",
+    "supportingApis": [],
+    "test": "TC-036"
+  },
+  {
+    "business": "BIZ-04",
+    "functional": "FR-CV-003",
+    "priority": "P0",
+    "phase": 1,
+    "useCase": "UC-008",
+    "rules": [
+      "BR-007",
+      "BR-008",
+      "BR-016"
+    ],
+    "acceptance": "AC-037",
+    "api": "API-019",
+    "supportingApis": [
+      "AUX-009",
+      "AUX-026"
+    ],
+    "test": "TC-037"
+  },
+  {
+    "business": "BIZ-04",
+    "functional": "FR-CV-003",
+    "priority": "P0",
+    "phase": 1,
+    "useCase": "UC-008",
+    "rules": [
+      "BR-007",
+      "BR-008",
+      "BR-016"
+    ],
+    "acceptance": "AC-038",
+    "api": "API-019",
+    "supportingApis": [
+      "AUX-009",
+      "AUX-026"
+    ],
+    "test": "TC-038"
+  },
+  {
+    "business": "BIZ-04",
+    "functional": "FR-CV-004",
+    "priority": "P0",
+    "phase": 1,
+    "useCase": "UC-008",
+    "rules": [
+      "BR-008",
+      "BR-016",
+      "BR-030"
+    ],
+    "acceptance": "AC-039",
+    "api": "API-020",
+    "supportingApis": [
+      "AUX-010"
+    ],
+    "test": "TC-039"
+  },
+  {
+    "business": "BIZ-04",
+    "functional": "FR-CV-004",
+    "priority": "P0",
+    "phase": 1,
+    "useCase": "UC-008",
+    "rules": [
+      "BR-008",
+      "BR-016",
+      "BR-030"
+    ],
+    "acceptance": "AC-040",
+    "api": "API-020",
+    "supportingApis": [
+      "AUX-010"
+    ],
+    "test": "TC-040"
+  },
+  {
+    "business": "BIZ-04",
+    "functional": "FR-CV-005",
+    "priority": "P0",
+    "phase": 1,
+    "useCase": "UC-009",
+    "rules": [
+      "BR-005",
+      "BR-006",
+      "BR-007",
+      "BR-014",
+      "BR-029"
+    ],
+    "acceptance": "AC-041",
+    "api": "API-021",
+    "supportingApis": [
+      "AUX-011"
+    ],
+    "test": "TC-041"
+  },
+  {
+    "business": "BIZ-04",
+    "functional": "FR-CV-005",
+    "priority": "P0",
+    "phase": 1,
+    "useCase": "UC-009",
+    "rules": [
+      "BR-005",
+      "BR-006",
+      "BR-007",
+      "BR-014",
+      "BR-029"
+    ],
+    "acceptance": "AC-042",
+    "api": "API-021",
+    "supportingApis": [
+      "AUX-011"
+    ],
+    "test": "TC-042"
+  },
+  {
+    "business": "BIZ-04",
+    "functional": "FR-CV-006",
+    "priority": "P0",
+    "phase": 1,
+    "useCase": "UC-009",
+    "rules": [
+      "BR-007",
+      "BR-008",
+      "BR-030",
+      "BR-033"
+    ],
+    "acceptance": "AC-043",
+    "api": "API-022",
+    "supportingApis": [],
+    "test": "TC-043"
+  },
+  {
+    "business": "BIZ-04",
+    "functional": "FR-CV-006",
+    "priority": "P0",
+    "phase": 1,
+    "useCase": "UC-009",
+    "rules": [
+      "BR-007",
+      "BR-008",
+      "BR-030",
+      "BR-033"
+    ],
+    "acceptance": "AC-044",
+    "api": "API-022",
+    "supportingApis": [],
+    "test": "TC-044"
+  },
+  {
+    "business": "BIZ-04",
+    "functional": "FR-CV-007",
+    "priority": "P0",
+    "phase": 1,
+    "useCase": "UC-008",
+    "rules": [
+      "BR-004",
+      "BR-008",
+      "BR-013"
+    ],
+    "acceptance": "AC-045",
+    "api": "API-023",
+    "supportingApis": [
+      "AUX-012"
+    ],
+    "test": "TC-045"
+  },
+  {
+    "business": "BIZ-04",
+    "functional": "FR-CV-007",
+    "priority": "P0",
+    "phase": 1,
+    "useCase": "UC-008",
+    "rules": [
+      "BR-004",
+      "BR-008",
+      "BR-013"
+    ],
+    "acceptance": "AC-046",
+    "api": "API-023",
+    "supportingApis": [
+      "AUX-012"
+    ],
+    "test": "TC-046"
+  },
+  {
+    "business": "BIZ-04",
+    "functional": "FR-CV-008",
+    "priority": "P1",
+    "phase": 2,
+    "useCase": "UC-009",
+    "rules": [
+      "BR-005",
+      "BR-006",
+      "BR-007",
+      "BR-008"
+    ],
+    "acceptance": "AC-047",
+    "api": "API-024",
+    "supportingApis": [],
+    "test": "TC-047"
+  },
+  {
+    "business": "BIZ-04",
+    "functional": "FR-CV-008",
+    "priority": "P1",
+    "phase": 2,
+    "useCase": "UC-009",
+    "rules": [
+      "BR-005",
+      "BR-006",
+      "BR-007",
+      "BR-008"
+    ],
+    "acceptance": "AC-048",
+    "api": "API-024",
+    "supportingApis": [],
+    "test": "TC-048"
+  },
+  {
+    "business": "BIZ-04",
+    "functional": "FR-JD-001",
+    "priority": "P0",
+    "phase": 1,
+    "useCase": "UC-010",
+    "rules": [
+      "BR-005",
+      "BR-006",
+      "BR-018",
+      "BR-029"
+    ],
+    "acceptance": "AC-049",
+    "api": "API-025",
+    "supportingApis": [
+      "AUX-013",
+      "AUX-014"
+    ],
+    "test": "TC-049"
+  },
+  {
+    "business": "BIZ-04",
+    "functional": "FR-JD-001",
+    "priority": "P0",
+    "phase": 1,
+    "useCase": "UC-010",
+    "rules": [
+      "BR-005",
+      "BR-006",
+      "BR-018",
+      "BR-029"
+    ],
+    "acceptance": "AC-050",
+    "api": "API-025",
+    "supportingApis": [
+      "AUX-013",
+      "AUX-014"
+    ],
+    "test": "TC-050"
+  },
+  {
+    "business": "BIZ-04",
+    "functional": "FR-JD-002",
+    "priority": "P0",
+    "phase": 1,
+    "useCase": "UC-010",
+    "rules": [
+      "BR-007",
+      "BR-014",
+      "BR-033"
+    ],
+    "acceptance": "AC-051",
+    "api": "API-026",
+    "supportingApis": [],
+    "test": "TC-051"
+  },
+  {
+    "business": "BIZ-04",
+    "functional": "FR-JD-002",
+    "priority": "P0",
+    "phase": 1,
+    "useCase": "UC-010",
+    "rules": [
+      "BR-007",
+      "BR-014",
+      "BR-033"
+    ],
+    "acceptance": "AC-052",
+    "api": "API-026",
+    "supportingApis": [],
+    "test": "TC-052"
+  },
+  {
+    "business": "BIZ-05",
+    "functional": "FR-INT-001",
+    "priority": "P0",
+    "phase": 1,
+    "useCase": "UC-011",
+    "rules": [
+      "BR-005",
+      "BR-006",
+      "BR-009",
+      "BR-032"
+    ],
+    "acceptance": "AC-053",
+    "api": "API-027",
+    "supportingApis": [
+      "AUX-015",
+      "AUX-027"
+    ],
+    "test": "TC-053"
+  },
+  {
+    "business": "BIZ-05",
+    "functional": "FR-INT-001",
+    "priority": "P0",
+    "phase": 1,
+    "useCase": "UC-011",
+    "rules": [
+      "BR-005",
+      "BR-006",
+      "BR-009",
+      "BR-032"
+    ],
+    "acceptance": "AC-054",
+    "api": "API-027",
+    "supportingApis": [
+      "AUX-015",
+      "AUX-027"
+    ],
+    "test": "TC-054"
+  },
+  {
+    "business": "BIZ-05",
+    "functional": "FR-INT-002",
+    "priority": "P0",
+    "phase": 1,
+    "useCase": "UC-011",
+    "rules": [
+      "BR-011",
+      "BR-022",
+      "BR-032"
+    ],
+    "acceptance": "AC-055",
+    "api": "API-028",
+    "supportingApis": [],
+    "test": "TC-055"
+  },
+  {
+    "business": "BIZ-05",
+    "functional": "FR-INT-002",
+    "priority": "P0",
+    "phase": 1,
+    "useCase": "UC-011",
+    "rules": [
+      "BR-011",
+      "BR-022",
+      "BR-032"
+    ],
+    "acceptance": "AC-056",
+    "api": "API-028",
+    "supportingApis": [],
+    "test": "TC-056"
+  },
+  {
+    "business": "BIZ-05",
+    "functional": "FR-INT-003",
+    "priority": "P0",
+    "phase": 1,
+    "useCase": "UC-012",
+    "rules": [
+      "BR-007",
+      "BR-009",
+      "BR-014",
+      "BR-032"
+    ],
+    "acceptance": "AC-057",
+    "api": "API-029",
+    "supportingApis": [
+      "AUX-028"
+    ],
+    "test": "TC-057"
+  },
+  {
+    "business": "BIZ-05",
+    "functional": "FR-INT-003",
+    "priority": "P0",
+    "phase": 1,
+    "useCase": "UC-012",
+    "rules": [
+      "BR-007",
+      "BR-009",
+      "BR-014",
+      "BR-032"
+    ],
+    "acceptance": "AC-058",
+    "api": "API-029",
+    "supportingApis": [
+      "AUX-028"
+    ],
+    "test": "TC-058"
+  },
+  {
+    "business": "BIZ-05",
+    "functional": "FR-INT-004",
+    "priority": "P1",
+    "phase": 3,
+    "useCase": "UC-012",
+    "rules": [
+      "BR-006",
+      "BR-012",
+      "BR-026"
+    ],
+    "acceptance": "AC-059",
+    "api": "API-030",
+    "supportingApis": [],
+    "test": "TC-059"
+  },
+  {
+    "business": "BIZ-05",
+    "functional": "FR-INT-004",
+    "priority": "P1",
+    "phase": 3,
+    "useCase": "UC-012",
+    "rules": [
+      "BR-006",
+      "BR-012",
+      "BR-026"
+    ],
+    "acceptance": "AC-060",
+    "api": "API-030",
+    "supportingApis": [],
+    "test": "TC-060"
+  },
+  {
+    "business": "BIZ-06",
+    "functional": "FR-MAIL-001",
+    "priority": "P0",
+    "phase": 1,
+    "useCase": "UC-013",
+    "rules": [
+      "BR-005",
+      "BR-006",
+      "BR-007",
+      "BR-013",
+      "BR-015"
+    ],
+    "acceptance": "AC-061",
+    "api": "API-031",
+    "supportingApis": [
+      "AUX-016"
+    ],
+    "test": "TC-061"
+  },
+  {
+    "business": "BIZ-06",
+    "functional": "FR-MAIL-001",
+    "priority": "P0",
+    "phase": 1,
+    "useCase": "UC-013",
+    "rules": [
+      "BR-005",
+      "BR-006",
+      "BR-007",
+      "BR-013",
+      "BR-015"
+    ],
+    "acceptance": "AC-062",
+    "api": "API-031",
+    "supportingApis": [
+      "AUX-016"
+    ],
+    "test": "TC-062"
+  },
+  {
+    "business": "BIZ-06",
+    "functional": "FR-MAIL-002",
+    "priority": "P0",
+    "phase": 1,
+    "useCase": "UC-013",
+    "rules": [
+      "BR-008",
+      "BR-013",
+      "BR-029"
+    ],
+    "acceptance": "AC-063",
+    "api": "API-032",
+    "supportingApis": [],
+    "test": "TC-063"
+  },
+  {
+    "business": "BIZ-06",
+    "functional": "FR-MAIL-002",
+    "priority": "P0",
+    "phase": 1,
+    "useCase": "UC-013",
+    "rules": [
+      "BR-008",
+      "BR-013",
+      "BR-029"
+    ],
+    "acceptance": "AC-064",
+    "api": "API-032",
+    "supportingApis": [],
+    "test": "TC-064"
+  },
+  {
+    "business": "BIZ-08",
+    "functional": "FR-GAP-001",
+    "priority": "P1",
+    "phase": 2,
+    "useCase": "UC-014",
+    "rules": [
+      "BR-005",
+      "BR-007",
+      "BR-014",
+      "BR-025"
+    ],
+    "acceptance": "AC-065",
+    "api": "API-033",
+    "supportingApis": [
+      "AUX-017"
+    ],
+    "test": "TC-065"
+  },
+  {
+    "business": "BIZ-08",
+    "functional": "FR-GAP-001",
+    "priority": "P1",
+    "phase": 2,
+    "useCase": "UC-014",
+    "rules": [
+      "BR-005",
+      "BR-007",
+      "BR-014",
+      "BR-025"
+    ],
+    "acceptance": "AC-066",
+    "api": "API-033",
+    "supportingApis": [
+      "AUX-017"
+    ],
+    "test": "TC-066"
+  },
+  {
+    "business": "BIZ-08",
+    "functional": "FR-GAP-002",
+    "priority": "P1",
+    "phase": 2,
+    "useCase": "UC-014",
+    "rules": [
+      "BR-025",
+      "BR-030",
+      "BR-033"
+    ],
+    "acceptance": "AC-067",
+    "api": "API-034",
+    "supportingApis": [],
+    "test": "TC-067"
+  },
+  {
+    "business": "BIZ-08",
+    "functional": "FR-GAP-002",
+    "priority": "P1",
+    "phase": 2,
+    "useCase": "UC-014",
+    "rules": [
+      "BR-025",
+      "BR-030",
+      "BR-033"
+    ],
+    "acceptance": "AC-068",
+    "api": "API-034",
+    "supportingApis": [],
+    "test": "TC-068"
+  },
+  {
+    "business": "BIZ-05",
+    "functional": "FR-SIM-001",
+    "priority": "P1",
+    "phase": 2,
+    "useCase": "UC-015",
+    "rules": [
+      "BR-005",
+      "BR-006",
+      "BR-009",
+      "BR-014"
+    ],
+    "acceptance": "AC-069",
+    "api": "API-035",
+    "supportingApis": [],
+    "test": "TC-069"
+  },
+  {
+    "business": "BIZ-05",
+    "functional": "FR-SIM-001",
+    "priority": "P1",
+    "phase": 2,
+    "useCase": "UC-015",
+    "rules": [
+      "BR-005",
+      "BR-006",
+      "BR-009",
+      "BR-014"
+    ],
+    "acceptance": "AC-070",
+    "api": "API-035",
+    "supportingApis": [],
+    "test": "TC-070"
+  },
+  {
+    "business": "BIZ-05",
+    "functional": "FR-SIM-002",
+    "priority": "P1",
+    "phase": 2,
+    "useCase": "UC-015",
+    "rules": [
+      "BR-007",
+      "BR-009",
+      "BR-014"
+    ],
+    "acceptance": "AC-071",
+    "api": "API-036",
+    "supportingApis": [],
+    "test": "TC-071"
+  },
+  {
+    "business": "BIZ-05",
+    "functional": "FR-SIM-002",
+    "priority": "P1",
+    "phase": 2,
+    "useCase": "UC-015",
+    "rules": [
+      "BR-007",
+      "BR-009",
+      "BR-014"
+    ],
+    "acceptance": "AC-072",
+    "api": "API-036",
+    "supportingApis": [],
+    "test": "TC-072"
+  },
+  {
+    "business": "BIZ-07",
+    "functional": "FR-APP-001",
+    "priority": "P0",
+    "phase": 1,
+    "useCase": "UC-016",
+    "rules": [
+      "BR-004",
+      "BR-016"
+    ],
+    "acceptance": "AC-073",
+    "api": "API-037",
+    "supportingApis": [
+      "AUX-018"
+    ],
+    "test": "TC-073"
+  },
+  {
+    "business": "BIZ-07",
+    "functional": "FR-APP-001",
+    "priority": "P0",
+    "phase": 1,
+    "useCase": "UC-016",
+    "rules": [
+      "BR-004",
+      "BR-016"
+    ],
+    "acceptance": "AC-074",
+    "api": "API-037",
+    "supportingApis": [
+      "AUX-018"
+    ],
+    "test": "TC-074"
+  },
+  {
+    "business": "BIZ-07",
+    "functional": "FR-APP-002",
+    "priority": "P0",
+    "phase": 1,
+    "useCase": "UC-016",
+    "rules": [
+      "BR-011",
+      "BR-015",
+      "BR-016",
+      "BR-017",
+      "BR-030"
+    ],
+    "acceptance": "AC-075",
+    "api": "API-038",
+    "supportingApis": [
+      "AUX-019"
+    ],
+    "test": "TC-075"
+  },
+  {
+    "business": "BIZ-07",
+    "functional": "FR-APP-002",
+    "priority": "P0",
+    "phase": 1,
+    "useCase": "UC-016",
+    "rules": [
+      "BR-011",
+      "BR-015",
+      "BR-016",
+      "BR-017",
+      "BR-030"
+    ],
+    "acceptance": "AC-076",
+    "api": "API-038",
+    "supportingApis": [
+      "AUX-019"
+    ],
+    "test": "TC-076"
+  },
+  {
+    "business": "BIZ-07",
+    "functional": "FR-APP-003",
+    "priority": "P1",
+    "phase": 2,
+    "useCase": "UC-016",
+    "rules": [
+      "BR-015",
+      "BR-017",
+      "BR-034"
+    ],
+    "acceptance": "AC-077",
+    "api": "API-039",
+    "supportingApis": [
+      "AUX-020"
+    ],
+    "test": "TC-077"
+  },
+  {
+    "business": "BIZ-07",
+    "functional": "FR-APP-003",
+    "priority": "P1",
+    "phase": 2,
+    "useCase": "UC-016",
+    "rules": [
+      "BR-015",
+      "BR-017",
+      "BR-034"
+    ],
+    "acceptance": "AC-078",
+    "api": "API-039",
+    "supportingApis": [
+      "AUX-020"
+    ],
+    "test": "TC-078"
+  },
+  {
+    "business": "BIZ-07",
+    "functional": "FR-APP-004",
+    "priority": "P1",
+    "phase": 2,
+    "useCase": "UC-016",
+    "rules": [
+      "BR-005",
+      "BR-007",
+      "BR-013",
+      "BR-017"
+    ],
+    "acceptance": "AC-079",
+    "api": "API-040",
+    "supportingApis": [],
+    "test": "TC-079"
+  },
+  {
+    "business": "BIZ-07",
+    "functional": "FR-APP-004",
+    "priority": "P1",
+    "phase": 2,
+    "useCase": "UC-016",
+    "rules": [
+      "BR-005",
+      "BR-007",
+      "BR-013",
+      "BR-017"
+    ],
+    "acceptance": "AC-080",
+    "api": "API-040",
+    "supportingApis": [],
+    "test": "TC-080"
+  },
+  {
+    "business": "BIZ-09",
+    "functional": "FR-GIT-001",
+    "priority": "P1",
+    "phase": 2,
+    "useCase": "UC-017",
+    "rules": [
+      "BR-006",
+      "BR-018",
+      "BR-029",
+      "BR-031"
+    ],
+    "acceptance": "AC-081",
+    "api": "API-041",
+    "supportingApis": [],
+    "test": "TC-081"
+  },
+  {
+    "business": "BIZ-09",
+    "functional": "FR-GIT-001",
+    "priority": "P1",
+    "phase": 2,
+    "useCase": "UC-017",
+    "rules": [
+      "BR-006",
+      "BR-018",
+      "BR-029",
+      "BR-031"
+    ],
+    "acceptance": "AC-082",
+    "api": "API-041",
+    "supportingApis": [],
+    "test": "TC-082"
+  },
+  {
+    "business": "BIZ-08",
+    "functional": "FR-DASH-001",
+    "priority": "P0",
+    "phase": 1,
+    "useCase": "UC-018",
+    "rules": [
+      "BR-004",
+      "BR-014",
+      "BR-025"
+    ],
+    "acceptance": "AC-083",
+    "api": "API-042",
+    "supportingApis": [],
+    "test": "TC-083"
+  },
+  {
+    "business": "BIZ-08",
+    "functional": "FR-DASH-001",
+    "priority": "P0",
+    "phase": 1,
+    "useCase": "UC-018",
+    "rules": [
+      "BR-004",
+      "BR-014",
+      "BR-025"
+    ],
+    "acceptance": "AC-084",
+    "api": "API-042",
+    "supportingApis": [],
+    "test": "TC-084"
+  },
+  {
+    "business": "BIZ-08",
+    "functional": "FR-DASH-002",
+    "priority": "P1",
+    "phase": 2,
+    "useCase": "UC-018",
+    "rules": [
+      "BR-005",
+      "BR-006",
+      "BR-014",
+      "BR-033"
+    ],
+    "acceptance": "AC-085",
+    "api": "API-043",
+    "supportingApis": [],
+    "test": "TC-085"
+  },
+  {
+    "business": "BIZ-08",
+    "functional": "FR-DASH-002",
+    "priority": "P1",
+    "phase": 2,
+    "useCase": "UC-018",
+    "rules": [
+      "BR-005",
+      "BR-006",
+      "BR-014",
+      "BR-033"
+    ],
+    "acceptance": "AC-086",
+    "api": "API-043",
+    "supportingApis": [],
+    "test": "TC-086"
+  },
+  {
+    "business": "BIZ-09",
+    "functional": "FR-JOB-001",
+    "priority": "P1",
+    "phase": 3,
+    "useCase": "UC-019",
+    "rules": [
+      "BR-018",
+      "BR-020",
+      "BR-022"
+    ],
+    "acceptance": "AC-087",
+    "api": "API-044",
+    "supportingApis": [],
+    "test": "TC-087"
+  },
+  {
+    "business": "BIZ-09",
+    "functional": "FR-JOB-001",
+    "priority": "P1",
+    "phase": 3,
+    "useCase": "UC-019",
+    "rules": [
+      "BR-018",
+      "BR-020",
+      "BR-022"
+    ],
+    "acceptance": "AC-088",
+    "api": "API-044",
+    "supportingApis": [],
+    "test": "TC-088"
+  },
+  {
+    "business": "BIZ-09",
+    "functional": "FR-JOB-002",
+    "priority": "P1",
+    "phase": 3,
+    "useCase": "UC-019",
+    "rules": [
+      "BR-004",
+      "BR-018"
+    ],
+    "acceptance": "AC-089",
+    "api": "API-045",
+    "supportingApis": [],
+    "test": "TC-089"
+  },
+  {
+    "business": "BIZ-09",
+    "functional": "FR-JOB-002",
+    "priority": "P1",
+    "phase": 3,
+    "useCase": "UC-019",
+    "rules": [
+      "BR-004",
+      "BR-018"
+    ],
+    "acceptance": "AC-090",
+    "api": "API-045",
+    "supportingApis": [],
+    "test": "TC-090"
+  },
+  {
+    "business": "BIZ-09",
+    "functional": "FR-JOB-003",
+    "priority": "P1",
+    "phase": 3,
+    "useCase": "UC-019",
+    "rules": [
+      "BR-004",
+      "BR-016",
+      "BR-018"
+    ],
+    "acceptance": "AC-091",
+    "api": "API-046",
+    "supportingApis": [],
+    "test": "TC-091"
+  },
+  {
+    "business": "BIZ-09",
+    "functional": "FR-JOB-003",
+    "priority": "P1",
+    "phase": 3,
+    "useCase": "UC-019",
+    "rules": [
+      "BR-004",
+      "BR-016",
+      "BR-018"
+    ],
+    "acceptance": "AC-092",
+    "api": "API-046",
+    "supportingApis": [],
+    "test": "TC-092"
+  },
+  {
+    "business": "BIZ-09",
+    "functional": "FR-JOB-004",
+    "priority": "P1",
+    "phase": 3,
+    "useCase": "UC-019",
+    "rules": [
+      "BR-005",
+      "BR-014",
+      "BR-018"
+    ],
+    "acceptance": "AC-093",
+    "api": "API-047",
+    "supportingApis": [],
+    "test": "TC-093"
+  },
+  {
+    "business": "BIZ-09",
+    "functional": "FR-JOB-004",
+    "priority": "P1",
+    "phase": 3,
+    "useCase": "UC-019",
+    "rules": [
+      "BR-005",
+      "BR-014",
+      "BR-018"
+    ],
+    "acceptance": "AC-094",
+    "api": "API-047",
+    "supportingApis": [],
+    "test": "TC-094"
+  },
+  {
+    "business": "BIZ-07",
+    "functional": "FR-NTF-001",
+    "priority": "P1",
+    "phase": 2,
+    "useCase": "UC-020",
+    "rules": [
+      "BR-009",
+      "BR-015",
+      "BR-019"
+    ],
+    "acceptance": "AC-095",
+    "api": "API-048",
+    "supportingApis": [],
+    "test": "TC-095"
+  },
+  {
+    "business": "BIZ-07",
+    "functional": "FR-NTF-001",
+    "priority": "P1",
+    "phase": 2,
+    "useCase": "UC-020",
+    "rules": [
+      "BR-009",
+      "BR-015",
+      "BR-019"
+    ],
+    "acceptance": "AC-096",
+    "api": "API-048",
+    "supportingApis": [],
+    "test": "TC-096"
+  },
+  {
+    "business": "BIZ-07",
+    "functional": "FR-NTF-002",
+    "priority": "P1",
+    "phase": 2,
+    "useCase": "UC-020",
+    "rules": [
+      "BR-017",
+      "BR-019",
+      "BR-022",
+      "BR-034"
+    ],
+    "acceptance": "AC-097",
+    "api": "API-049",
+    "supportingApis": [
+      "AUX-021",
+      "AUX-022"
+    ],
+    "test": "TC-097"
+  },
+  {
+    "business": "BIZ-07",
+    "functional": "FR-NTF-002",
+    "priority": "P1",
+    "phase": 2,
+    "useCase": "UC-020",
+    "rules": [
+      "BR-017",
+      "BR-019",
+      "BR-022",
+      "BR-034"
+    ],
+    "acceptance": "AC-098",
+    "api": "API-049",
+    "supportingApis": [
+      "AUX-021",
+      "AUX-022"
+    ],
+    "test": "TC-098"
+  },
+  {
+    "business": "BIZ-10",
+    "functional": "FR-ADM-001",
+    "priority": "P1",
+    "phase": 2,
+    "useCase": "UC-021",
+    "rules": [
+      "BR-003",
+      "BR-020",
+      "BR-023"
+    ],
+    "acceptance": "AC-099",
+    "api": "API-050",
+    "supportingApis": [],
+    "test": "TC-099"
+  },
+  {
+    "business": "BIZ-10",
+    "functional": "FR-ADM-001",
+    "priority": "P1",
+    "phase": 2,
+    "useCase": "UC-021",
+    "rules": [
+      "BR-003",
+      "BR-020",
+      "BR-023"
+    ],
+    "acceptance": "AC-100",
+    "api": "API-050",
+    "supportingApis": [],
+    "test": "TC-100"
+  },
+  {
+    "business": "BIZ-10",
+    "functional": "FR-ADM-002",
+    "priority": "P1",
+    "phase": 2,
+    "useCase": "UC-021",
+    "rules": [
+      "BR-003",
+      "BR-020",
+      "BR-030"
+    ],
+    "acceptance": "AC-101",
+    "api": "API-051",
+    "supportingApis": [],
+    "test": "TC-101"
+  },
+  {
+    "business": "BIZ-10",
+    "functional": "FR-ADM-002",
+    "priority": "P1",
+    "phase": 2,
+    "useCase": "UC-021",
+    "rules": [
+      "BR-003",
+      "BR-020",
+      "BR-030"
+    ],
+    "acceptance": "AC-102",
+    "api": "API-051",
+    "supportingApis": [],
+    "test": "TC-102"
+  },
+  {
+    "business": "BIZ-10",
+    "functional": "FR-ADM-003",
+    "priority": "P1",
+    "phase": 2,
+    "useCase": "UC-022",
+    "rules": [
+      "BR-009",
+      "BR-020",
+      "BR-021"
+    ],
+    "acceptance": "AC-103",
+    "api": "API-052",
+    "supportingApis": [],
+    "test": "TC-103"
+  },
+  {
+    "business": "BIZ-10",
+    "functional": "FR-ADM-003",
+    "priority": "P1",
+    "phase": 2,
+    "useCase": "UC-022",
+    "rules": [
+      "BR-009",
+      "BR-020",
+      "BR-021"
+    ],
+    "acceptance": "AC-104",
+    "api": "API-052",
+    "supportingApis": [],
+    "test": "TC-104"
+  },
+  {
+    "business": "BIZ-10",
+    "functional": "FR-ADM-004",
+    "priority": "P1",
+    "phase": 2,
+    "useCase": "UC-022",
+    "rules": [
+      "BR-020",
+      "BR-021",
+      "BR-029"
+    ],
+    "acceptance": "AC-105",
+    "api": "API-053",
+    "supportingApis": [],
+    "test": "TC-105"
+  },
+  {
+    "business": "BIZ-10",
+    "functional": "FR-ADM-004",
+    "priority": "P1",
+    "phase": 2,
+    "useCase": "UC-022",
+    "rules": [
+      "BR-020",
+      "BR-021",
+      "BR-029"
+    ],
+    "acceptance": "AC-106",
+    "api": "API-053",
+    "supportingApis": [],
+    "test": "TC-106"
+  },
+  {
+    "business": "BIZ-10",
+    "functional": "FR-ADM-005",
+    "priority": "P1",
+    "phase": 2,
+    "useCase": "UC-021",
+    "rules": [
+      "BR-004",
+      "BR-020",
+      "BR-023"
+    ],
+    "acceptance": "AC-107",
+    "api": "API-054",
+    "supportingApis": [
+      "AUX-023"
+    ],
+    "test": "TC-107"
+  },
+  {
+    "business": "BIZ-10",
+    "functional": "FR-ADM-005",
+    "priority": "P1",
+    "phase": 2,
+    "useCase": "UC-021",
+    "rules": [
+      "BR-004",
+      "BR-020",
+      "BR-023"
+    ],
+    "acceptance": "AC-108",
+    "api": "API-054",
+    "supportingApis": [
+      "AUX-023"
+    ],
+    "test": "TC-108"
+  },
+  {
+    "business": "BIZ-10",
+    "functional": "FR-OPS-001",
+    "priority": "P0",
+    "phase": 1,
+    "useCase": "UC-023",
+    "rules": [
+      "BR-011",
+      "BR-012",
+      "BR-022",
+      "BR-028"
+    ],
+    "acceptance": "AC-109",
+    "api": "API-055",
+    "supportingApis": [],
+    "test": "TC-109"
+  },
+  {
+    "business": "BIZ-10",
+    "functional": "FR-OPS-001",
+    "priority": "P0",
+    "phase": 1,
+    "useCase": "UC-023",
+    "rules": [
+      "BR-011",
+      "BR-012",
+      "BR-022",
+      "BR-028"
+    ],
+    "acceptance": "AC-110",
+    "api": "API-055",
+    "supportingApis": [],
+    "test": "TC-110"
+  },
+  {
+    "business": "BIZ-10",
+    "functional": "FR-OPS-002",
+    "priority": "P1",
+    "phase": 2,
+    "useCase": "UC-023",
+    "rules": [
+      "BR-020",
+      "BR-023"
+    ],
+    "acceptance": "AC-111",
+    "api": "API-056",
+    "supportingApis": [],
+    "test": "TC-111"
+  },
+  {
+    "business": "BIZ-10",
+    "functional": "FR-OPS-002",
+    "priority": "P1",
+    "phase": 2,
+    "useCase": "UC-023",
+    "rules": [
+      "BR-020",
+      "BR-023"
+    ],
+    "acceptance": "AC-112",
+    "api": "API-056",
+    "supportingApis": [],
+    "test": "TC-112"
+  },
+  {
+    "business": "BIZ-10",
+    "functional": "FR-OPS-003",
+    "priority": "P1",
+    "phase": 2,
+    "useCase": "UC-023",
+    "rules": [
+      "BR-012",
+      "BR-020",
+      "BR-028"
+    ],
+    "acceptance": "AC-113",
+    "api": "API-057",
+    "supportingApis": [],
+    "test": "TC-113"
+  },
+  {
+    "business": "BIZ-10",
+    "functional": "FR-OPS-003",
+    "priority": "P1",
+    "phase": 2,
+    "useCase": "UC-023",
+    "rules": [
+      "BR-012",
+      "BR-020",
+      "BR-028"
+    ],
+    "acceptance": "AC-114",
+    "api": "API-057",
+    "supportingApis": [],
+    "test": "TC-114"
+  },
+  {
+    "business": "BIZ-08",
+    "functional": "FR-SHR-001",
+    "priority": "P2",
+    "phase": 4,
+    "useCase": "UC-024",
+    "rules": [
+      "BR-006",
+      "BR-027"
+    ],
+    "acceptance": "AC-115",
+    "api": "API-058",
+    "supportingApis": [
+      "AUX-024"
+    ],
+    "test": "TC-115"
+  },
+  {
+    "business": "BIZ-08",
+    "functional": "FR-SHR-001",
+    "priority": "P2",
+    "phase": 4,
+    "useCase": "UC-024",
+    "rules": [
+      "BR-006",
+      "BR-027"
+    ],
+    "acceptance": "AC-116",
+    "api": "API-058",
+    "supportingApis": [
+      "AUX-024"
+    ],
+    "test": "TC-116"
+  },
+  {
+    "business": "BIZ-08",
+    "functional": "FR-SHR-002",
+    "priority": "P2",
+    "phase": 4,
+    "useCase": "UC-024",
+    "rules": [
+      "BR-004",
+      "BR-027"
+    ],
+    "acceptance": "AC-117",
+    "api": "API-059",
+    "supportingApis": [
+      "AUX-025"
+    ],
+    "test": "TC-117"
+  },
+  {
+    "business": "BIZ-08",
+    "functional": "FR-SHR-002",
+    "priority": "P2",
+    "phase": 4,
+    "useCase": "UC-024",
+    "rules": [
+      "BR-004",
+      "BR-027"
+    ],
+    "acceptance": "AC-118",
+    "api": "API-059",
+    "supportingApis": [
+      "AUX-025"
+    ],
+    "test": "TC-118"
+  }
+]

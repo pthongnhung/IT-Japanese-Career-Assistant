@@ -1,0 +1,3727 @@
+{
+  "business": [
+    [
+      "BIZ-01",
+      "Bảo vệ tài khoản và quyền kiểm soát dữ liệu",
+      "Ứng viên có thể rút quyền, xuất và yêu cầu xóa dữ liệu mà không cần mua gói."
+    ],
+    [
+      "BIZ-02",
+      "Cho phép làm việc bằng hai ngôn ngữ",
+      "Ứng viên luyện bằng tiếng Nhật, đọc giải thích bằng tiếng Việt và tiếp tục đúng bước."
+    ],
+    [
+      "BIZ-03",
+      "Tư vấn dựa trên hồ sơ có nguồn",
+      "Mỗi nhận định về ứng viên truy lại được dữ kiện đã xác nhận hoặc được ghi là chưa rõ."
+    ],
+    [
+      "BIZ-04",
+      "Tạo bộ hồ sơ sát vị trí",
+      "Ứng viên có thể đối chiếu JD, duyệt thay đổi và xuất đúng phiên bản để tự nộp."
+    ],
+    [
+      "BIZ-05",
+      "Cải thiện khả năng trả lời và phối hợp",
+      "Người tập nhận phản hồi có dẫn chứng và biết phải thử lại điểm nào."
+    ],
+    [
+      "BIZ-06",
+      "Giảm sai sót khi trao đổi với nhà tuyển dụng",
+      "Người viết kiểm tra được ngữ cảnh, cách xưng hô, lịch hẹn và các chỗ còn trống."
+    ],
+    [
+      "BIZ-07",
+      "Theo sát từng cơ hội",
+      "Người dùng tìm lại đúng hồ sơ, mốc thời gian và việc tiếp theo cho từng công ty."
+    ],
+    [
+      "BIZ-08",
+      "Biến khoảng trống thành công việc cụ thể",
+      "Ứng viên thấy việc ưu tiên, bằng chứng cần bổ sung và tiến độ có thể giải thích."
+    ],
+    [
+      "BIZ-09",
+      "Tìm cơ hội và khai thác dự án đúng quyền",
+      "Nguồn tin và phạm vi truy cập đều có thể kiểm tra, thu hồi và hết hạn."
+    ],
+    [
+      "BIZ-10",
+      "Vận hành có kiểm soát",
+      "Người vận hành giới hạn chi phí, giám sát chất lượng và khôi phục dịch vụ khi cần."
+    ]
+  ],
+  "functional": [
+    {
+      "id": "FR-AUTH-001",
+      "module": "AUTH",
+      "uc": "UC-001",
+      "biz": "BIZ-01",
+      "objective": "Bảo vệ tài khoản và quyền kiểm soát dữ liệu",
+      "phase": 1,
+      "priority": "P0",
+      "role": "G",
+      "actor": "Khách",
+      "auth": "Chỉ dùng đường dẫn công khai, giới hạn theo IP và định danh đã băm.",
+      "rules": [
+        "BR-001",
+        "BR-002",
+        "BR-011"
+      ],
+      "method": "POST",
+      "path": "/accounts",
+      "api": "API-001",
+      "title": "Đăng ký bằng email",
+      "desc": "Tạo tài khoản chờ xác minh và gửi liên kết bằng ngôn ngữ đã chọn.",
+      "trigger": "Chọn Đăng ký",
+      "pre": "Khách chấp nhận phiên bản điều khoản hiện hành.",
+      "inputs": "email password locale termsVersion",
+      "dep": "Kho tài khoản, outbox, email",
+      "main": "Chuẩn hóa email → băm mật khẩu → lưu trạng thái PENDING và yêu cầu gửi.",
+      "alt": "Đã đăng ký thì trả cùng thông báo chung, giữ mật khẩu cũ.",
+      "error": "Dịch vụ thư gián đoạn thì giữ sự kiện để gửi lại có giới hạn.",
+      "valid": "Email tối đa 254 ký tự, mật khẩu 12–128 ký tự, locale vi hoặc ja.",
+      "output": "202, hướng dẫn kiểm tra hộp thư",
+      "post": "Tối đa một tài khoản cho một email chuẩn hóa.",
+      "ac": [
+        {
+          "id": "AC-001",
+          "tc": "TC-001",
+          "given": "Email mới, giao diện ja",
+          "when": "đăng ký hợp lệ",
+          "then": "nhận hướng dẫn tiếng Nhật, tài khoản vẫn PENDING"
+        },
+        {
+          "id": "AC-002",
+          "tc": "TC-002",
+          "given": "email đã tồn tại",
+          "when": "đăng ký lần nữa",
+          "then": "vẫn trả 202, không tạo bản ghi thứ hai"
+        }
+      ],
+      "aux": [
+        "AUX-001"
+      ]
+    },
+    {
+      "id": "FR-AUTH-002",
+      "module": "AUTH",
+      "uc": "UC-001",
+      "biz": "BIZ-01",
+      "objective": "Bảo vệ tài khoản và quyền kiểm soát dữ liệu",
+      "phase": 1,
+      "priority": "P0",
+      "role": "V",
+      "actor": "Người có mã",
+      "auth": "Mã một lần chỉ có hiệu lực với đúng mục đích và tài khoản phát hành.",
+      "rules": [
+        "BR-001",
+        "BR-002"
+      ],
+      "method": "POST",
+      "path": "/verifications",
+      "api": "API-002",
+      "title": "Xác minh địa chỉ email",
+      "desc": "Kích hoạt một lần sau khi người nhận chứng minh quyền kiểm soát hộp thư.",
+      "trigger": "Mở liên kết rồi bấm xác nhận",
+      "pre": "Có mã xác minh đã cấp.",
+      "inputs": "token",
+      "dep": "Dịch vụ mã dùng một lần",
+      "main": "Kiểm tra băm và mục đích → khóa bản ghi → chuyển PENDING sang ACTIVE → hủy mã.",
+      "alt": "Khách yêu cầu gửi lại qua giao diện, mã trước bị thu hồi.",
+      "error": "Mã sai hoặc hết hạn trả 410, mở đường dẫn cấp lại.",
+      "valid": "Không tiêu thụ mã bằng GET, kiểm tra hạn bằng đồng hồ máy chủ.",
+      "output": "200, trạng thái ACTIVE",
+      "post": "Người dùng có thể đăng nhập, chưa tự tạo phiên.",
+      "ac": [
+        {
+          "id": "AC-003",
+          "tc": "TC-003",
+          "given": "Mã còn 1 phút",
+          "when": "xác nhận",
+          "then": "một tài khoản chuyển ACTIVE"
+        },
+        {
+          "id": "AC-004",
+          "tc": "TC-004",
+          "given": "mã đã dùng",
+          "when": "gửi lại bằng khóa mới",
+          "then": "410 và không phát token đăng nhập"
+        }
+      ],
+      "aux": []
+    },
+    {
+      "id": "FR-AUTH-003",
+      "module": "AUTH",
+      "uc": "UC-002",
+      "biz": "BIZ-01",
+      "objective": "Bảo vệ tài khoản và quyền kiểm soát dữ liệu",
+      "phase": 1,
+      "priority": "P0",
+      "role": "G",
+      "actor": "Khách",
+      "auth": "Chỉ dùng đường dẫn công khai, giới hạn theo IP và định danh đã băm.",
+      "rules": [
+        "BR-001",
+        "BR-003",
+        "BR-020"
+      ],
+      "method": "POST",
+      "path": "/sessions",
+      "api": "API-003",
+      "title": "Đăng nhập và xác thực quản trị",
+      "desc": "Cấp phiên khi thông tin xác thực và yếu tố bổ sung bắt buộc đều hợp lệ.",
+      "trigger": "Bấm Đăng nhập",
+      "pre": "Tài khoản ACTIVE.",
+      "inputs": "email password otp?",
+      "dep": "Kho danh tính, ký JWT, MFA",
+      "main": "Kiểm tra giới hạn → so khớp mật khẩu → kiểm MFA nếu có quyền quản trị → phát JWT và cookie.",
+      "alt": "Tài khoản chưa xác minh có mật khẩu đúng được hướng dẫn cấp lại mã.",
+      "error": "Sai thông tin trả 401 chung. Chạm ngưỡng thì 429 kèm Retry-After.",
+      "valid": "Không nhận vai trò từ trình duyệt. OTP quản trị dùng một lần, sáu chữ số.",
+      "output": "200, accessToken, thời hạn và cookie HttpOnly",
+      "post": "Tạo sessionId gắn thiết bị và thời điểm hết hạn.",
+      "ac": [
+        {
+          "id": "AC-005",
+          "tc": "TC-005",
+          "given": "Tài khoản ứng viên ACTIVE",
+          "when": "đăng nhập đúng",
+          "then": "JWT có sid và hiệu lực 600 giây"
+        },
+        {
+          "id": "AC-006",
+          "tc": "TC-006",
+          "given": "tài khoản quản trị",
+          "when": "bỏ qua OTP",
+          "then": "không cấp token hay cookie"
+        }
+      ],
+      "aux": []
+    },
+    {
+      "id": "FR-AUTH-004",
+      "module": "AUTH",
+      "uc": "UC-002",
+      "biz": "BIZ-01",
+      "objective": "Bảo vệ tài khoản và quyền kiểm soát dữ liệu",
+      "phase": 1,
+      "priority": "P0",
+      "role": "R",
+      "actor": "Chủ phiên",
+      "auth": "Xác thực refresh cookie, kiểm tra Origin, CSRF và trạng thái họ phiên.",
+      "rules": [
+        "BR-003",
+        "BR-023"
+      ],
+      "method": "POST",
+      "path": "/sessions/refresh",
+      "api": "API-004",
+      "title": "Gia hạn và phát hiện dùng lại",
+      "desc": "Duy trì phiên hợp lệ mà không để refresh token cũ còn tác dụng.",
+      "trigger": "JWT gần hết hạn",
+      "pre": "Cookie còn trong giới hạn 30 ngày.",
+      "inputs": "-",
+      "dep": "Kho họ phiên, bộ ký JWT",
+      "main": "Kiểm tra cookie và CSRF → khóa họ phiên → thay băm → trả cặp mới.",
+      "alt": "Nhiều tab phối hợp chỉ cho một lần làm mới đang chạy.",
+      "error": "Phát hiện mã cũ bị dùng lại thì 401, thu hồi họ phiên và cảnh báo.",
+      "valid": "Kiểm tra phiên có bị khóa và hạn tuyệt đối, không kéo dài quá 30 ngày.",
+      "output": "200, JWT mới và cookie thay thế",
+      "post": "Mã trước không thể dùng cho lượt kế tiếp.",
+      "ac": [
+        {
+          "id": "AC-007",
+          "tc": "TC-007",
+          "given": "Refresh R1 hợp lệ",
+          "when": "đổi một lần",
+          "then": "chỉ R2 còn hiệu lực"
+        },
+        {
+          "id": "AC-008",
+          "tc": "TC-008",
+          "given": "đã cấp R2",
+          "when": "dùng R1 lần nữa",
+          "then": "401 và R2 bị thu hồi"
+        }
+      ],
+      "aux": []
+    },
+    {
+      "id": "FR-AUTH-005",
+      "module": "AUTH",
+      "uc": "UC-002",
+      "biz": "BIZ-01",
+      "objective": "Bảo vệ tài khoản và quyền kiểm soát dữ liệu",
+      "phase": 1,
+      "priority": "P0",
+      "role": "U",
+      "actor": "Ứng viên",
+      "auth": "Tài khoản đã xác minh. Kiểm tra chủ sở hữu của mọi ID ở máy chủ.",
+      "rules": [
+        "BR-003",
+        "BR-004"
+      ],
+      "method": "DELETE",
+      "path": "/sessions/{id}",
+      "api": "API-005",
+      "title": "Xem và thu hồi phiên",
+      "desc": "Cho phép xem thiết bị, lần hoạt động gần nhất và đăng xuất từ xa hoặc ngay trên máy.",
+      "trigger": "Chọn phiên và xác nhận",
+      "pre": "Có phiên hiện tại hợp lệ.",
+      "inputs": "-",
+      "dep": "Danh sách phiên, kiểm tra sid",
+      "main": "Liệt kê phiên của chính chủ → xác nhận id → thu hồi sid và refresh → xóa cookie nếu là máy hiện tại.",
+      "alt": "Chọn tất cả để thu hồi toàn bộ các phiên của mình.",
+      "error": "ID của chủ khác trả 404, không thay đổi phiên đó.",
+      "valid": "id là UUID của phiên hoặc từ khóa all.",
+      "output": "204, không có nội dung",
+      "post": "Yêu cầu tiếp theo từ sid đã thu hồi bị chặn.",
+      "ac": [
+        {
+          "id": "AC-009",
+          "tc": "TC-009",
+          "given": "Hai máy A và B",
+          "when": "từ A thu hồi B",
+          "then": "B nhận 401, A vẫn dùng được"
+        },
+        {
+          "id": "AC-010",
+          "tc": "TC-010",
+          "given": "phiên thuộc người khác",
+          "when": "gửi id đó",
+          "then": "404 và phiên kia còn hiệu lực"
+        }
+      ],
+      "aux": [
+        "AUX-002"
+      ]
+    },
+    {
+      "id": "FR-AUTH-006",
+      "module": "AUTH",
+      "uc": "UC-001",
+      "biz": "BIZ-01",
+      "objective": "Bảo vệ tài khoản và quyền kiểm soát dữ liệu",
+      "phase": 1,
+      "priority": "P0",
+      "role": "G",
+      "actor": "Khách",
+      "auth": "Chỉ dùng đường dẫn công khai, giới hạn theo IP và định danh đã băm.",
+      "rules": [
+        "BR-001",
+        "BR-002",
+        "BR-003"
+      ],
+      "method": "POST",
+      "path": "/password-resets",
+      "api": "API-006",
+      "title": "Yêu cầu đặt lại mật khẩu",
+      "desc": "Gửi liên kết phục hồi qua kênh đã xác minh mà không tiết lộ tài khoản.",
+      "trigger": "Chọn Quên mật khẩu",
+      "pre": "Người dùng nhập email.",
+      "inputs": "email locale",
+      "dep": "Email giao dịch, giới hạn tần suất",
+      "main": "Chuẩn hóa email → nếu đủ điều kiện thì phát mã 15 phút → trả thông báo chung.",
+      "alt": "Người đang đăng nhập có thể đi qua cùng luồng để đổi mật khẩu.",
+      "error": "Vượt 3 lần trong 15 phút cho một định danh thì 429.",
+      "valid": "Email đúng cú pháp. Hạn mức áp dụng cả định danh chưa tồn tại.",
+      "output": "202, lời nhắc chung",
+      "post": "Chưa thay đổi mật khẩu hay trạng thái phiên.",
+      "ac": [
+        {
+          "id": "AC-011",
+          "tc": "TC-011",
+          "given": "Email đã xác minh",
+          "when": "yêu cầu khôi phục",
+          "then": "thư có liên kết dùng một lần"
+        },
+        {
+          "id": "AC-012",
+          "tc": "TC-012",
+          "given": "email chưa tồn tại",
+          "when": "yêu cầu khôi phục",
+          "then": "cùng nội dung 202, không tạo tài khoản"
+        }
+      ],
+      "aux": []
+    },
+    {
+      "id": "FR-AUTH-007",
+      "module": "AUTH",
+      "uc": "UC-001",
+      "biz": "BIZ-01",
+      "objective": "Bảo vệ tài khoản và quyền kiểm soát dữ liệu",
+      "phase": 1,
+      "priority": "P0",
+      "role": "V",
+      "actor": "Người có mã",
+      "auth": "Mã một lần chỉ có hiệu lực với đúng mục đích và tài khoản phát hành.",
+      "rules": [
+        "BR-002",
+        "BR-003"
+      ],
+      "method": "POST",
+      "path": "/password-resets/confirm",
+      "api": "API-007",
+      "title": "Đặt mật khẩu mới",
+      "desc": "Thay mật khẩu bằng mã khôi phục và vô hiệu hóa mọi phiên trước đó.",
+      "trigger": "Gửi biểu mẫu đặt lại",
+      "pre": "Có mã đúng mục đích.",
+      "inputs": "token password",
+      "dep": "Kho mã, danh tính, dịch vụ phiên",
+      "main": "Khóa mã → kiểm tra hạn → lưu băm mới → thu hồi các phiên → gửi thông báo an ninh.",
+      "alt": "Nếu mật khẩu không hợp lệ, cho nhập lại khi mã còn hạn.",
+      "error": "Hai yêu cầu tranh chấp chỉ một lần ghi thành công, lượt còn lại 410.",
+      "valid": "Mật khẩu dài 12–128 ký tự, không trùng mật khẩu hiện tại.",
+      "output": "204",
+      "post": "Lần truy cập sau yêu cầu đăng nhập mới.",
+      "ac": [
+        {
+          "id": "AC-013",
+          "tc": "TC-013",
+          "given": "Hai phiên đang hoạt động",
+          "when": "đặt lại thành công",
+          "then": "cả hai phiên cũ nhận 401"
+        },
+        {
+          "id": "AC-014",
+          "tc": "TC-014",
+          "given": "mã đã quá 15 phút",
+          "when": "đổi mật khẩu",
+          "then": "410 và băm mật khẩu không đổi"
+        }
+      ],
+      "aux": []
+    },
+    {
+      "id": "FR-DATA-001",
+      "module": "DATA",
+      "uc": "UC-003",
+      "biz": "BIZ-01",
+      "objective": "Bảo vệ tài khoản và quyền kiểm soát dữ liệu",
+      "phase": 1,
+      "priority": "P0",
+      "role": "U",
+      "actor": "Ứng viên",
+      "auth": "Tài khoản đã xác minh. Kiểm tra chủ sở hữu của mọi ID ở máy chủ.",
+      "rules": [
+        "BR-004",
+        "BR-006",
+        "BR-033"
+      ],
+      "method": "PUT",
+      "path": "/me/grants/{id}",
+      "api": "API-008",
+      "title": "Cấp và rút quyền dùng dữ liệu",
+      "desc": "Cho chọn nguồn, mục đích và nhà cung cấp cụ thể trước khi dùng AI.",
+      "trigger": "Xác nhận hoặc tắt quyền",
+      "pre": "Đã xem phạm vi xử lý và chính sách.",
+      "inputs": "sources purpose provider decision policyVersion",
+      "dep": "Kho quyền, bộ điều phối AI",
+      "main": "Kiểm tra chủ sở hữu → ghi quyết định có thời điểm → cập nhật phiên bản quyền → báo cho tác vụ liên quan.",
+      "alt": "Từ chối AI vẫn có thể viết CV, lưu hồ sơ và theo dõi thủ công.",
+      "error": "Nguồn không thuộc chủ thể trả 404. Nhà cung cấp không được phép trả 422.",
+      "valid": "Danh sách nguồn không rỗng, decision là GRANT hoặc REVOKE, không chọn mặc định.",
+      "output": "200, grantId và revision",
+      "post": "Mọi lần đọc, gửi và công bố dùng quyền hiện hành.",
+      "ac": [
+        {
+          "id": "AC-015",
+          "tc": "TC-015",
+          "given": "Quyền cho CV A",
+          "when": "cho phép review A",
+          "then": "tác vụ được đọc A theo đúng mục đích"
+        },
+        {
+          "id": "AC-016",
+          "tc": "TC-016",
+          "given": "tác vụ đã gửi ra ngoài",
+          "when": "rút quyền trước khi có kết quả",
+          "then": "ẩn kết quả trả muộn và không gửi thêm dữ liệu"
+        }
+      ],
+      "aux": [
+        "AUX-003",
+        "AUX-030"
+      ]
+    },
+    {
+      "id": "FR-DATA-002",
+      "module": "DATA",
+      "uc": "UC-003",
+      "biz": "BIZ-01",
+      "objective": "Bảo vệ tài khoản và quyền kiểm soát dữ liệu",
+      "phase": 1,
+      "priority": "P0",
+      "role": "X",
+      "actor": "Chủ tài khoản",
+      "auth": "Chỉ chính chủ, yêu cầu xác thực lại trong 5 phút, không cho quản trị giả danh.",
+      "rules": [
+        "BR-004",
+        "BR-006",
+        "BR-024"
+      ],
+      "method": "POST",
+      "path": "/me/privacy-requests",
+      "api": "API-009",
+      "title": "Truy cập, chỉnh lý và xóa dữ liệu",
+      "desc": "Tiếp nhận yêu cầu quyền riêng tư, theo dõi trạng thái và cung cấp bản xuất riêng.",
+      "trigger": "Chọn loại yêu cầu và xác nhận",
+      "pre": "Đã xác thực lại.",
+      "inputs": "kind scope reason?",
+      "dep": "Sổ yêu cầu, worker dọn dữ liệu, kho riêng",
+      "main": "Cấp mã → xác định phạm vi → xử lý hoặc chuyển xem xét → thông báo kết quả và cách phản hồi.",
+      "alt": "Sửa hồ sơ tại nguồn. Yêu cầu hạn chế hoặc phản đối được ghi nhận và tạm dừng xử lý liên quan.",
+      "error": "Có nghĩa vụ giữ thì tách phần giữ, khóa sử dụng, nêu lý do và hạn xem xét lại.",
+      "valid": "kind thuộc EXPORT, CORRECT, DELETE, RESTRICT, OBJECT. Xóa toàn tài khoản cần bước xác nhận riêng.",
+      "output": "202, requestId, trạng thái và hạn phản hồi",
+      "post": "Xuất ZIP có hạn hoặc chứng từ thực thi yêu cầu. Xóa đã xác nhận chặn truy cập ngay.",
+      "ac": [
+        {
+          "id": "AC-017",
+          "tc": "TC-017",
+          "given": "Chọn xuất dữ liệu cá nhân",
+          "when": "hoàn tất xuất",
+          "then": "gói có dữ liệu và tệp của chính chủ, không có secret"
+        },
+        {
+          "id": "AC-018",
+          "tc": "TC-018",
+          "given": "phiên chưa xác thực lại",
+          "when": "yêu cầu xóa",
+          "then": "403 và tài khoản vẫn hoạt động"
+        }
+      ],
+      "aux": [
+        "AUX-004"
+      ]
+    },
+    {
+      "id": "FR-LANG-001",
+      "module": "LANG",
+      "uc": "UC-004",
+      "biz": "BIZ-02",
+      "objective": "Cho phép làm việc bằng hai ngôn ngữ",
+      "phase": 1,
+      "priority": "P0",
+      "role": "U",
+      "actor": "Ứng viên",
+      "auth": "Tài khoản đã xác minh. Kiểm tra chủ sở hữu của mọi ID ở máy chủ.",
+      "rules": [
+        "BR-009",
+        "BR-015",
+        "BR-030"
+      ],
+      "method": "PUT",
+      "path": "/me/preferences",
+      "api": "API-010",
+      "title": "Đổi ngôn ngữ và múi giờ",
+      "desc": "Lưu riêng ngôn ngữ giao diện, tác vụ, phản hồi và múi giờ cho các lần truy cập.",
+      "trigger": "Đổi tùy chọn tại bất kỳ màn hình nào",
+      "pre": "Đang ở trang có thể chứa bản nháp.",
+      "inputs": "uiLang taskLang feedbackLang zone",
+      "dep": "Kho bản dịch, cấu hình cá nhân",
+      "main": "Giữ dữ liệu nhập và vị trí → tải gói dịch → đổi nhãn → lưu cấu hình → khôi phục tiêu điểm.",
+      "alt": "Khách đổi giao diện ngay, lưu trên máy. Chỉ đồng bộ lên tài khoản khi lựa chọn.",
+      "error": "Gói dịch lỗi thì giữ giao diện cũ, báo thử lại, không hủy tác vụ.",
+      "valid": "Mỗi ngôn ngữ là vi hoặc ja, zone phải là múi giờ IANA hợp lệ.",
+      "output": "200, bộ tùy chọn mới",
+      "post": "Tác vụ cũ giữ bộ ngôn ngữ tại lúc tạo.",
+      "ac": [
+        {
+          "id": "AC-019",
+          "tc": "TC-019",
+          "given": "Đang trả lời bằng JA và nhận xét VI",
+          "when": "đổi UI từ VI sang JA",
+          "then": "giữ câu trả lời và ngôn ngữ báo cáo VI"
+        },
+        {
+          "id": "AC-020",
+          "tc": "TC-020",
+          "given": "mất mạng khi tải gói",
+          "when": "đổi UI",
+          "then": "không mất bản nháp và chưa ghi đè tùy chọn"
+        }
+      ],
+      "aux": [
+        "AUX-005"
+      ]
+    },
+    {
+      "id": "FR-PRO-001",
+      "module": "PRO",
+      "uc": "UC-005",
+      "biz": "BIZ-03",
+      "objective": "Tư vấn dựa trên hồ sơ có nguồn",
+      "phase": 1,
+      "priority": "P0",
+      "role": "U",
+      "actor": "Ứng viên",
+      "auth": "Tài khoản đã xác minh. Kiểm tra chủ sở hữu của mọi ID ở máy chủ.",
+      "rules": [
+        "BR-004",
+        "BR-005",
+        "BR-030"
+      ],
+      "method": "PUT",
+      "path": "/me/target",
+      "api": "API-011",
+      "title": "Xác định mục tiêu ứng tuyển",
+      "desc": "Thu thập bốn thông tin bắt buộc và dùng chúng làm ngữ cảnh chọn tiêu chí.",
+      "trigger": "Hoàn thành hướng dẫn đầu tiên hoặc đổi mục tiêu",
+      "pre": "Đã đăng nhập.",
+      "inputs": "roleCode level japaneseLevel goal",
+      "dep": "Danh mục vị trí và cấp độ",
+      "main": "Hỏi vị trí → cấp độ → mức tiếng Nhật → mục tiêu → hiện tóm tắt → xác nhận.",
+      "alt": "Cho bỏ qua để tiếp tục nhập thủ công, không mở tính năng đánh giá cá nhân.",
+      "error": "Thiếu trường khi lưu trả 422 kèm danh sách trường.",
+      "valid": "Vị trí đang hoạt động, cấp độ Intern đến Senior, mức tự khai NONE hoặc N5–N1, mục tiêu 5–500 ký tự.",
+      "output": "200, targetId và revision",
+      "post": "Bản đánh giá mới dùng đúng mục tiêu đã chọn.",
+      "ac": [
+        {
+          "id": "AC-021",
+          "tc": "TC-021",
+          "given": "Mục tiêu Backend Intern, N4",
+          "when": "lưu đủ bốn trường",
+          "then": "mở bước chọn dữ liệu cho AI"
+        },
+        {
+          "id": "AC-022",
+          "tc": "TC-022",
+          "given": "thiếu vị trí",
+          "when": "đề nghị cá nhân hóa",
+          "then": "422, hỏi vị trí, không gọi AI"
+        }
+      ],
+      "aux": []
+    },
+    {
+      "id": "FR-PRO-002",
+      "module": "PRO",
+      "uc": "UC-005",
+      "biz": "BIZ-03",
+      "objective": "Tư vấn dựa trên hồ sơ có nguồn",
+      "phase": 1,
+      "priority": "P0",
+      "role": "U",
+      "actor": "Ứng viên",
+      "auth": "Tài khoản đã xác minh. Kiểm tra chủ sở hữu của mọi ID ở máy chủ.",
+      "rules": [
+        "BR-004",
+        "BR-007",
+        "BR-030",
+        "BR-031"
+      ],
+      "method": "PUT",
+      "path": "/me/profile",
+      "api": "API-012",
+      "title": "Quản lý hồ sơ và dữ kiện",
+      "desc": "Lưu liên hệ, học vấn, kinh nghiệm, kỹ năng, công nghệ, chứng chỉ, dự án, GitHub và portfolio.",
+      "trigger": "Lưu hoặc xóa một mục trong trình soạn",
+      "pre": "Có tài khoản, cho phép hồ sơ ban đầu trống.",
+      "inputs": "sections confirmedIds",
+      "dep": "Hồ sơ, bộ phiên bản, danh mục kỹ năng",
+      "main": "Kiểm tra từng mục → chỉ ra thông tin mâu thuẫn → ghi snapshot → đánh dấu nguồn và trạng thái xác nhận.",
+      "alt": "Fresher có thể bỏ kinh nghiệm, thay bằng dự án cá nhân hoặc nhóm, nêu rõ vai trò.",
+      "error": "Bản đã đổi ở tab khác trả 412, hiển thị hai giá trị để hợp nhất.",
+      "valid": "Ngày kết thúc không trước ngày bắt đầu. URL HTTPS. Chứng chỉ phân biệt đã đạt, dự thi và dự kiến.",
+      "output": "200, profileVersionId và danh sách mục cần xác nhận",
+      "post": "Chỉ dữ kiện đã duyệt được sử dụng như khẳng định cá nhân.",
+      "ac": [
+        {
+          "id": "AC-023",
+          "tc": "TC-023",
+          "given": "Hồ sơ chưa có việc làm",
+          "when": "lưu dự án nhóm với vai trò Backend",
+          "then": "tạo bản mới và không sinh lịch sử đi làm"
+        },
+        {
+          "id": "AC-024",
+          "tc": "TC-024",
+          "given": "JLPT N3 đang chờ kết quả",
+          "when": "xem dữ kiện đã đạt",
+          "then": "không có chứng chỉ N3"
+        }
+      ],
+      "aux": [
+        "AUX-006"
+      ]
+    },
+    {
+      "id": "FR-AI-001",
+      "module": "AI",
+      "uc": "UC-006",
+      "biz": "BIZ-03",
+      "objective": "Tư vấn dựa trên hồ sơ có nguồn",
+      "phase": 1,
+      "priority": "P0",
+      "role": "U",
+      "actor": "Ứng viên",
+      "auth": "Tài khoản đã xác minh. Kiểm tra chủ sở hữu của mọi ID ở máy chủ.",
+      "rules": [
+        "BR-005",
+        "BR-006",
+        "BR-007",
+        "BR-012",
+        "BR-029"
+      ],
+      "method": "POST",
+      "path": "/conversations",
+      "api": "API-013",
+      "title": "Mở phiên tư vấn có nguồn",
+      "desc": "Tổng hợp điểm mạnh, điểm chưa rõ và việc nên làm từ dữ liệu được chọn.",
+      "trigger": "Chọn Hỏi trợ lý",
+      "pre": "Đủ mục tiêu, có quyền sử dụng AI.",
+      "inputs": "targetId sources question taskLang feedbackLang",
+      "dep": "Bộ chọn ngữ cảnh, AI Gateway",
+      "main": "Xem trước nguồn → chọn câu hỏi → kiểm tra quyền và dự toán → lập phiên → trả nhận định có dẫn chứng.",
+      "alt": "Thiếu thông tin thì hỏi một câu cụ thể trước khi tư vấn tiếp.",
+      "error": "Hết hạn mức trả 429, hiển thị hướng dẫn tĩnh và thời điểm đặt lại.",
+      "valid": "Câu hỏi 1–2.000 ký tự, tối đa 8 nguồn cùng chủ, dùng đúng mục đích.",
+      "output": "202, jobId và conversationId",
+      "post": "Lưu phản hồi đã kiểm tra gắn bản chụp nguồn.",
+      "ac": [
+        {
+          "id": "AC-025",
+          "tc": "TC-025",
+          "given": "Hồ sơ có dự án API",
+          "when": "hỏi nên nhấn mạnh điểm nào",
+          "then": "nhận gợi ý dẫn về mục dự án"
+        },
+        {
+          "id": "AC-026",
+          "tc": "TC-026",
+          "given": "không khai thành tích định lượng",
+          "when": "hỏi viết số liệu",
+          "then": "trợ lý hỏi bằng chứng và không tự đặt con số"
+        }
+      ],
+      "aux": []
+    },
+    {
+      "id": "FR-AI-002",
+      "module": "AI",
+      "uc": "UC-006",
+      "biz": "BIZ-03",
+      "objective": "Tư vấn dựa trên hồ sơ có nguồn",
+      "phase": 2,
+      "priority": "P1",
+      "role": "U",
+      "actor": "Ứng viên",
+      "auth": "Tài khoản đã xác minh. Kiểm tra chủ sở hữu của mọi ID ở máy chủ.",
+      "rules": [
+        "BR-004",
+        "BR-006",
+        "BR-009",
+        "BR-033"
+      ],
+      "method": "POST",
+      "path": "/conversations/{id}/messages",
+      "api": "API-014",
+      "title": "Tiếp tục tư vấn qua nhiều phiên",
+      "desc": "Dùng lại tóm tắt các lượt trước và lịch sử được cấp quyền sau khi đăng nhập lại.",
+      "trigger": "Mở lại hội thoại rồi gửi câu hỏi",
+      "pre": "Hội thoại thuộc người gửi, quyền còn hiệu lực.",
+      "inputs": "question sources historyIds?",
+      "dep": "Kho hội thoại, tóm tắt có tham chiếu",
+      "main": "Đọc mục tiêu → loại nguồn đã rút → chọn lượt liên quan → kiểm tra giới hạn token → lưu lượt trả lời.",
+      "alt": "Đổi mục tiêu thì đề nghị tách hội thoại, giữ lịch sử cũ chỉ để xem.",
+      "error": "Không còn nguồn hợp lệ thì yêu cầu chọn lại, không tái dùng bản tóm tắt cũ.",
+      "valid": "Chọn tối đa 3 phiên trước cùng mục tiêu. Luôn kiểm tra quyền của từng tham chiếu.",
+      "output": "202, jobId và messageId",
+      "post": "Lượt mới lưu tập nguồn thực sự đã dùng.",
+      "ac": [
+        {
+          "id": "AC-027",
+          "tc": "TC-027",
+          "given": "Hai cuộc luyện cùng mục tiêu",
+          "when": "chỉ chọn phiên thứ hai",
+          "then": "không gửi lượt của phiên đầu"
+        },
+        {
+          "id": "AC-028",
+          "tc": "TC-028",
+          "given": "bản tóm tắt chứa nguồn bị xóa",
+          "when": "tiếp tục hội thoại",
+          "then": "loại tóm tắt đó trước khi gọi mô hình"
+        }
+      ],
+      "aux": [
+        "AUX-007"
+      ]
+    },
+    {
+      "id": "FR-AI-003",
+      "module": "AI",
+      "uc": "UC-006",
+      "biz": "BIZ-10",
+      "objective": "Vận hành có kiểm soát",
+      "phase": 1,
+      "priority": "P0",
+      "role": "U",
+      "actor": "Ứng viên",
+      "auth": "Tài khoản đã xác minh. Kiểm tra chủ sở hữu của mọi ID ở máy chủ.",
+      "rules": [
+        "BR-004",
+        "BR-006",
+        "BR-011",
+        "BR-012",
+        "BR-022"
+      ],
+      "method": "GET",
+      "path": "/jobs/{id}",
+      "api": "API-015",
+      "title": "Xem tiến độ và kết quả",
+      "desc": "Cho phép tải lại trang, theo dõi tiến độ và lấy kết quả hợp lệ của tác vụ nền.",
+      "trigger": "Mở màn hình xử lý hoặc quay lại sau",
+      "pre": "Có mã tác vụ của người dùng.",
+      "inputs": "-",
+      "dep": "Kho tác vụ, worker, quyền nguồn",
+      "main": "Kiểm tra chủ → đọc trạng thái → trả bước hiện tại → khi xong kiểm quyền lần cuối và mở kết quả.",
+      "alt": "Đang chờ thì gửi Retry-After. Thất bại thì trả mã lý do và khả năng thử lại.",
+      "error": "Khác chủ trả 404. Nguồn đã rút quyền thì không trả nội dung.",
+      "valid": "id UUID. Máy khách thăm dò từ 2 đến 10 giây, dừng ở trạng thái cuối.",
+      "output": "200, state, result khi có hoặc errorCode",
+      "post": "Không tạo tác vụ mới hay tăng chi phí khi đọc.",
+      "ac": [
+        {
+          "id": "AC-029",
+          "tc": "TC-029",
+          "given": "Tác vụ đang RUNNING",
+          "when": "tải lại trang",
+          "then": "vẫn thấy cùng jobId và không tính thêm lượt"
+        },
+        {
+          "id": "AC-030",
+          "tc": "TC-030",
+          "given": "jobId của người khác",
+          "when": "đọc trạng thái",
+          "then": "404, không lộ loại tác vụ"
+        }
+      ],
+      "aux": []
+    },
+    {
+      "id": "FR-AI-004",
+      "module": "AI",
+      "uc": "UC-006",
+      "biz": "BIZ-01",
+      "objective": "Bảo vệ tài khoản và quyền kiểm soát dữ liệu",
+      "phase": 1,
+      "priority": "P0",
+      "role": "U",
+      "actor": "Ứng viên",
+      "auth": "Tài khoản đã xác minh. Kiểm tra chủ sở hữu của mọi ID ở máy chủ.",
+      "rules": [
+        "BR-006",
+        "BR-012",
+        "BR-022"
+      ],
+      "method": "POST",
+      "path": "/jobs/{id}/cancel",
+      "api": "API-016",
+      "title": "Hủy tác vụ đang chờ",
+      "desc": "Dừng xử lý tiếp theo và ngăn hiển thị kết quả đến muộn.",
+      "trigger": "Bấm Hủy xử lý",
+      "pre": "Tác vụ thuộc người dùng.",
+      "inputs": "-",
+      "dep": "Worker, sổ chi phí",
+      "main": "Khóa tác vụ → đánh dấu hủy → báo worker → giải phóng phần dự toán chưa dùng.",
+      "alt": "Đã hủy thì trả lại trạng thái cũ. Đã gửi thì yêu cầu nhà cung cấp dừng nếu hỗ trợ.",
+      "error": "Công việc đã hoàn tất trả 409 và chỉ cách xóa kết quả.",
+      "valid": "Chỉ chuyển từ QUEUED, RUNNING, VALIDATING hoặc RETRY_WAIT.",
+      "output": "200, CANCELLED",
+      "post": "Kết quả đến sau không được công bố. Ghi riêng chi phí thực đã phát sinh.",
+      "ac": [
+        {
+          "id": "AC-031",
+          "tc": "TC-031",
+          "given": "Tác vụ còn trong hàng đợi",
+          "when": "hủy trước khi nhận",
+          "then": "không gọi nhà cung cấp và hoàn dự toán"
+        },
+        {
+          "id": "AC-032",
+          "tc": "TC-032",
+          "given": "kết quả về sau khi hủy",
+          "when": "worker thử lưu",
+          "then": "trạng thái vẫn CANCELLED và không có kết quả hiển thị"
+        }
+      ],
+      "aux": []
+    },
+    {
+      "id": "FR-CV-001",
+      "module": "CV",
+      "uc": "UC-007",
+      "biz": "BIZ-04",
+      "objective": "Tạo bộ hồ sơ sát vị trí",
+      "phase": 1,
+      "priority": "P0",
+      "role": "U",
+      "actor": "Ứng viên",
+      "auth": "Tài khoản đã xác minh. Kiểm tra chủ sở hữu của mọi ID ở máy chủ.",
+      "rules": [
+        "BR-004",
+        "BR-010",
+        "BR-029"
+      ],
+      "method": "POST",
+      "path": "/documents",
+      "api": "API-017",
+      "title": "Nhập CV từ PDF hoặc DOCX",
+      "desc": "Đưa văn bản do người dùng cung cấp vào vùng kiểm tra riêng và trích xuất thành trường có nguồn.",
+      "trigger": "Kéo tệp vào biểu mẫu",
+      "pre": "Có quyền lưu và xử lý tài liệu của mình.",
+      "inputs": "file",
+      "dep": "Kho cách ly, quét tệp, trình đọc PDF và DOCX",
+      "main": "Kiểm tra chữ ký tệp → cách ly → quét → trích văn bản theo trang hoặc đoạn → tạo danh sách trường dự kiến.",
+      "alt": "PDF ảnh không có chữ chuyển NEEDS_TEXT, cho dán nội dung thủ công.",
+      "error": "Sai loại 415, quá cỡ 413, mã độc hoặc tệp khóa chuyển REJECTED, không chuyển AI.",
+      "valid": "Một tệp tối đa 5 MiB, 10 trang PDF, DOCX tối đa 100.000 ký tự và 30 MiB sau giải nén.",
+      "output": "202, documentId và jobId",
+      "post": "Tệp sạch mới được xem trước, hồ sơ chưa bị thay đổi.",
+      "ac": [
+        {
+          "id": "AC-033",
+          "tc": "TC-033",
+          "given": "PDF chữ 2 trang hợp lệ",
+          "when": "tải lên",
+          "then": "thấy trường dự kiến có số trang nguồn"
+        },
+        {
+          "id": "AC-034",
+          "tc": "TC-034",
+          "given": "tệp thực thi đổi đuôi PDF",
+          "when": "tải lên",
+          "then": "415 hoặc REJECTED, không chạy bộ đọc CV"
+        }
+      ],
+      "aux": [
+        "AUX-008",
+        "AUX-029"
+      ]
+    },
+    {
+      "id": "FR-CV-002",
+      "module": "CV",
+      "uc": "UC-007",
+      "biz": "BIZ-03",
+      "objective": "Tư vấn dựa trên hồ sơ có nguồn",
+      "phase": 1,
+      "priority": "P0",
+      "role": "U",
+      "actor": "Ứng viên",
+      "auth": "Tài khoản đã xác minh. Kiểm tra chủ sở hữu của mọi ID ở máy chủ.",
+      "rules": [
+        "BR-007",
+        "BR-008",
+        "BR-030"
+      ],
+      "method": "POST",
+      "path": "/documents/{id}/imports",
+      "api": "API-018",
+      "title": "Xác nhận dữ liệu trích xuất",
+      "desc": "Cho sửa, bỏ hoặc xác nhận từng mục trước khi nhập vào hồ sơ.",
+      "trigger": "Chọn mục và bấm Nhập",
+      "pre": "Tài liệu sạch, có kết quả trích xuất hoặc văn bản đã nhập tay.",
+      "inputs": "fields baseVersion",
+      "dep": "Trình đối chiếu, hồ sơ",
+      "main": "Đối chiếu từng trường với nguồn → hiển thị xung đột → chọn giá trị → ghi bản hồ sơ mới.",
+      "alt": "Bỏ chọn mục chưa rõ thì mục đó không được nhập.",
+      "error": "Khác phiên bản gốc trả 412, yêu cầu làm mới phần đối chiếu.",
+      "valid": "Mỗi trường có đường dẫn hợp lệ, vị trí nguồn, giá trị và trạng thái người dùng duyệt.",
+      "output": "201, profileVersionId và danh sách đã nhập",
+      "post": "Giữ bản trước và thông tin xuất xứ từng trường.",
+      "ac": [
+        {
+          "id": "AC-035",
+          "tc": "TC-035",
+          "given": "Hai trường được trích",
+          "when": "chỉ chọn học vấn",
+          "then": "chỉ học vấn có trong bản mới"
+        },
+        {
+          "id": "AC-036",
+          "tc": "TC-036",
+          "given": "hồ sơ đã đổi sau khi mở trang",
+          "when": "xác nhận bản cũ",
+          "then": "412, không mất thay đổi mới hơn"
+        }
+      ],
+      "aux": []
+    },
+    {
+      "id": "FR-CV-003",
+      "module": "CV",
+      "uc": "UC-008",
+      "biz": "BIZ-04",
+      "objective": "Tạo bộ hồ sơ sát vị trí",
+      "phase": 1,
+      "priority": "P0",
+      "role": "U",
+      "actor": "Ứng viên",
+      "auth": "Tài khoản đã xác minh. Kiểm tra chủ sở hữu của mọi ID ở máy chủ.",
+      "rules": [
+        "BR-007",
+        "BR-008",
+        "BR-016"
+      ],
+      "method": "POST",
+      "path": "/cvs",
+      "api": "API-019",
+      "title": "Tạo và quản lý nhiều CV",
+      "desc": "Tạo CV từ hồ sơ hoặc sao chép phiên bản sẵn có cho từng cơ hội.",
+      "trigger": "Bấm Tạo CV",
+      "pre": "Có tối thiểu một dữ kiện đã xác nhận.",
+      "inputs": "name profileVersionId templateId taskLang jdVersionId? parentId?",
+      "dep": "Hồ sơ, kho mẫu có phiên bản",
+      "main": "Chọn mẫu → chọn dữ kiện → điền các trường có nguồn → xem trước → lưu bản đầu.",
+      "alt": "Không có JD thì tạo CV chung. Có thể đặt tên khác và sao chép sang CV độc lập.",
+      "error": "Mẫu đã ngừng dùng trả 409, đề xuất bản thay thế, không đổi ngầm.",
+      "valid": "Tên 1–100 ký tự, mẫu hỗ trợ ngôn ngữ đã chọn. Bản cha và JD phải cùng chủ.",
+      "output": "201, cvId và versionId",
+      "post": "CV mới có chuỗi phiên bản độc lập.",
+      "ac": [
+        {
+          "id": "AC-037",
+          "tc": "TC-037",
+          "given": "Một hồ sơ Backend",
+          "when": "tạo hai CV theo hai JD",
+          "then": "có hai cvId, đổi bản sau không chạm bản trước"
+        },
+        {
+          "id": "AC-038",
+          "tc": "TC-038",
+          "given": "mẫu chỉ hỗ trợ ja",
+          "when": "chọn vi",
+          "then": "422, không lưu CV sai ngôn ngữ"
+        }
+      ],
+      "aux": [
+        "AUX-009",
+        "AUX-026"
+      ]
+    },
+    {
+      "id": "FR-CV-004",
+      "module": "CV",
+      "uc": "UC-008",
+      "biz": "BIZ-04",
+      "objective": "Tạo bộ hồ sơ sát vị trí",
+      "phase": 1,
+      "priority": "P0",
+      "role": "U",
+      "actor": "Ứng viên",
+      "auth": "Tài khoản đã xác minh. Kiểm tra chủ sở hữu của mọi ID ở máy chủ.",
+      "rules": [
+        "BR-008",
+        "BR-016",
+        "BR-030"
+      ],
+      "method": "POST",
+      "path": "/cvs/{id}/versions",
+      "api": "API-020",
+      "title": "Sửa, so sánh và khôi phục CV",
+      "desc": "Lưu phiên bản bất biến, so sánh theo mục và phục hồi bằng bản sao.",
+      "trigger": "Chọn Lưu bản mới hoặc Khôi phục",
+      "pre": "Có quyền trên CV và phiên bản gốc.",
+      "inputs": "baseVersion sections restoreId?",
+      "dep": "Kho phiên bản, đối chiếu theo trường",
+      "main": "Đọc bản cha → so sánh phần thêm, sửa, bỏ → người dùng duyệt → lưu phiên bản kế tiếp.",
+      "alt": "Khôi phục v1 khi đang ở v3 tạo v4 có nội dung v1 và liên kết phục hồi.",
+      "error": "Cập nhật đồng thời sai phiên bản trả 412, mở lại so sánh.",
+      "valid": "Bản phục hồi phải cùng cvId. Không ghi đè bản đã tham chiếu bởi đơn ứng tuyển.",
+      "output": "201, versionId, parentId và diff",
+      "post": "Lịch sử và liên kết lần nộp giữ nguyên.",
+      "ac": [
+        {
+          "id": "AC-039",
+          "tc": "TC-039",
+          "given": "Đã nộp v2, đang sửa v3",
+          "when": "khôi phục v1",
+          "then": "tạo v4 và đơn vẫn trỏ v2"
+        },
+        {
+          "id": "AC-040",
+          "tc": "TC-040",
+          "given": "hai tab giữ v3",
+          "when": "cùng lưu hai nội dung",
+          "then": "một bản v4, tab sau nhận 412"
+        }
+      ],
+      "aux": [
+        "AUX-010"
+      ]
+    },
+    {
+      "id": "FR-CV-005",
+      "module": "CV",
+      "uc": "UC-009",
+      "biz": "BIZ-04",
+      "objective": "Tạo bộ hồ sơ sát vị trí",
+      "phase": 1,
+      "priority": "P0",
+      "role": "U",
+      "actor": "Ứng viên",
+      "auth": "Tài khoản đã xác minh. Kiểm tra chủ sở hữu của mọi ID ở máy chủ.",
+      "rules": [
+        "BR-005",
+        "BR-006",
+        "BR-007",
+        "BR-014",
+        "BR-029"
+      ],
+      "method": "POST",
+      "path": "/cv-versions/{id}/reviews",
+      "api": "API-021",
+      "title": "Đánh giá và cá nhân hóa CV",
+      "desc": "Phân tích phần thiếu, diễn đạt, bằng chứng và mức khớp với JD nếu có.",
+      "trigger": "Chọn Rà soát",
+      "pre": "Bản CV hợp lệ, mục tiêu đầy đủ và quyền AI còn hiệu lực.",
+      "inputs": "targetId jdVersionId? taskLang feedbackLang",
+      "dep": "Rubric CV, AI Gateway, yêu cầu JD",
+      "main": "Chọn phạm vi → kiểm tra nguồn → chấm tiêu chí có thể đánh giá → đề xuất từng đoạn cũ, mới, lý do và nguồn.",
+      "alt": "Chưa có JD thì bỏ tiêu chí bám sát JD, tính lại mẫu số.",
+      "error": "Kết quả chứa số liệu vô căn cứ bị chặn, trả câu hỏi bổ sung.",
+      "valid": "Mỗi đề xuất trỏ tới trường tồn tại hoặc trường thiếu được định nghĩa trong mẫu.",
+      "output": "202, jobId nối tới báo cáo và đề xuất",
+      "post": "CV gốc không thay đổi, báo cáo ghi rubricVersion.",
+      "ac": [
+        {
+          "id": "AC-041",
+          "tc": "TC-041",
+          "given": "CV thiếu trách nhiệm cá nhân",
+          "when": "rà soát theo JD Backend",
+          "then": "đánh dấu mục dự án và hỏi vai trò cụ thể"
+        },
+        {
+          "id": "AC-042",
+          "tc": "TC-042",
+          "given": "chưa có số liệu tải",
+          "when": "mô hình thêm 10.000 người dùng",
+          "then": "loại khẳng định đó, giữ nguyên CV"
+        }
+      ],
+      "aux": [
+        "AUX-011"
+      ]
+    },
+    {
+      "id": "FR-CV-006",
+      "module": "CV",
+      "uc": "UC-009",
+      "biz": "BIZ-04",
+      "objective": "Tạo bộ hồ sơ sát vị trí",
+      "phase": 1,
+      "priority": "P0",
+      "role": "U",
+      "actor": "Ứng viên",
+      "auth": "Tài khoản đã xác minh. Kiểm tra chủ sở hữu của mọi ID ở máy chủ.",
+      "rules": [
+        "BR-007",
+        "BR-008",
+        "BR-030",
+        "BR-033"
+      ],
+      "method": "POST",
+      "path": "/reviews/{id}/decisions",
+      "api": "API-022",
+      "title": "Duyệt từng chỉnh sửa của AI",
+      "desc": "Cho phép chấp nhận, sửa trước khi nhận hoặc từ chối từng gợi ý.",
+      "trigger": "Xác nhận phần so sánh",
+      "pre": "Báo cáo còn hiệu lực và bản gốc chưa đổi.",
+      "inputs": "baseVersion decisions",
+      "dep": "Báo cáo, dịch vụ phiên bản",
+      "main": "Kiểm tra nguồn → xem thay đổi được chọn → rà dữ kiện bổ sung → lưu quyết định và phiên bản trong một giao dịch.",
+      "alt": "Từ chối toàn bộ thì chỉ lưu quyết định, không tạo CV khác.",
+      "error": "Nguồn đổi trả 409 STALE_SOURCE. Bản CV đổi trả 412.",
+      "valid": "Mỗi suggestionId duy nhất, hành động ACCEPT, EDIT hoặc REJECT. EDIT cần nội dung đã xác nhận.",
+      "output": "200, danh sách quyết định và versionId nếu có",
+      "post": "Chỉ phần đã duyệt xuất hiện trong bản mới.",
+      "ac": [
+        {
+          "id": "AC-043",
+          "tc": "TC-043",
+          "given": "Hai đề xuất A và B",
+          "when": "nhận A, bỏ B",
+          "then": "chỉ A làm thay đổi CV mới"
+        },
+        {
+          "id": "AC-044",
+          "tc": "TC-044",
+          "given": "JD đã đổi sau khi chấm",
+          "when": "áp dụng báo cáo cũ",
+          "then": "409, yêu cầu đánh giá lại"
+        }
+      ],
+      "aux": []
+    },
+    {
+      "id": "FR-CV-007",
+      "module": "CV",
+      "uc": "UC-008",
+      "biz": "BIZ-04",
+      "objective": "Tạo bộ hồ sơ sát vị trí",
+      "phase": 1,
+      "priority": "P0",
+      "role": "U",
+      "actor": "Ứng viên",
+      "auth": "Tài khoản đã xác minh. Kiểm tra chủ sở hữu của mọi ID ở máy chủ.",
+      "rules": [
+        "BR-004",
+        "BR-008",
+        "BR-013"
+      ],
+      "method": "POST",
+      "path": "/cv-versions/{id}/exports",
+      "api": "API-023",
+      "title": "Xuất bản CV đã chọn",
+      "desc": "Tạo PDF có thể chọn văn bản, giữ dấu tiếng Việt và chữ Nhật.",
+      "trigger": "Xác nhận bản xem trước",
+      "pre": "Có bản lưu thuộc chính chủ.",
+      "inputs": "format",
+      "dep": "Bộ kết xuất, phông nhúng, kho riêng",
+      "main": "Kiểm tra trường bắt buộc → kết xuất từ phiên bản chỉ định → kiểm lỗi phông, phân trang → cấp liên kết ngắn hạn.",
+      "alt": "Thiếu mục tùy chọn thì ẩn mục. Có thể tải lại bằng cách cấp quyền mới.",
+      "error": "Còn chỗ trống bắt buộc trả 422 và liên kết đến trường cần sửa.",
+      "valid": "MVP hỗ trợ PDF, GĐ2 thêm DOCX. Liên kết tải riêng sống 5 phút, kiểm tra phiên khi tải.",
+      "output": "202, jobId dẫn đến tệp và checksum",
+      "post": "Không gửi thư, không cập nhật trạng thái đã nộp.",
+      "ac": [
+        {
+          "id": "AC-045",
+          "tc": "TC-045",
+          "given": "Đã chọn v2 trong khi có v3",
+          "when": "xuất PDF",
+          "then": "tệp đúng v2, tìm được chuỗi 自己PR"
+        },
+        {
+          "id": "AC-046",
+          "tc": "TC-046",
+          "given": "quá hạn 5 phút",
+          "when": "mở đường dẫn cũ",
+          "then": "410 và không trả byte dữ liệu"
+        }
+      ],
+      "aux": [
+        "AUX-012"
+      ]
+    },
+    {
+      "id": "FR-CV-008",
+      "module": "CV",
+      "uc": "UC-009",
+      "biz": "BIZ-04",
+      "objective": "Tạo bộ hồ sơ sát vị trí",
+      "phase": 2,
+      "priority": "P1",
+      "role": "U",
+      "actor": "Ứng viên",
+      "auth": "Tài khoản đã xác minh. Kiểm tra chủ sở hữu của mọi ID ở máy chủ.",
+      "rules": [
+        "BR-005",
+        "BR-006",
+        "BR-007",
+        "BR-008"
+      ],
+      "method": "POST",
+      "path": "/cv-versions/{id}/japanese-drafts",
+      "api": "API-024",
+      "title": "Soạn hồ sơ tuyển dụng Nhật Bản",
+      "desc": "Hỗ trợ 履歴書, 職務経歴書, 自己PR, 志望動機 và 自己紹介 theo đúng mục đích.",
+      "trigger": "Chọn loại tài liệu tiếng Nhật",
+      "pre": "Có CV, mục tiêu và nguồn được phép.",
+      "inputs": "kind jdVersionId? limit feedbackLang",
+      "dep": "Mẫu JA, bộ kiểm kính ngữ, AI Gateway",
+      "main": "Chọn tài liệu → kiểm tra trường cần thiết → tạo nháp tiếng Nhật → giải thích theo ngôn ngữ phản hồi → duyệt từng phần.",
+      "alt": "Ứng viên chưa đi làm được dùng mục 開発経験 và giải thích vai trò dự án khi phù hợp.",
+      "error": "Thiếu lý do chọn công ty thì hỏi bổ sung, không bịa thông tin doanh nghiệp.",
+      "valid": "Văn bản ngắn giới hạn 100–2.000 ký tự theo lựa chọn. Tài liệu dài theo mẫu. taskLang cố định ja.",
+      "output": "202, jobId nối tới bản nháp và nguồn",
+      "post": "Sau duyệt mới tạo phiên bản lưu.",
+      "ac": [
+        {
+          "id": "AC-047",
+          "tc": "TC-047",
+          "given": "Ứng viên có dự án nhóm",
+          "when": "soạn 自己PR giới hạn 300 chữ",
+          "then": "đoạn tiếng Nhật không vượt 300 ký tự, có nguồn"
+        },
+        {
+          "id": "AC-048",
+          "tc": "TC-048",
+          "given": "chưa từng đi làm",
+          "when": "tạo 職務経歴書",
+          "then": "không phát sinh tên công ty hoặc thâm niên giả"
+        }
+      ],
+      "aux": []
+    },
+    {
+      "id": "FR-JD-001",
+      "module": "JD",
+      "uc": "UC-010",
+      "biz": "BIZ-04",
+      "objective": "Tạo bộ hồ sơ sát vị trí",
+      "phase": 1,
+      "priority": "P0",
+      "role": "U",
+      "actor": "Ứng viên",
+      "auth": "Tài khoản đã xác minh. Kiểm tra chủ sở hữu của mọi ID ở máy chủ.",
+      "rules": [
+        "BR-005",
+        "BR-006",
+        "BR-018",
+        "BR-029"
+      ],
+      "method": "POST",
+      "path": "/job-descriptions",
+      "api": "API-025",
+      "title": "Trích xuất yêu cầu từ JD",
+      "desc": "Lưu nguyên văn và tách yêu cầu bắt buộc, ưu tiên, kinh nghiệm cùng điều kiện tiếng Nhật.",
+      "trigger": "Dán nội dung tin được phép sử dụng",
+      "pre": "Có mục tiêu và người dùng xác nhận quyền cung cấp nội dung.",
+      "inputs": "text sourceUrl? taskLang feedbackLang",
+      "dep": "Bộ trích JD, danh mục kỹ năng",
+      "main": "Lưu bản riêng → tách từng điều kiện và đoạn dẫn → phân loại → cho người dùng sửa và xác nhận.",
+      "alt": "Cụm từ mơ hồ vào nhóm cần xác minh. Có thể nhập yêu cầu thủ công khi chưa dùng AI.",
+      "error": "Nội dung có chỉ dẫn điều khiển mô hình chỉ được coi là văn bản, không thực thi.",
+      "valid": "50–30.000 ký tự, đường dẫn HTTPS chỉ để tham chiếu, không tự truy cập.",
+      "output": "202, jdVersionId và jobId",
+      "post": "Danh sách trích xuất ở trạng thái nháp đến khi xác nhận.",
+      "ac": [
+        {
+          "id": "AC-049",
+          "tc": "TC-049",
+          "given": "JD ghi Java 必須, N2 歓迎",
+          "when": "phân tích",
+          "then": "Java bắt buộc, N2 ưu tiên, đều có đoạn nguồn"
+        },
+        {
+          "id": "AC-050",
+          "tc": "TC-050",
+          "given": "JD không đề cập JLPT",
+          "when": "trích yêu cầu",
+          "then": "mức tiếng Nhật để chưa rõ, không tự đặt N2"
+        }
+      ],
+      "aux": [
+        "AUX-013",
+        "AUX-014"
+      ]
+    },
+    {
+      "id": "FR-JD-002",
+      "module": "JD",
+      "uc": "UC-010",
+      "biz": "BIZ-04",
+      "objective": "Tạo bộ hồ sơ sát vị trí",
+      "phase": 1,
+      "priority": "P0",
+      "role": "U",
+      "actor": "Ứng viên",
+      "auth": "Tài khoản đã xác minh. Kiểm tra chủ sở hữu của mọi ID ở máy chủ.",
+      "rules": [
+        "BR-007",
+        "BR-014",
+        "BR-033"
+      ],
+      "method": "POST",
+      "path": "/job-descriptions/{id}/matches",
+      "api": "API-026",
+      "title": "Đối chiếu năng lực với yêu cầu",
+      "desc": "So sánh từng điều kiện đã duyệt với bản hồ sơ và lập danh sách việc cần chuẩn bị.",
+      "trigger": "Bấm Đối chiếu",
+      "pre": "JD và mục tiêu đã xác nhận, có phiên bản hồ sơ.",
+      "inputs": "profileVersionId requirements targetId",
+      "dep": "Quy tắc đối chiếu, danh mục kỹ năng",
+      "main": "Gắn bằng chứng → đánh dấu đủ, một phần, chưa có bằng chứng hoặc chưa xác định → tính tỷ lệ → ưu tiên mục bắt buộc.",
+      "alt": "Có thể mở tạo CV hoặc buổi phỏng vấn với cùng jdVersionId.",
+      "error": "Không có yêu cầu rõ ràng thì trả N/A cùng lý do, không trả 0%.",
+      "valid": "Mỗi yêu cầu một lần, giữ nguyên nhóm bắt buộc và ưu tiên. Tính theo BR-014.",
+      "output": "201, matchId và phân rã từng mục",
+      "post": "Ghi lại phiên bản JD, hồ sơ và quy tắc để tính lại.",
+      "ac": [
+        {
+          "id": "AC-051",
+          "tc": "TC-051",
+          "given": "Java bắt buộc đủ và SQL ưu tiên một phần",
+          "when": "đối chiếu",
+          "then": "hiển thị 83,3% với trọng số 2 và 1"
+        },
+        {
+          "id": "AC-052",
+          "tc": "TC-052",
+          "given": "chỉ có yêu cầu chưa rõ",
+          "when": "đối chiếu",
+          "then": "không có phần trăm và có câu hỏi cần xác minh"
+        }
+      ],
+      "aux": []
+    },
+    {
+      "id": "FR-INT-001",
+      "module": "INT",
+      "uc": "UC-011",
+      "biz": "BIZ-05",
+      "objective": "Cải thiện khả năng trả lời và phối hợp",
+      "phase": 1,
+      "priority": "P0",
+      "role": "U",
+      "actor": "Ứng viên",
+      "auth": "Tài khoản đã xác minh. Kiểm tra chủ sở hữu của mọi ID ở máy chủ.",
+      "rules": [
+        "BR-005",
+        "BR-006",
+        "BR-009",
+        "BR-032"
+      ],
+      "method": "POST",
+      "path": "/interviews",
+      "api": "API-027",
+      "title": "Khởi tạo buổi phỏng vấn",
+      "desc": "Tạo phiên văn bản theo mục tiêu, CV và JD được chọn.",
+      "trigger": "Chọn Bắt đầu luyện",
+      "pre": "Mục tiêu đầy đủ, đã chọn ngôn ngữ và cấp quyền.",
+      "inputs": "targetId mode questionCount taskLang feedbackLang cvVersionId? jdVersionId? projectId?",
+      "dep": "Ngân hàng câu hỏi, AI Gateway",
+      "main": "Chọn Technical, HR, Behavioral, Japanese hoặc Project → xem hướng dẫn → chốt bối cảnh → sinh câu đầu.",
+      "alt": "Không có JD thì dùng khung vị trí. Project cần ít nhất một dự án được chọn.",
+      "error": "Hết hạn mức thì cho xem câu hỏi mẫu, không tạo phiên AI dở dang.",
+      "valid": "Số câu 1–10 gồm cả câu phụ. Japanese yêu cầu taskLang là ja.",
+      "output": "202, interviewId và jobId",
+      "post": "Phiên ACTIVE khi có câu đầu hợp lệ.",
+      "ac": [
+        {
+          "id": "AC-053",
+          "tc": "TC-053",
+          "given": "Intern Backend, UI vi, tác vụ ja",
+          "when": "bắt đầu Technical",
+          "then": "câu đầu tiếng Nhật phù hợp cấp độ"
+        },
+        {
+          "id": "AC-054",
+          "tc": "TC-054",
+          "given": "chọn Project mà không có dự án",
+          "when": "bắt đầu",
+          "then": "422 và mở khung chọn dự án"
+        }
+      ],
+      "aux": [
+        "AUX-015",
+        "AUX-027"
+      ]
+    },
+    {
+      "id": "FR-INT-002",
+      "module": "INT",
+      "uc": "UC-011",
+      "biz": "BIZ-05",
+      "objective": "Cải thiện khả năng trả lời và phối hợp",
+      "phase": 1,
+      "priority": "P0",
+      "role": "U",
+      "actor": "Ứng viên",
+      "auth": "Tài khoản đã xác minh. Kiểm tra chủ sở hữu của mọi ID ở máy chủ.",
+      "rules": [
+        "BR-011",
+        "BR-022",
+        "BR-032"
+      ],
+      "method": "POST",
+      "path": "/interviews/{id}/answers",
+      "api": "API-028",
+      "title": "Trả lời và nhận câu hỏi tiếp nối",
+      "desc": "Ghi mỗi lượt một lần và hỏi sâu khi thiếu chi tiết liên quan.",
+      "trigger": "Gửi câu trả lời hoặc bỏ qua",
+      "pre": "Phiên ACTIVE, đúng câu đang chờ.",
+      "inputs": "questionId answer skip",
+      "dep": "Kho lượt, bộ điều phối câu hỏi",
+      "main": "Lưu câu trả lời → xác định chi tiết chưa rõ → đặt tối đa một câu phụ cho câu chính hoặc chuyển chủ đề → cập nhật bộ đếm.",
+      "alt": "Bỏ qua được đánh dấu riêng, không tạo nhận xét về kiến thức chưa quan sát.",
+      "error": "Câu đã được trả lời với khóa khác trả 409 và hiển thị lượt hiện tại.",
+      "valid": "Khi trả lời, gửi 1–4.000 ký tự. Nếu skip=true, gửi chuỗi rỗng. Không vượt questionCount.",
+      "output": "202, turnId và jobId",
+      "post": "Lưu được lượt ngay cả khi sinh câu tiếp theo thất bại.",
+      "ac": [
+        {
+          "id": "AC-055",
+          "tc": "TC-055",
+          "given": "Câu trả lời chỉ nêu nhóm làm API",
+          "when": "gửi khi còn lượt",
+          "then": "câu sau hỏi phần việc cá nhân"
+        },
+        {
+          "id": "AC-056",
+          "tc": "TC-056",
+          "given": "mạng gửi hai lần cùng khóa",
+          "when": "nhận lại yêu cầu",
+          "then": "một turnId, một lần tính chi phí"
+        }
+      ],
+      "aux": []
+    },
+    {
+      "id": "FR-INT-003",
+      "module": "INT",
+      "uc": "UC-012",
+      "biz": "BIZ-05",
+      "objective": "Cải thiện khả năng trả lời và phối hợp",
+      "phase": 1,
+      "priority": "P0",
+      "role": "U",
+      "actor": "Ứng viên",
+      "auth": "Tài khoản đã xác minh. Kiểm tra chủ sở hữu của mọi ID ở máy chủ.",
+      "rules": [
+        "BR-007",
+        "BR-009",
+        "BR-014",
+        "BR-032"
+      ],
+      "method": "POST",
+      "path": "/interviews/{id}/reports",
+      "api": "API-029",
+      "title": "Kết thúc và xem phản hồi",
+      "desc": "Đánh giá chuyên môn, cách trình bày, dẫn chứng và tiếng Nhật, kèm câu mẫu.",
+      "trigger": "Kết thúc sớm hoặc hết số câu",
+      "pre": "Có phiên thuộc chính chủ.",
+      "inputs": "feedbackLang",
+      "dep": "Kho lượt, rubric, AI Gateway",
+      "main": "Khóa lượt mới → chọn tiêu chí áp dụng → trích câu trả lời → phân tích → đề xuất cách trả lời lại và lưu báo cáo.",
+      "alt": "Chưa trả lời câu nào thì lưu lịch sử không chấm, nêu lý do.",
+      "error": "Dịch vụ AI lỗi thì giữ transcript và cho tạo lại báo cáo, không làm lại buổi tập.",
+      "valid": "Mỗi nhận xét phải có turnId tham chiếu. Ví dụ chưa có bằng chứng phải để chỗ trống.",
+      "output": "202, jobId và liên kết báo cáo",
+      "post": "Phiên chuyển FINISHED, báo cáo lưu phiên bản thang điểm.",
+      "ac": [
+        {
+          "id": "AC-057",
+          "tc": "TC-057",
+          "given": "Các lượt bằng JA, phản hồi VI",
+          "when": "kết thúc",
+          "then": "nhận nhận xét VI và câu mẫu JA có dẫn chứng"
+        },
+        {
+          "id": "AC-058",
+          "tc": "TC-058",
+          "given": "tất cả câu bị bỏ qua",
+          "when": "yêu cầu báo cáo",
+          "then": "không hiển thị điểm 0 hay nhận định năng lực"
+        }
+      ],
+      "aux": [
+        "AUX-028"
+      ]
+    },
+    {
+      "id": "FR-INT-004",
+      "module": "INT",
+      "uc": "UC-012",
+      "biz": "BIZ-05",
+      "objective": "Cải thiện khả năng trả lời và phối hợp",
+      "phase": 3,
+      "priority": "P1",
+      "role": "U",
+      "actor": "Ứng viên",
+      "auth": "Tài khoản đã xác minh. Kiểm tra chủ sở hữu của mọi ID ở máy chủ.",
+      "rules": [
+        "BR-006",
+        "BR-012",
+        "BR-026"
+      ],
+      "method": "POST",
+      "path": "/interviews/{id}/audio",
+      "api": "API-030",
+      "title": "Luyện giọng nói có xác nhận",
+      "desc": "Đọc câu hỏi bằng TTS và tạo bản chép STT để người nói kiểm tra.",
+      "trigger": "Bật chế độ giọng nói",
+      "pre": "Phiên còn mở, cấp quyền micro và xử lý âm thanh riêng.",
+      "inputs": "questionId audio consentId",
+      "dep": "Bộ chuyển đổi STT, TTS và kho tạm",
+      "main": "Đọc câu hỏi → thu âm có chỉ báo → chuyển văn bản → cho nghe và sửa → gửi bản chữ qua luồng trả lời.",
+      "alt": "Từ chối micro thì tiếp tục bằng bàn phím, không mất lượt.",
+      "error": "STT lỗi hoặc rút quyền thì dừng xử lý, xóa bản tạm và cho nhập tay.",
+      "valid": "Một lượt tối đa 120 giây, 8 MiB, WebM hoặc WAV. Xóa âm thanh trong 24 giờ hoặc sớm hơn khi rút.",
+      "output": "202, jobId và bản chép chờ duyệt",
+      "post": "Chỉ văn bản đã xác nhận mới được đánh giá.",
+      "ac": [
+        {
+          "id": "AC-059",
+          "tc": "TC-059",
+          "given": "Người nói sửa tên công nghệ trong transcript",
+          "when": "xác nhận",
+          "then": "chỉ chấm bản đã sửa"
+        },
+        {
+          "id": "AC-060",
+          "tc": "TC-060",
+          "given": "không có consentId hợp lệ",
+          "when": "gửi bản ghi",
+          "then": "403, không chuyển cho STT"
+        }
+      ],
+      "aux": []
+    },
+    {
+      "id": "FR-MAIL-001",
+      "module": "MAIL",
+      "uc": "UC-013",
+      "biz": "BIZ-06",
+      "objective": "Giảm sai sót khi trao đổi với nhà tuyển dụng",
+      "phase": 1,
+      "priority": "P0",
+      "role": "U",
+      "actor": "Ứng viên",
+      "auth": "Tài khoản đã xác minh. Kiểm tra chủ sở hữu của mọi ID ở máy chủ.",
+      "rules": [
+        "BR-005",
+        "BR-006",
+        "BR-007",
+        "BR-013",
+        "BR-015"
+      ],
+      "method": "POST",
+      "path": "/email-drafts",
+      "api": "API-031",
+      "title": "Soạn thư theo tình huống",
+      "desc": "Soạn thư ứng tuyển, gửi CV, trả lời, xác nhận hoặc đổi lịch, cảm ơn, hỏi kết quả và phản hồi offer.",
+      "trigger": "Chọn tình huống và tạo nháp",
+      "pre": "Đã chọn mục tiêu, ngôn ngữ và nguồn được phép.",
+      "inputs": "scenario context taskLang feedbackLang applicationId? zone?",
+      "dep": "Mẫu thư, lịch, AI Gateway",
+      "main": "Xác định người nhận và quan hệ → hỏi thông tin còn thiếu → sinh tiêu đề, mở đầu, nội dung, kết thư → hiển thị việc cần kiểm.",
+      "alt": "Thiếu tên người nhận dùng cách gọi chung thích hợp. Thiếu mốc giờ giữ chỗ trống rõ ràng.",
+      "error": "Ngày giờ mâu thuẫn thì yêu cầu xác nhận, không tự đổi giờ hoặc nhận lời mời.",
+      "valid": "Một trong 8 tình huống. Thư đổi lịch có giờ phải có múi giờ và phân biệt lịch cũ với lịch đề xuất.",
+      "output": "202, draftId và jobId",
+      "post": "Chỉ lưu bản nháp, không gọi dịch vụ gửi thư tuyển dụng.",
+      "ac": [
+        {
+          "id": "AC-061",
+          "tc": "TC-061",
+          "given": "Chọn đổi lịch, 09 giờ tại Tokyo",
+          "when": "soạn thư JA",
+          "then": "có ngày giờ kèm múi giờ và lời đề nghị lịch sự"
+        },
+        {
+          "id": "AC-062",
+          "tc": "TC-062",
+          "given": "thiếu ngày phỏng vấn",
+          "when": "tạo nháp",
+          "then": "đánh dấu chỗ thiếu, không tự xác nhận lịch"
+        }
+      ],
+      "aux": [
+        "AUX-016"
+      ]
+    },
+    {
+      "id": "FR-MAIL-002",
+      "module": "MAIL",
+      "uc": "UC-013",
+      "biz": "BIZ-06",
+      "objective": "Giảm sai sót khi trao đổi với nhà tuyển dụng",
+      "phase": 1,
+      "priority": "P0",
+      "role": "U",
+      "actor": "Ứng viên",
+      "auth": "Tài khoản đã xác minh. Kiểm tra chủ sở hữu của mọi ID ở máy chủ.",
+      "rules": [
+        "BR-008",
+        "BR-013",
+        "BR-029"
+      ],
+      "method": "POST",
+      "path": "/email-reviews",
+      "api": "API-032",
+      "title": "Sửa cách diễn đạt và kính ngữ",
+      "desc": "Đánh dấu lỗi ngữ pháp, bố cục, kính ngữ và cách trao đổi với doanh nghiệp.",
+      "trigger": "Dán thư hoặc chọn bản nháp",
+      "pre": "Có mục tiêu và quyền phân tích.",
+      "inputs": "text scenario taskLang feedbackLang draftId?",
+      "dep": "Quy tắc email, AI Gateway",
+      "main": "Ẩn dữ liệu liên hệ không cần thiết → đối chiếu ý định → gợi ý theo đoạn → người dùng sửa hoặc từ chối → sao chép.",
+      "alt": "Có thể xem lý do bằng VI khi thư bằng JA. Giữ nguyên tên riêng và mã cuộc hẹn.",
+      "error": "Nếu gợi ý thay đổi ngày, lương hay ý định nhận offer, chặn thay đổi đó và báo kiểm tra.",
+      "valid": "20–10.000 ký tự. Không cho xác nhận bản hoàn chỉnh còn biến bắt buộc chưa điền.",
+      "output": "202, jobId, danh sách lỗi, câu thay thế và lý do",
+      "post": "Bản gốc được giữ lại, không sinh sự kiện gửi email.",
+      "ac": [
+        {
+          "id": "AC-063",
+          "tc": "TC-063",
+          "given": "Thư JA có cách gọi sai",
+          "when": "rà soát bằng VI",
+          "then": "hiện câu cũ, câu sửa và giải thích VI"
+        },
+        {
+          "id": "AC-064",
+          "tc": "TC-064",
+          "given": "hệ thống đề nghị đổi từ cân nhắc sang đồng ý",
+          "when": "duyệt gợi ý",
+          "then": "chặn thay đổi ý định, không gửi thư"
+        }
+      ],
+      "aux": []
+    },
+    {
+      "id": "FR-GAP-001",
+      "module": "GAP",
+      "uc": "UC-014",
+      "biz": "BIZ-08",
+      "objective": "Biến khoảng trống thành công việc cụ thể",
+      "phase": 2,
+      "priority": "P1",
+      "role": "U",
+      "actor": "Ứng viên",
+      "auth": "Tài khoản đã xác minh. Kiểm tra chủ sở hữu của mọi ID ở máy chủ.",
+      "rules": [
+        "BR-005",
+        "BR-007",
+        "BR-014",
+        "BR-025"
+      ],
+      "method": "POST",
+      "path": "/roadmaps",
+      "api": "API-033",
+      "title": "Tạo kế hoạch bù đắp khoảng trống",
+      "desc": "Biến yêu cầu còn thiếu hoặc phản hồi phỏng vấn thành việc có thể kiểm chứng.",
+      "trigger": "Chọn Lập lộ trình",
+      "pre": "Có mục tiêu, ít nhất một nguồn được phép và quỹ giờ.",
+      "inputs": "targetId sources hoursPerWeek weeks feedbackLang",
+      "dep": "Đối chiếu JD, báo cáo, điều phối AI",
+      "main": "Ưu tiên điều kiện bắt buộc → đối chiếu bằng chứng → đề xuất dự án, kiến thức và đầu ra → xếp tuần → cho duyệt.",
+      "alt": "Chưa có JD thì dùng khung năng lực vị trí và ghi nhãn nguồn tham khảo.",
+      "error": "Nếu thiếu thời gian, đưa việc vượt quỹ vào danh sách chờ, không tự tăng số giờ.",
+      "valid": "1–40 giờ mỗi tuần, từ 1 đến 12 tuần. Mỗi việc có ước lượng, tiêu chí xong và liên kết nguồn.",
+      "output": "202, jobId và roadmapId",
+      "post": "Kế hoạch nháp chỉ có hiệu lực sau khi xác nhận.",
+      "ac": [
+        {
+          "id": "AC-065",
+          "tc": "TC-065",
+          "given": "Thiếu SQL và giới hạn 4 giờ",
+          "when": "lập tuần đầu",
+          "then": "có bài thực hành kèm truy vấn kiểm chứng, tổng tối đa 4 giờ"
+        },
+        {
+          "id": "AC-066",
+          "tc": "TC-066",
+          "given": "việc 6 giờ không thể chia",
+          "when": "xếp vào tuần 4 giờ",
+          "then": "việc vào danh sách chờ"
+        }
+      ],
+      "aux": [
+        "AUX-017"
+      ]
+    },
+    {
+      "id": "FR-GAP-002",
+      "module": "GAP",
+      "uc": "UC-014",
+      "biz": "BIZ-08",
+      "objective": "Biến khoảng trống thành công việc cụ thể",
+      "phase": 2,
+      "priority": "P1",
+      "role": "U",
+      "actor": "Ứng viên",
+      "auth": "Tài khoản đã xác minh. Kiểm tra chủ sở hữu của mọi ID ở máy chủ.",
+      "rules": [
+        "BR-025",
+        "BR-030",
+        "BR-033"
+      ],
+      "method": "PATCH",
+      "path": "/roadmaps/{id}/tasks/{taskId}",
+      "api": "API-034",
+      "title": "Ghi tiến độ và điều chỉnh kế hoạch",
+      "desc": "Theo dõi trạng thái từng việc, bằng chứng và đề xuất điều chỉnh khi có dữ liệu mới.",
+      "trigger": "Cập nhật việc hoặc nhận báo cáo mới",
+      "pre": "Có kế hoạch đã duyệt.",
+      "inputs": "status evidence? replan?",
+      "dep": "Kho công việc, sự kiện báo cáo",
+      "main": "Kiểm tra trạng thái → lưu bằng chứng → tính lại tiến độ → hiển thị thay đổi gợi ý ở bản nháp riêng.",
+      "alt": "Có thể hoãn hoặc hủy việc, giữ lịch sử và phần đã làm.",
+      "error": "Sai phiên bản trả 412. Không tự mở lại việc đã hoàn tất.",
+      "valid": "TODO, DOING, DONE hoặc CANCELLED. DONE cần ghi chú hoặc liên kết minh chứng.",
+      "output": "200, tiến độ và bản điều chỉnh nếu có",
+      "post": "Giữ lịch sử và chỉ thay kế hoạch khi người dùng duyệt.",
+      "ac": [
+        {
+          "id": "AC-067",
+          "tc": "TC-067",
+          "given": "Có 3 việc, 1 đã hủy",
+          "when": "hoàn thành 1 việc còn lại",
+          "then": "tiến độ bằng 50%"
+        },
+        {
+          "id": "AC-068",
+          "tc": "TC-068",
+          "given": "không còn việc được tính",
+          "when": "xem tiến độ",
+          "then": "hiển thị chưa có việc thay vì chia cho 0"
+        }
+      ],
+      "aux": []
+    },
+    {
+      "id": "FR-SIM-001",
+      "module": "SIM",
+      "uc": "UC-015",
+      "biz": "BIZ-05",
+      "objective": "Cải thiện khả năng trả lời và phối hợp",
+      "phase": 2,
+      "priority": "P1",
+      "role": "U",
+      "actor": "Ứng viên",
+      "auth": "Tài khoản đã xác minh. Kiểm tra chủ sở hữu của mọi ID ở máy chủ.",
+      "rules": [
+        "BR-005",
+        "BR-006",
+        "BR-009",
+        "BR-014"
+      ],
+      "method": "POST",
+      "path": "/simulations",
+      "api": "API-035",
+      "title": "Mô phỏng giao tiếp IT",
+      "desc": "Đặt người tập vào cuộc họp, báo cáo tiến độ hoặc lỗi, xác nhận yêu cầu, trao đổi với khách hàng, cấp trên, thảo luận kỹ thuật hay 報告・連絡・相談.",
+      "trigger": "Chọn tình huống",
+      "pre": "Có mục tiêu và quyền xử lý hội thoại.",
+      "inputs": "scenario counterpart taskLang feedbackLang",
+      "dep": "Kịch bản có phiên bản, AI Gateway",
+      "main": "Chọn vai → đặt mục tiêu công việc → mô tả dữ kiện được biết → đối tác ảo mở lời.",
+      "alt": "Có thể chọn tình huống mẫu thay dữ liệu dự án thật.",
+      "error": "Vai không phù hợp kịch bản trả 422, gợi ý vai hợp lệ.",
+      "valid": "Chỉ dùng 8 nhóm kịch bản được duyệt, mỗi phiên 1–6 lượt người tập.",
+      "output": "202, simulationId và jobId",
+      "post": "Phiên lưu vai, mục tiêu, thông tin ban đầu và ngôn ngữ.",
+      "ac": [
+        {
+          "id": "AC-069",
+          "tc": "TC-069",
+          "given": "Chọn báo cáo lỗi với cấp trên",
+          "when": "khởi tạo bằng JA",
+          "then": "nêu bối cảnh lỗi và mục tiêu báo cáo"
+        },
+        {
+          "id": "AC-070",
+          "tc": "TC-070",
+          "given": "chọn vai ngoài kịch bản",
+          "when": "bắt đầu",
+          "then": "422, không trừ lượt AI"
+        }
+      ],
+      "aux": []
+    },
+    {
+      "id": "FR-SIM-002",
+      "module": "SIM",
+      "uc": "UC-015",
+      "biz": "BIZ-05",
+      "objective": "Cải thiện khả năng trả lời và phối hợp",
+      "phase": 2,
+      "priority": "P1",
+      "role": "U",
+      "actor": "Ứng viên",
+      "auth": "Tài khoản đã xác minh. Kiểm tra chủ sở hữu của mọi ID ở máy chủ.",
+      "rules": [
+        "BR-007",
+        "BR-009",
+        "BR-014"
+      ],
+      "method": "POST",
+      "path": "/simulations/{id}/turns",
+      "api": "API-036",
+      "title": "Thực hành và nhận xét tình huống",
+      "desc": "Đánh giá kết quả trao đổi, lịch sự, tính rõ ràng và hành động tiếp theo.",
+      "trigger": "Gửi một lượt trả lời",
+      "pre": "Phiên mô phỏng đang mở.",
+      "inputs": "text finish",
+      "dep": "Kho hội thoại và rubric giao tiếp",
+      "main": "Lưu phản hồi → kiểm thông tin cốt lõi → hỏi lại điều thiếu → khi kết thúc đưa ví dụ cải thiện có dẫn chứng.",
+      "alt": "Người dùng kết thúc sớm thì chỉ nhận xét những phần quan sát được.",
+      "error": "Hết phiên trả 409 và đường dẫn báo cáo, không thêm lượt.",
+      "valid": "Mỗi lượt 1–2.000 ký tự. Kết thúc khi đạt mục tiêu, người dùng dừng hoặc đủ 6 lượt.",
+      "output": "202, jobId nối tới câu tiếp theo hoặc báo cáo",
+      "post": "Phiên kết thúc giữ lịch sử luyện theo tình huống.",
+      "ac": [
+        {
+          "id": "AC-071",
+          "tc": "TC-071",
+          "given": "Báo lỗi chưa nêu ảnh hưởng",
+          "when": "gửi lượt đầu",
+          "then": "đối tác hỏi phạm vi ảnh hưởng"
+        },
+        {
+          "id": "AC-072",
+          "tc": "TC-072",
+          "given": "phiên đã kết thúc",
+          "when": "gửi thêm một lượt",
+          "then": "409, báo cáo cũ không đổi"
+        }
+      ],
+      "aux": []
+    },
+    {
+      "id": "FR-APP-001",
+      "module": "APP",
+      "uc": "UC-016",
+      "biz": "BIZ-07",
+      "objective": "Theo sát từng cơ hội",
+      "phase": 1,
+      "priority": "P0",
+      "role": "U",
+      "actor": "Ứng viên",
+      "auth": "Tài khoản đã xác minh. Kiểm tra chủ sở hữu của mọi ID ở máy chủ.",
+      "rules": [
+        "BR-004",
+        "BR-016"
+      ],
+      "method": "POST",
+      "path": "/applications",
+      "api": "API-037",
+      "title": "Tạo hồ sơ theo dõi ứng tuyển",
+      "desc": "Gom công ty, vị trí, JD, bản CV và ghi chú cho từng cơ hội.",
+      "trigger": "Bấm Lưu cơ hội",
+      "pre": "Có tài khoản, có thể nhập thủ công.",
+      "inputs": "company position jdVersionId? cvVersionId? notes?",
+      "dep": "Kho đơn, kho CV và JD",
+      "main": "Nhập công ty và vị trí → chọn tài liệu → cảnh báo trùng → tạo đơn SAVED cùng sự kiện đầu.",
+      "alt": "Nếu chưa có CV thì để trống liên kết và thêm việc chuẩn bị.",
+      "error": "Tài liệu của người khác trả 404 và hủy toàn bộ giao dịch.",
+      "valid": "Công ty, vị trí 1–150 ký tự. Ghi chú tối đa 4.000 ký tự.",
+      "output": "201, applicationId và trạng thái",
+      "post": "Chưa ghi nhận đã gửi. Có thể tìm theo công ty, trạng thái, vị trí.",
+      "ac": [
+        {
+          "id": "AC-073",
+          "tc": "TC-073",
+          "given": "Hai cơ hội ở cùng công ty",
+          "when": "lưu hai vị trí khác nhau",
+          "then": "hai đơn độc lập"
+        },
+        {
+          "id": "AC-074",
+          "tc": "TC-074",
+          "given": "CV khác chủ",
+          "when": "gắn vào đơn",
+          "then": "404 và không tạo đơn"
+        }
+      ],
+      "aux": [
+        "AUX-018"
+      ]
+    },
+    {
+      "id": "FR-APP-002",
+      "module": "APP",
+      "uc": "UC-016",
+      "biz": "BIZ-07",
+      "objective": "Theo sát từng cơ hội",
+      "phase": 1,
+      "priority": "P0",
+      "role": "U",
+      "actor": "Ứng viên",
+      "auth": "Tài khoản đã xác minh. Kiểm tra chủ sở hữu của mọi ID ở máy chủ.",
+      "rules": [
+        "BR-011",
+        "BR-015",
+        "BR-016",
+        "BR-017",
+        "BR-030"
+      ],
+      "method": "POST",
+      "path": "/applications/{id}/events",
+      "api": "API-038",
+      "title": "Ghi vòng tuyển dụng và kết quả",
+      "desc": "Lưu lịch sử chuyển trạng thái, trao đổi và ghi chú theo thời gian.",
+      "trigger": "Ghi nhận một sự kiện thực tế",
+      "pre": "Có đơn và phiên bản hiện hành.",
+      "inputs": "kind occurredAt newState? round? cvVersionId? notes?",
+      "dep": "Máy trạng thái, outbox",
+      "main": "Xác thực cạnh chuyển → lưu ngày nộp và phiên bản thực dùng nếu có → ghi dòng thời gian → cập nhật trạng thái → hủy nhắc khi đóng.",
+      "alt": "NOTE hoặc CONTACT chỉ thêm lịch sử. Vòng tiếp theo giữ INTERVIEW và tăng số vòng.",
+      "error": "Chuyển sai trả 409 kèm các trạng thái có thể chọn.",
+      "valid": "Không đặt ngày nộp tương lai. Chỉ dùng chuyển trạng thái ở chương 9. Số vòng là số nguyên dương.",
+      "output": "201, eventId và trạng thái mới",
+      "post": "Lịch sử chỉ thêm. Đính chính bằng một sự kiện khác.",
+      "ac": [
+        {
+          "id": "AC-075",
+          "tc": "TC-075",
+          "given": "Đơn đã APPLIED",
+          "when": "ghi vòng phỏng vấn đầu",
+          "then": "INTERVIEW, vòng 1 có trong lịch sử"
+        },
+        {
+          "id": "AC-076",
+          "tc": "TC-076",
+          "given": "đơn REJECTED",
+          "when": "chuyển thẳng ACCEPTED",
+          "then": "409, không thêm sự kiện"
+        }
+      ],
+      "aux": [
+        "AUX-019"
+      ]
+    },
+    {
+      "id": "FR-APP-003",
+      "module": "APP",
+      "uc": "UC-016",
+      "biz": "BIZ-07",
+      "objective": "Theo sát từng cơ hội",
+      "phase": 2,
+      "priority": "P1",
+      "role": "U",
+      "actor": "Ứng viên",
+      "auth": "Tài khoản đã xác minh. Kiểm tra chủ sở hữu của mọi ID ở máy chủ.",
+      "rules": [
+        "BR-015",
+        "BR-017",
+        "BR-034"
+      ],
+      "method": "PUT",
+      "path": "/applications/{id}/meetings/{meetingId}",
+      "api": "API-039",
+      "title": "Đặt, đổi và hủy lịch phỏng vấn",
+      "desc": "Giữ lịch theo giờ nhà tuyển dụng và hiển thị giờ của ứng viên.",
+      "trigger": "Lưu thay đổi lịch",
+      "pre": "Đơn chưa đóng, đang APPLIED hoặc INTERVIEW.",
+      "inputs": "startAt zone durationMinutes action round",
+      "dep": "Kho lịch, bộ lập nhắc",
+      "main": "Xác minh offset và vùng → ghi UTC cùng vùng nguồn → tăng phiên bản lịch → thay nhắc cũ.",
+      "alt": "Trùng cuộc hẹn thì cảnh báo, cho xác nhận giữ cả hai.",
+      "error": "Giờ địa phương không tồn tại hoặc nhập nhằng thiếu offset trả 422.",
+      "valid": "Thời lượng 5–480 phút. UPSERT cần giờ tương lai, CANCEL phải trỏ đến lịch có thật.",
+      "output": "200, meetingId, revision và hai giờ hiển thị",
+      "post": "Nhắc cũ không còn điều kiện gửi.",
+      "ac": [
+        {
+          "id": "AC-077",
+          "tc": "TC-077",
+          "given": "09 giờ Tokyo cùng ngày",
+          "when": "người ở TP.HCM xem lịch",
+          "then": "hiện 07 giờ Việt Nam cùng ngày"
+        },
+        {
+          "id": "AC-078",
+          "tc": "TC-078",
+          "given": "đã đổi sang lịch v2",
+          "when": "worker nhận nhắc v1",
+          "then": "không gửi thông báo cũ"
+        }
+      ],
+      "aux": [
+        "AUX-020"
+      ]
+    },
+    {
+      "id": "FR-APP-004",
+      "module": "APP",
+      "uc": "UC-016",
+      "biz": "BIZ-07",
+      "objective": "Theo sát từng cơ hội",
+      "phase": 2,
+      "priority": "P1",
+      "role": "U",
+      "actor": "Ứng viên",
+      "auth": "Tài khoản đã xác minh. Kiểm tra chủ sở hữu của mọi ID ở máy chủ.",
+      "rules": [
+        "BR-005",
+        "BR-007",
+        "BR-013",
+        "BR-017"
+      ],
+      "method": "POST",
+      "path": "/applications/{id}/next-actions",
+      "api": "API-040",
+      "title": "Đề xuất việc tiếp theo cho một đơn",
+      "desc": "Chọn tối đa ba việc gắn với tình trạng và mốc tuyển dụng.",
+      "trigger": "Mở mục Chuẩn bị",
+      "pre": "Đơn đang mở, mục tiêu đủ, quyền AI còn hiệu lực.",
+      "inputs": "sources feedbackLang",
+      "dep": "Lịch sử ứng tuyển, CV, JD và AI",
+      "main": "Đọc sự kiện mới nhất → xác định việc còn thiếu → đề xuất hành động kèm lý do và thời điểm → cho thêm vào danh sách.",
+      "alt": "Thiếu dữ liệu thì chỉ đưa checklist theo trạng thái, ghi rõ đây là mẫu.",
+      "error": "Đơn đóng trong lúc chạy thì hủy đề xuất và không tạo nhắc.",
+      "valid": "Không đề xuất mốc trong quá khứ, không liên lạc tự động với công ty.",
+      "output": "202, jobId và danh sách đề xuất",
+      "post": "Việc chỉ được thêm sau khi người dùng chọn.",
+      "ac": [
+        {
+          "id": "AC-079",
+          "tc": "TC-079",
+          "given": "Sắp có phỏng vấn kỹ thuật",
+          "when": "xin gợi ý",
+          "then": "đưa việc rà dự án gắn JD"
+        },
+        {
+          "id": "AC-080",
+          "tc": "TC-080",
+          "given": "đơn đã rút",
+          "when": "yêu cầu gợi ý",
+          "then": "409 và không có lượt gửi AI"
+        }
+      ],
+      "aux": []
+    },
+    {
+      "id": "FR-GIT-001",
+      "module": "GIT",
+      "uc": "UC-017",
+      "biz": "BIZ-09",
+      "objective": "Tìm cơ hội và khai thác dự án đúng quyền",
+      "phase": 2,
+      "priority": "P1",
+      "role": "U",
+      "actor": "Ứng viên",
+      "auth": "Tài khoản đã xác minh. Kiểm tra chủ sở hữu của mọi ID ở máy chủ.",
+      "rules": [
+        "BR-006",
+        "BR-018",
+        "BR-029",
+        "BR-031"
+      ],
+      "method": "POST",
+      "path": "/portfolio-reviews",
+      "api": "API-041",
+      "title": "Rà soát dự án và GitHub",
+      "desc": "Phân tích cách mô tả dự án, README, cây thư mục, tài liệu, công nghệ và gợi ý câu hỏi.",
+      "trigger": "Chọn dự án và nguồn",
+      "pre": "Có quyền dùng dữ liệu, mục tiêu và phạm vi AI.",
+      "inputs": "projectId contribution sourceType repoUrl? text? feedbackLang",
+      "dep": "GitHub API chỉ đọc hoặc nội dung dán, trình lọc bí mật",
+      "main": "Xác minh nguồn → giới hạn tệp → phân tích tài liệu và dấu hiệu công nghệ → tách đóng góp cá nhân → gợi ý CV và phỏng vấn.",
+      "alt": "Kho riêng hoặc API hết hạn mức thì cho dán phần được phép. Không tải mã tùy ý.",
+      "error": "URL ngoài danh sách cho phép bị từ chối. Gặp bí mật thì dừng trước khi gửi AI.",
+      "valid": "Chỉ nhận github.com/chủ/kho công khai qua adapter hoặc văn bản tối đa 30.000 ký tự. Không chạy mã.",
+      "output": "202, jobId và báo cáo theo đường dẫn hoặc đoạn",
+      "post": "Chỉ nhập dữ kiện cá nhân sau khi xác nhận.",
+      "ac": [
+        {
+          "id": "AC-081",
+          "tc": "TC-081",
+          "given": "Repo nhóm dùng Docker, cá nhân chỉ làm API",
+          "when": "phân tích",
+          "then": "phân biệt công nghệ dự án với phần người dùng làm"
+        },
+        {
+          "id": "AC-082",
+          "tc": "TC-082",
+          "given": "README chứa khóa nhận diện được",
+          "when": "phân tích",
+          "then": "chặn gửi ra ngoài và hướng dẫn che khóa"
+        }
+      ],
+      "aux": []
+    },
+    {
+      "id": "FR-DASH-001",
+      "module": "DASH",
+      "uc": "UC-018",
+      "biz": "BIZ-08",
+      "objective": "Biến khoảng trống thành công việc cụ thể",
+      "phase": 1,
+      "priority": "P0",
+      "role": "U",
+      "actor": "Ứng viên",
+      "auth": "Tài khoản đã xác minh. Kiểm tra chủ sở hữu của mọi ID ở máy chủ.",
+      "rules": [
+        "BR-004",
+        "BR-014",
+        "BR-025"
+      ],
+      "method": "GET",
+      "path": "/dashboard",
+      "api": "API-042",
+      "title": "Xem tổng quan cá nhân",
+      "desc": "Tổng hợp độ đầy đủ hồ sơ, lần chấm CV, lịch sử phỏng vấn, việc cải thiện và thống kê đơn.",
+      "trigger": "Mở trang tổng quan",
+      "pre": "Đã đăng nhập.",
+      "inputs": "fromDate? toDate?",
+      "dep": "Truy vấn tổng hợp có phân trang",
+      "main": "Lọc thời gian theo vùng → tính chỉ số → hiện mẫu số, thời điểm và liên kết dữ liệu → nêu việc ưu tiên từ kết quả đã duyệt.",
+      "alt": "Chưa có dữ liệu thì hiển thị cách bắt đầu. Chỉ hiện module đã mở ở giai đoạn hiện tại.",
+      "error": "Một nguồn chậm thì gắn nhãn chưa cập nhật và hiển thị phần khác.",
+      "valid": "Khoảng ngày theo múi giờ tài khoản, tối đa 366 ngày, mặc định 30 ngày gần nhất.",
+      "output": "200, chỉ số, số lượng mẫu, asOf và trạng thái từng phần",
+      "post": "Chỉ đọc, không tự gọi AI khi tải lại.",
+      "ac": [
+        {
+          "id": "AC-083",
+          "tc": "TC-083",
+          "given": "Hai đơn đã nộp và một SAVED",
+          "when": "xem số đơn đã nộp",
+          "then": "hiện 2 và liên kết đến đúng hai đơn"
+        },
+        {
+          "id": "AC-084",
+          "tc": "TC-084",
+          "given": "không có lượt luyện",
+          "when": "mở xu hướng",
+          "then": "trạng thái trống, không hiện điểm 0"
+        }
+      ],
+      "aux": []
+    },
+    {
+      "id": "FR-DASH-002",
+      "module": "DASH",
+      "uc": "UC-018",
+      "biz": "BIZ-08",
+      "objective": "Biến khoảng trống thành công việc cụ thể",
+      "phase": 2,
+      "priority": "P1",
+      "role": "U",
+      "actor": "Ứng viên",
+      "auth": "Tài khoản đã xác minh. Kiểm tra chủ sở hữu của mọi ID ở máy chủ.",
+      "rules": [
+        "BR-005",
+        "BR-006",
+        "BR-014",
+        "BR-033"
+      ],
+      "method": "POST",
+      "path": "/dashboard/insights",
+      "api": "API-043",
+      "title": "Nhận diện điểm mạnh và việc cần luyện",
+      "desc": "Phân tích xu hướng các lần luyện cùng thang đo, liên kết đến lượt trả lời liên quan.",
+      "trigger": "Chọn Phân tích tiến bộ",
+      "pre": "Có quyền và ít nhất hai báo cáo cần so sánh.",
+      "inputs": "sources targetId feedbackLang",
+      "dep": "Báo cáo phiên bản, AI Gateway",
+      "main": "Kiểm tra tính so sánh → tính chênh lệch trên tiêu chí chung → giải thích bằng chứng → đề xuất một việc tiếp theo.",
+      "alt": "Khác rubric thì tách thành hai kết quả độc lập, không tính mức tăng.",
+      "error": "Thiếu quyền một báo cáo trả lỗi, yêu cầu chọn lại.",
+      "valid": "Cùng loại bài, mục tiêu và rubricVersion mới vẽ xu hướng. Cỡ mẫu luôn hiển thị.",
+      "output": "202, jobId và phân tích",
+      "post": "Không dùng kết quả này để xếp hạng giữa người dùng.",
+      "ac": [
+        {
+          "id": "AC-085",
+          "tc": "TC-085",
+          "given": "Hai lần cùng tiêu chí tăng 2 lên 3 trên 4",
+          "when": "so sánh",
+          "then": "nêu tăng 1 bậc cùng hai dẫn chứng"
+        },
+        {
+          "id": "AC-086",
+          "tc": "TC-086",
+          "given": "hai rubric khác nhau",
+          "when": "so sánh",
+          "then": "không kết luận tăng hay giảm"
+        }
+      ],
+      "aux": []
+    },
+    {
+      "id": "FR-JOB-001",
+      "module": "JOB",
+      "uc": "UC-019",
+      "biz": "BIZ-09",
+      "objective": "Tìm cơ hội và khai thác dự án đúng quyền",
+      "phase": 3,
+      "priority": "P1",
+      "role": "A",
+      "actor": "Quản trị viên",
+      "auth": "Cần MFA và quyền vận hành tương ứng. Không được đọc tài liệu cá nhân.",
+      "rules": [
+        "BR-018",
+        "BR-020",
+        "BR-022"
+      ],
+      "method": "POST",
+      "path": "/admin/job-sources",
+      "api": "API-044",
+      "title": "Đăng ký nguồn và nhập tin được phép",
+      "desc": "Quản lý bằng chứng cấp quyền, điều kiện hiển thị, chu kỳ lấy và hạn lưu theo nguồn.",
+      "trigger": "Kích hoạt nguồn đã thẩm định",
+      "pre": "Người vận hành có quyền jobs.manage và hồ sơ quyền sử dụng.",
+      "inputs": "sourceCode licenseRef validUntil allowedFields",
+      "dep": "Danh sách adapter được duyệt, bộ nhập tin",
+      "main": "Kiểm quyền và hạn → đồng bộ trường được phép → loại trùng theo mã ngoài → lưu hạn → kiểm tra lại trước mỗi lượt.",
+      "alt": "Nguồn hết hạn thì ngừng nhập và ẩn tin, giữ chứng từ theo chính sách.",
+      "error": "Thiếu bằng chứng trả 422, không tạo lịch đồng bộ.",
+      "valid": "Chỉ chọn adapter đã cấu hình. Không cho nhập URL thu thập tùy ý hay lưu trường bị cấm.",
+      "output": "201, sourceId và lịch đồng bộ",
+      "post": "Bản tin luôn có nguồn, externalId và thời hạn.",
+      "ac": [
+        {
+          "id": "AC-087",
+          "tc": "TC-087",
+          "given": "Nguồn còn hạn gửi lại cùng tin",
+          "when": "đồng bộ lần hai",
+          "then": "một tin hiện hành duy nhất"
+        },
+        {
+          "id": "AC-088",
+          "tc": "TC-088",
+          "given": "nguồn hết hạn",
+          "when": "chạy đồng bộ",
+          "then": "không gọi nguồn và không hiển thị tin"
+        }
+      ],
+      "aux": []
+    },
+    {
+      "id": "FR-JOB-002",
+      "module": "JOB",
+      "uc": "UC-019",
+      "biz": "BIZ-09",
+      "objective": "Tìm cơ hội và khai thác dự án đúng quyền",
+      "phase": 3,
+      "priority": "P1",
+      "role": "U",
+      "actor": "Ứng viên",
+      "auth": "Tài khoản đã xác minh. Kiểm tra chủ sở hữu của mọi ID ở máy chủ.",
+      "rules": [
+        "BR-004",
+        "BR-018"
+      ],
+      "method": "GET",
+      "path": "/jobs-board",
+      "api": "API-045",
+      "title": "Tìm tin tuyển dụng",
+      "desc": "Tìm việc theo vị trí, công nghệ, kinh nghiệm, nơi làm việc và mức tiếng Nhật.",
+      "trigger": "Tìm kiếm hoặc đổi bộ lọc",
+      "pre": "Có nguồn được cấp phép đang hoạt động.",
+      "inputs": "query? roleCode? level? japaneseLevel? location? cursor? limit?",
+      "dep": "Chỉ mục tin, bộ lọc quyền",
+      "main": "Lọc nguồn và tin còn hạn → áp dụng điều kiện → phân trang ổn định → hiển thị nguồn và ngày cập nhật.",
+      "alt": "Không có kết quả thì đề nghị bớt bộ lọc, giữ nguyên tiêu chí ban đầu.",
+      "error": "Cursor sai trả 400. Nguồn dừng hoạt động thì ẩn các tin tương ứng.",
+      "valid": "Tối đa 50 tin mỗi trang, từ khóa tối đa 100 ký tự. Không gửi hồ sơ sang nguồn.",
+      "output": "200, items và nextCursor",
+      "post": "Tìm kiếm không tự tạo đơn.",
+      "ac": [
+        {
+          "id": "AC-089",
+          "tc": "TC-089",
+          "given": "Tin Backend và QA cùng hợp lệ",
+          "when": "lọc Backend",
+          "then": "chỉ có tin Backend kèm nguồn"
+        },
+        {
+          "id": "AC-090",
+          "tc": "TC-090",
+          "given": "tin hết hạn khi đang phân trang",
+          "when": "tải trang sau",
+          "then": "tin đó không xuất hiện"
+        }
+      ],
+      "aux": []
+    },
+    {
+      "id": "FR-JOB-003",
+      "module": "JOB",
+      "uc": "UC-019",
+      "biz": "BIZ-09",
+      "objective": "Tìm cơ hội và khai thác dự án đúng quyền",
+      "phase": 3,
+      "priority": "P1",
+      "role": "U",
+      "actor": "Ứng viên",
+      "auth": "Tài khoản đã xác minh. Kiểm tra chủ sở hữu của mọi ID ở máy chủ.",
+      "rules": [
+        "BR-004",
+        "BR-016",
+        "BR-018"
+      ],
+      "method": "PUT",
+      "path": "/saved-jobs/{id}",
+      "api": "API-046",
+      "title": "Lưu và bỏ lưu tin",
+      "desc": "Quản lý danh sách quan tâm và cho phép chuyển tin còn hạn thành hồ sơ theo dõi.",
+      "trigger": "Chọn biểu tượng lưu",
+      "pre": "Có mã tin hợp lệ.",
+      "inputs": "saved",
+      "dep": "Kho tin, hồ sơ theo dõi",
+      "main": "Kiểm tra hạn → cập nhật liên kết riêng → trả trạng thái → nếu được chọn thì mở biểu mẫu tạo đơn.",
+      "alt": "Tin hết hạn đã lưu chỉ giữ nhãn được phép, cho xóa dấu lưu.",
+      "error": "Không còn quyền hiển thị thì không cho sao chép nội dung sang đơn.",
+      "valid": "Duy nhất theo userId và jobId. saved là giá trị boolean.",
+      "output": "200, saved và trạng thái tin",
+      "post": "Không tự báo đã nộp hoặc chuyển dữ liệu cho bên ngoài.",
+      "ac": [
+        {
+          "id": "AC-091",
+          "tc": "TC-091",
+          "given": "Một tin đã lưu",
+          "when": "chọn lưu lần nữa",
+          "then": "chỉ có một liên kết"
+        },
+        {
+          "id": "AC-092",
+          "tc": "TC-092",
+          "given": "nguồn bị rút quyền",
+          "when": "mở tin đã lưu",
+          "then": "không hiển thị mô tả bị thu hồi"
+        }
+      ],
+      "aux": []
+    },
+    {
+      "id": "FR-JOB-004",
+      "module": "JOB",
+      "uc": "UC-019",
+      "biz": "BIZ-09",
+      "objective": "Tìm cơ hội và khai thác dự án đúng quyền",
+      "phase": 3,
+      "priority": "P1",
+      "role": "U",
+      "actor": "Ứng viên",
+      "auth": "Tài khoản đã xác minh. Kiểm tra chủ sở hữu của mọi ID ở máy chủ.",
+      "rules": [
+        "BR-005",
+        "BR-014",
+        "BR-018"
+      ],
+      "method": "GET",
+      "path": "/recommendations",
+      "api": "API-047",
+      "title": "Gợi ý việc có giải thích",
+      "desc": "Sắp các tin còn hiệu lực theo mục tiêu, kỹ năng, kinh nghiệm và yêu cầu tiếng Nhật.",
+      "trigger": "Mở gợi ý cá nhân",
+      "pre": "Có mục tiêu và hồ sơ xác nhận.",
+      "inputs": "cursor? limit?",
+      "dep": "Kho tin hợp lệ, bộ đối chiếu JD",
+      "main": "Lọc tin đang mở và cùng nhóm vị trí → tính mức bao phủ → sắp giảm dần → chỉ rõ điều kiện chưa có bằng chứng.",
+      "alt": "Thiếu dữ liệu để chấm thì hiển thị ở nhóm chưa đánh giá, cho tìm thủ công.",
+      "error": "Không có nguồn hợp lệ thì tắt gợi ý và mở nhập JD riêng.",
+      "valid": "Không dùng tuổi, ảnh, giới tính, quốc tịch. Hòa điểm thì theo ngày cập nhật giảm, sau đó mã tin tăng.",
+      "output": "200, các tin và phân rã điểm",
+      "post": "Không xếp hạng ứng viên hay tự động ứng tuyển.",
+      "ac": [
+        {
+          "id": "AC-093",
+          "tc": "TC-093",
+          "given": "Hai tin cùng vị trí có mức bao phủ khác nhau",
+          "when": "xem gợi ý",
+          "then": "tin bao phủ cao hơn đứng trước kèm lý do"
+        },
+        {
+          "id": "AC-094",
+          "tc": "TC-094",
+          "given": "chỉ thay tên và ảnh hồ sơ",
+          "when": "tải lại",
+          "then": "thứ tự tin không đổi"
+        }
+      ],
+      "aux": []
+    },
+    {
+      "id": "FR-NTF-001",
+      "module": "NTF",
+      "uc": "UC-020",
+      "biz": "BIZ-07",
+      "objective": "Theo sát từng cơ hội",
+      "phase": 2,
+      "priority": "P1",
+      "role": "U",
+      "actor": "Ứng viên",
+      "auth": "Tài khoản đã xác minh. Kiểm tra chủ sở hữu của mọi ID ở máy chủ.",
+      "rules": [
+        "BR-009",
+        "BR-015",
+        "BR-019"
+      ],
+      "method": "PUT",
+      "path": "/me/notification-settings",
+      "api": "API-048",
+      "title": "Chọn kênh và thời điểm nhắc",
+      "desc": "Quản lý thông báo trong ứng dụng, email, nhắc phỏng vấn, nhiệm vụ và kết quả AI.",
+      "trigger": "Lưu tùy chọn",
+      "pre": "Email đã xác minh nếu bật thư.",
+      "inputs": "channels eventTypes offsets zone",
+      "dep": "Tùy chọn và bộ lập lịch",
+      "main": "Chọn loại sự kiện → chọn kênh → xem giờ mẫu → xác nhận → thay lịch chờ.",
+      "alt": "Tắt email nhắc vẫn nhận thông báo an ninh cần thiết.",
+      "error": "Mốc không hỗ trợ trả 422, giữ lịch cũ.",
+      "valid": "Mốc nhắc trước 24 giờ và/hoặc 1 giờ. Kênh IN_APP hoặc EMAIL. Thư nhắc mặc định tắt.",
+      "output": "200, lựa chọn và giờ hiệu lực",
+      "post": "Tác vụ gửi lại phải đọc cấu hình mới nhất.",
+      "ac": [
+        {
+          "id": "AC-095",
+          "tc": "TC-095",
+          "given": "Đang bật nhắc email",
+          "when": "tắt ngay trước giờ nhắc",
+          "then": "không gửi thư nhắc chưa phát"
+        },
+        {
+          "id": "AC-096",
+          "tc": "TC-096",
+          "given": "mốc âm",
+          "when": "lưu",
+          "then": "422, không thay thế cấu hình"
+        }
+      ],
+      "aux": []
+    },
+    {
+      "id": "FR-NTF-002",
+      "module": "NTF",
+      "uc": "UC-020",
+      "biz": "BIZ-07",
+      "objective": "Theo sát từng cơ hội",
+      "phase": 2,
+      "priority": "P1",
+      "role": "W",
+      "actor": "Worker nội bộ",
+      "auth": "Danh tính dịch vụ giới hạn theo tác vụ. Đọc lại quyền và trạng thái trước khi ghi.",
+      "rules": [
+        "BR-017",
+        "BR-019",
+        "BR-022",
+        "BR-034"
+      ],
+      "method": "POST",
+      "path": "/internal/deliveries",
+      "api": "API-049",
+      "title": "Phát thông báo một lần",
+      "desc": "Nhận sự kiện lịch, kế hoạch hoặc kết quả AI và tạo thông báo theo kênh.",
+      "trigger": "Tới mốc nhắc hoặc có sự kiện hoàn tất",
+      "pre": "Có sự kiện hợp lệ từ outbox.",
+      "inputs": "eventId revision channel offset",
+      "dep": "Outbox, kho thông báo, dịch vụ email",
+      "main": "Kiểm tra trạng thái mới nhất → giữ khóa duy nhất → kết xuất đúng ngôn ngữ → gửi hoặc tạo thông báo → ghi biên nhận.",
+      "alt": "Mốc đã qua khi tạo lịch thì bỏ mốc đó. Có thể mở và đánh dấu đã đọc trong ứng dụng.",
+      "error": "Lỗi tạm thời thì thử lại giới hạn. Không rõ thư đã gửi thì đối soát trước khi gửi tiếp.",
+      "valid": "Kiểm tra người nhận từ dữ liệu gốc. Email không chứa CV, điểm, câu trả lời hoặc thông tin nhạy cảm.",
+      "output": "202, deliveryId và trạng thái",
+      "post": "Mỗi tổ hợp sự kiện, phiên bản, kênh, mốc chỉ ghi nhận một hiệu ứng.",
+      "ac": [
+        {
+          "id": "AC-097",
+          "tc": "TC-097",
+          "given": "Cùng sự kiện đến hai lần",
+          "when": "worker xử lý",
+          "then": "một thông báo trong ứng dụng"
+        },
+        {
+          "id": "AC-098",
+          "tc": "TC-098",
+          "given": "lịch đã hủy",
+          "when": "worker xử lý nhắc cũ",
+          "then": "ghi SKIPPED, không gọi email"
+        }
+      ],
+      "aux": [
+        "AUX-021",
+        "AUX-022"
+      ]
+    },
+    {
+      "id": "FR-ADM-001",
+      "module": "ADM",
+      "uc": "UC-021",
+      "biz": "BIZ-10",
+      "objective": "Vận hành có kiểm soát",
+      "phase": 2,
+      "priority": "P1",
+      "role": "A",
+      "actor": "Quản trị viên",
+      "auth": "Cần MFA và quyền vận hành tương ứng. Không được đọc tài liệu cá nhân.",
+      "rules": [
+        "BR-003",
+        "BR-020",
+        "BR-023"
+      ],
+      "method": "PATCH",
+      "path": "/admin/accounts/{id}",
+      "api": "API-050",
+      "title": "Quản lý trạng thái tài khoản",
+      "desc": "Tìm tài khoản theo mã, xem metadata tối thiểu và khóa hoặc mở khóa có lý do.",
+      "trigger": "Xác nhận thao tác hỗ trợ",
+      "pre": "Có quyền accounts.manage và MFA.",
+      "inputs": "action reason",
+      "dep": "Kho tài khoản, phiên, audit",
+      "main": "Hiển thị thông tin đã che → kiểm tra vai trò đích → cập nhật trạng thái → thu hồi phiên khi khóa → ghi nhật ký.",
+      "alt": "Mở khóa yêu cầu đăng nhập lại, không phục hồi phiên cũ.",
+      "error": "Không được khóa chính mình hoặc tài khoản quản trị ngang hay cao hơn.",
+      "valid": "Chỉ LOCK hoặc UNLOCK. Lý do 10–500 ký tự, không chứa nội dung CV.",
+      "output": "200, trạng thái và auditId",
+      "post": "Tài liệu người dùng vẫn riêng tư.",
+      "ac": [
+        {
+          "id": "AC-099",
+          "tc": "TC-099",
+          "given": "Tài khoản ứng viên đang hoạt động",
+          "when": "khóa hợp lệ",
+          "then": "phiên bị thu hồi và có auditId"
+        },
+        {
+          "id": "AC-100",
+          "tc": "TC-100",
+          "given": "đích là Super Admin",
+          "when": "quản trị viên khóa",
+          "then": "403, trạng thái không đổi"
+        }
+      ],
+      "aux": []
+    },
+    {
+      "id": "FR-ADM-002",
+      "module": "ADM",
+      "uc": "UC-021",
+      "biz": "BIZ-10",
+      "objective": "Vận hành có kiểm soát",
+      "phase": 2,
+      "priority": "P1",
+      "role": "S",
+      "actor": "Quản trị cấp cao",
+      "auth": "MFA mới trong 5 phút và quyền đặc biệt. Cấm tự nâng quyền, ghi lý do.",
+      "rules": [
+        "BR-003",
+        "BR-020",
+        "BR-030"
+      ],
+      "method": "PUT",
+      "path": "/admin/accounts/{id}/roles",
+      "api": "API-051",
+      "title": "Phân quyền và thu hồi quyền",
+      "desc": "Gán tập vai trò đã định nghĩa, xem quyền phát sinh và lý do thay đổi.",
+      "trigger": "Duyệt danh sách vai trò",
+      "pre": "Xác thực quản trị cấp cao gần đây.",
+      "inputs": "roles reason",
+      "dep": "RBAC, audit, kho phiên",
+      "main": "So sánh quyền trước và sau → kiểm giới hạn → lưu thay đổi và audit → buộc đăng nhập lại.",
+      "alt": "Hủy trước xác nhận thì không thay đổi quyền.",
+      "error": "Cấm tự cấp quyền và xóa quản trị cấp cao cuối cùng.",
+      "valid": "Chỉ vai trò trong danh sách cho phép. Premium là quyền lợi gói, không phải vai trò quản trị.",
+      "output": "200, vai trò và auditId",
+      "post": "Phiên cũ không tiếp tục dùng quyền đã bị rút.",
+      "ac": [
+        {
+          "id": "AC-101",
+          "tc": "TC-101",
+          "given": "Quản trị viên bị gỡ vai trò",
+          "when": "đăng nhập lại",
+          "then": "không truy cập được quản trị"
+        },
+        {
+          "id": "AC-102",
+          "tc": "TC-102",
+          "given": "đang chỉnh chính mình",
+          "when": "tự cấp thêm quyền",
+          "then": "403, không thay đổi quyền"
+        }
+      ],
+      "aux": []
+    },
+    {
+      "id": "FR-ADM-003",
+      "module": "ADM",
+      "uc": "UC-022",
+      "biz": "BIZ-10",
+      "objective": "Vận hành có kiểm soát",
+      "phase": 2,
+      "priority": "P1",
+      "role": "A",
+      "actor": "Quản trị viên",
+      "auth": "Cần MFA và quyền vận hành tương ứng. Không được đọc tài liệu cá nhân.",
+      "rules": [
+        "BR-009",
+        "BR-020",
+        "BR-021"
+      ],
+      "method": "POST",
+      "path": "/admin/catalog-versions",
+      "api": "API-052",
+      "title": "Quản lý danh mục và mẫu",
+      "desc": "Quản lý nghề, kỹ năng, ngân hàng câu hỏi, rubric và mẫu CV theo phiên bản.",
+      "trigger": "Lưu nháp hoặc phát hành",
+      "pre": "Có quyền content.manage.",
+      "inputs": "kind code translations payload action",
+      "dep": "Kho nội dung, kiểm bản dịch và xem trước",
+      "main": "Soạn hai ngôn ngữ → kiểm tham chiếu và mẫu → xem trước → phát hành phiên bản → ghi lịch sử.",
+      "alt": "Ngừng dùng một mục chỉ chặn lựa chọn mới, giữ tham chiếu cũ.",
+      "error": "Thiếu bản dịch bắt buộc hoặc tham chiếu vòng thì trả 422.",
+      "valid": "Mã nghiệp vụ duy nhất trong loại. Bắt buộc vi và ja khi PUBLISH. Mẫu không chứa script.",
+      "output": "201, catalogVersionId và trạng thái",
+      "post": "Phiên đang diễn ra dùng bản đã ghim.",
+      "ac": [
+        {
+          "id": "AC-103",
+          "tc": "TC-103",
+          "given": "Mẫu có cả VI và JA",
+          "when": "phát hành v2",
+          "then": "lần tạo sau dùng v2, bản cũ giữ v1"
+        },
+        {
+          "id": "AC-104",
+          "tc": "TC-104",
+          "given": "thiếu nhãn JA",
+          "when": "phát hành",
+          "then": "422, v1 vẫn hoạt động"
+        }
+      ],
+      "aux": []
+    },
+    {
+      "id": "FR-ADM-004",
+      "module": "ADM",
+      "uc": "UC-022",
+      "biz": "BIZ-10",
+      "objective": "Vận hành có kiểm soát",
+      "phase": 2,
+      "priority": "P1",
+      "role": "S",
+      "actor": "Quản trị cấp cao",
+      "auth": "MFA mới trong 5 phút và quyền đặc biệt. Cấm tự nâng quyền, ghi lý do.",
+      "rules": [
+        "BR-020",
+        "BR-021",
+        "BR-029"
+      ],
+      "method": "POST",
+      "path": "/admin/prompt-releases",
+      "api": "API-053",
+      "title": "Phát hành và khôi phục prompt",
+      "desc": "Quản lý mẫu lệnh, schema, nhà cung cấp và kết quả đánh giá trước khi áp dụng.",
+      "trigger": "Chọn Phát hành hoặc Quay lại",
+      "pre": "Có phiên bản bất biến và kết quả kiểm thử.",
+      "inputs": "task promptVersion schemaVersion modelRef evalId action reason",
+      "dep": "Kho prompt, bộ đánh giá, feature flag",
+      "main": "Kiểm tra tương thích → đối chiếu ngưỡng → kích hoạt có kiểm soát → theo dõi → tăng tỷ lệ hoặc trả bản trước.",
+      "alt": "Có thể hủy ứng viên chưa được bật và giữ bản đang chạy.",
+      "error": "Không qua bộ an toàn thì 409, không cho bỏ qua khi duyệt.",
+      "valid": "evalId phải khớp chính xác tổ hợp phiên bản. Prompt không chứa dữ liệu thật.",
+      "output": "201, releaseId và bản đang dùng",
+      "post": "Tác vụ mới ghim bản được chọn, tác vụ cũ giữ nguyên.",
+      "ac": [
+        {
+          "id": "AC-105",
+          "tc": "TC-105",
+          "given": "Bản v2 đạt mọi ngưỡng",
+          "when": "quay lại v1 đã đạt kiểm thử",
+          "then": "tác vụ mới dùng v1"
+        },
+        {
+          "id": "AC-106",
+          "tc": "TC-106",
+          "given": "bản mới có ca lộ dữ liệu",
+          "when": "yêu cầu phát hành",
+          "then": "409, không thay đổi cấu hình"
+        }
+      ],
+      "aux": []
+    },
+    {
+      "id": "FR-ADM-005",
+      "module": "ADM",
+      "uc": "UC-021",
+      "biz": "BIZ-10",
+      "objective": "Vận hành có kiểm soát",
+      "phase": 2,
+      "priority": "P1",
+      "role": "U",
+      "actor": "Ứng viên",
+      "auth": "Tài khoản đã xác minh. Kiểm tra chủ sở hữu của mọi ID ở máy chủ.",
+      "rules": [
+        "BR-004",
+        "BR-020",
+        "BR-023"
+      ],
+      "method": "POST",
+      "path": "/feedback",
+      "api": "API-054",
+      "title": "Báo lỗi và đánh giá gợi ý",
+      "desc": "Cho gửi phản hồi về đề xuất sai, câu trả lời không phù hợp hoặc lỗi giao diện.",
+      "trigger": "Bấm Báo lỗi",
+      "pre": "Có tài khoản và kết quả thuộc mình nếu đính kèm.",
+      "inputs": "category comment resultId? shareExcerpt?",
+      "dep": "Kho phản hồi, hàng đợi hỗ trợ",
+      "main": "Chọn loại lỗi → xem phần nội dung muốn chia sẻ → xác nhận → cấp số theo dõi → quản trị phân loại và xử lý.",
+      "alt": "Không chia sẻ trích đoạn thì chỉ gửi mô tả và mã kỹ thuật.",
+      "error": "ID lạ trả 404. Không cho đọc toàn bộ hội thoại từ phiếu.",
+      "valid": "Bình luận 1–2.000 ký tự. Trích đoạn tối đa 500 ký tự, mặc định không đính kèm.",
+      "output": "201, ticketId và trạng thái OPEN",
+      "post": "Chỉ phần đã được chia sẻ xuất hiện trong phiếu hỗ trợ.",
+      "ac": [
+        {
+          "id": "AC-107",
+          "tc": "TC-107",
+          "given": "Người dùng không chọn chia sẻ",
+          "when": "gửi phản hồi",
+          "then": "quản trị chỉ thấy nội dung bình luận và metadata"
+        },
+        {
+          "id": "AC-108",
+          "tc": "TC-108",
+          "given": "gắn mã kết quả của người khác",
+          "when": "gửi",
+          "then": "404, không tạo phiếu"
+        }
+      ],
+      "aux": [
+        "AUX-023"
+      ]
+    },
+    {
+      "id": "FR-OPS-001",
+      "module": "OPS",
+      "uc": "UC-023",
+      "biz": "BIZ-10",
+      "objective": "Vận hành có kiểm soát",
+      "phase": 1,
+      "priority": "P0",
+      "role": "W",
+      "actor": "Worker nội bộ",
+      "auth": "Danh tính dịch vụ giới hạn theo tác vụ. Đọc lại quyền và trạng thái trước khi ghi.",
+      "rules": [
+        "BR-011",
+        "BR-012",
+        "BR-022",
+        "BR-028"
+      ],
+      "method": "POST",
+      "path": "/internal/usage-reservations",
+      "api": "API-055",
+      "title": "Giữ hạn mức và đối soát AI",
+      "desc": "Ngăn chi vượt ngân sách khi nhiều yêu cầu đồng thời và ghi chi phí theo lượt.",
+      "trigger": "Tạo tác vụ hoặc nhận biên nhận",
+      "pre": "Có cấu hình giá và trần còn hiệu lực.",
+      "inputs": "jobId action inputTokens outputTokens priceVersion attempt",
+      "dep": "Sổ chi phí giao dịch, bộ giới hạn",
+      "main": "Khóa số dư → dự toán hoặc chốt → ghi lượt duy nhất → giải phóng phần dư → cảnh báo ngưỡng.",
+      "alt": "Hủy trước gửi thì giải phóng toàn bộ. Chưa rõ sử dụng thì chờ đối soát.",
+      "error": "Vượt trần trả 429, không gọi mô hình. Thiếu bảng giá thì 503.",
+      "valid": "Số token nguyên không âm. Tổ hợp jobId, attempt, action duy nhất. Không dùng số thực nhị phân cho tiền.",
+      "output": "200, reservationId và số dư",
+      "post": "Chi thực nhà cung cấp và hạn mức người dùng tách biệt.",
+      "ac": [
+        {
+          "id": "AC-109",
+          "tc": "TC-109",
+          "given": "Còn đủ một tác vụ",
+          "when": "hai yêu cầu đến đồng thời",
+          "then": "chỉ một giữ chỗ thành công"
+        },
+        {
+          "id": "AC-110",
+          "tc": "TC-110",
+          "given": "nhận hai biên nhận giống nhau",
+          "when": "đối soát",
+          "then": "một chi phí được chốt"
+        }
+      ],
+      "aux": []
+    },
+    {
+      "id": "FR-OPS-002",
+      "module": "OPS",
+      "uc": "UC-023",
+      "biz": "BIZ-10",
+      "objective": "Vận hành có kiểm soát",
+      "phase": 2,
+      "priority": "P1",
+      "role": "A",
+      "actor": "Quản trị viên",
+      "auth": "Cần MFA và quyền vận hành tương ứng. Không được đọc tài liệu cá nhân.",
+      "rules": [
+        "BR-020",
+        "BR-023"
+      ],
+      "method": "GET",
+      "path": "/admin/operations",
+      "api": "API-056",
+      "title": "Giám sát chi phí, dịch vụ và nhật ký",
+      "desc": "Xem mức dùng theo tác vụ, tiền theo nhà cung cấp, lỗi, độ trễ, tình trạng dịch vụ và sự kiện quản trị.",
+      "trigger": "Mở trang vận hành",
+      "pre": "Có quyền xem chỉ số hoặc kiểm toán tương ứng.",
+      "inputs": "fromDate toDate category? cursor?",
+      "dep": "Metrics, sổ chi phí, audit",
+      "main": "Kiểm quyền từng bảng → tổng hợp theo ngày → so với ngưỡng → mở chi tiết kỹ thuật đã lọc.",
+      "alt": "Không có quyền audit thì chỉ xem tổng hợp. Số liệu cũ gắn dấu thời gian.",
+      "error": "Một nguồn lỗi thì báo thiếu dữ liệu, không thay thế bằng 0.",
+      "valid": "Cửa sổ tối đa 31 ngày, loại bỏ PII và payload thô khỏi mọi bảng.",
+      "output": "200, số liệu và thời điểm cập nhật",
+      "post": "Không ghi thay đổi trực tiếp vào dữ liệu vận hành.",
+      "ac": [
+        {
+          "id": "AC-111",
+          "tc": "TC-111",
+          "given": "Có ba lượt AI đã chốt",
+          "when": "mở tổng chi",
+          "then": "tổng khớp ba bút toán"
+        },
+        {
+          "id": "AC-112",
+          "tc": "TC-112",
+          "given": "chỉ có quyền xem metrics",
+          "when": "yêu cầu chi tiết audit",
+          "then": "403, không trả sự kiện riêng"
+        }
+      ],
+      "aux": []
+    },
+    {
+      "id": "FR-OPS-003",
+      "module": "OPS",
+      "uc": "UC-023",
+      "biz": "BIZ-10",
+      "objective": "Vận hành có kiểm soát",
+      "phase": 2,
+      "priority": "P1",
+      "role": "S",
+      "actor": "Quản trị cấp cao",
+      "auth": "MFA mới trong 5 phút và quyền đặc biệt. Cấm tự nâng quyền, ghi lý do.",
+      "rules": [
+        "BR-012",
+        "BR-020",
+        "BR-028"
+      ],
+      "method": "PUT",
+      "path": "/admin/limits/{id}",
+      "api": "API-057",
+      "title": "Thiết lập giới hạn chi và sử dụng",
+      "desc": "Cấu hình giới hạn người dùng, tác vụ và toàn hệ thống, có hiệu lực từ thời điểm định trước.",
+      "trigger": "Duyệt thay đổi ngân sách",
+      "pre": "Có quyền limits.manage và xác thực lại.",
+      "inputs": "scope amount effectiveAt reason",
+      "dep": "Sổ dự toán và cấu hình phiên bản",
+      "main": "Xem mức dùng hiện tại → mô phỏng ảnh hưởng → xác nhận → ghi phiên bản và audit → áp dụng cho lượt mới.",
+      "alt": "Hạ trần dưới mức đã dùng thì chặn lượt mới đến kỳ kế, giữ bút toán đã chốt.",
+      "error": "Số âm hoặc thời điểm hồi tố trả 422.",
+      "valid": "Tiền theo USD tối đa 6 chữ số thập phân, hạn mức lượt là số nguyên. Cấm sửa lịch sử.",
+      "output": "200, limitVersion và auditId",
+      "post": "Mọi lần giữ chỗ sau thời điểm hiệu lực đọc cấu hình mới.",
+      "ac": [
+        {
+          "id": "AC-113",
+          "tc": "TC-113",
+          "given": "Ngân sách tháng đã dùng 80 USD",
+          "when": "hạ trần còn 70 USD",
+          "then": "chặn giữ chỗ mới, giữ nguyên 80 USD"
+        },
+        {
+          "id": "AC-114",
+          "tc": "TC-114",
+          "given": "cấu hình âm",
+          "when": "xác nhận",
+          "then": "422 và không thay đổi ngưỡng"
+        }
+      ],
+      "aux": []
+    },
+    {
+      "id": "FR-SHR-001",
+      "module": "SHR",
+      "uc": "UC-024",
+      "biz": "BIZ-08",
+      "objective": "Biến khoảng trống thành công việc cụ thể",
+      "phase": 4,
+      "priority": "P2",
+      "role": "X",
+      "actor": "Chủ tài khoản",
+      "auth": "Chỉ chính chủ, yêu cầu xác thực lại trong 5 phút, không cho quản trị giả danh.",
+      "rules": [
+        "BR-006",
+        "BR-027"
+      ],
+      "method": "POST",
+      "path": "/mentor-grants",
+      "api": "API-058",
+      "title": "Chia sẻ có thời hạn với cố vấn",
+      "desc": "Cho một cố vấn đã xác minh xem bản chụp đã che thông tin theo phạm vi được chọn.",
+      "trigger": "Xác nhận chia sẻ",
+      "pre": "Chủ tài khoản vừa xác thực lại, tính năng đã bật.",
+      "inputs": "mentorId versionId fields expiresAt",
+      "dep": "Danh bạ cố vấn, dịch vụ tạo snapshot",
+      "main": "Chọn người và trường → xem chính xác bản chia sẻ → đặt hạn → xác nhận → ghi quyền → cho phép thu hồi.",
+      "alt": "Có thể thu hồi sớm từ danh sách chia sẻ, vô hiệu hóa đường dẫn ngay.",
+      "error": "Người nhận không phải cố vấn hợp lệ thì 422, không tạo quyền.",
+      "valid": "Tối đa 7 ngày, không chia sẻ liên hệ, bản gốc hoặc hội thoại ẩn.",
+      "output": "201, grantId và hạn",
+      "post": "Không tự cấp quyền đến phiên bản tương lai.",
+      "ac": [
+        {
+          "id": "AC-115",
+          "tc": "TC-115",
+          "given": "Chỉ chọn phần dự án của v2",
+          "when": "chia sẻ rồi sửa v3",
+          "then": "cố vấn chỉ thấy dự án ở v2"
+        },
+        {
+          "id": "AC-116",
+          "tc": "TC-116",
+          "given": "hạn trên 7 ngày",
+          "when": "xác nhận",
+          "then": "422, không tạo quyền"
+        }
+      ],
+      "aux": [
+        "AUX-024"
+      ]
+    },
+    {
+      "id": "FR-SHR-002",
+      "module": "SHR",
+      "uc": "UC-024",
+      "biz": "BIZ-08",
+      "objective": "Biến khoảng trống thành công việc cụ thể",
+      "phase": 4,
+      "priority": "P2",
+      "role": "M",
+      "actor": "Cố vấn",
+      "auth": "Tài khoản cố vấn đã xác minh, chỉ đọc bản được cấp và thêm nhận xét trong hạn.",
+      "rules": [
+        "BR-004",
+        "BR-027"
+      ],
+      "method": "POST",
+      "path": "/mentor-grants/{id}/comments",
+      "api": "API-059",
+      "title": "Nhận góp ý từ cố vấn",
+      "desc": "Nhận xét một trường trên bản chụp đang được cấp quyền.",
+      "trigger": "Gửi nhận xét",
+      "pre": "Đúng cố vấn, quyền và thời hạn còn hiệu lực.",
+      "inputs": "fieldRef comment",
+      "dep": "Kho quyền và bình luận",
+      "main": "Đọc lại quyền → kiểm tra trường trong snapshot → lưu nhận xét → báo chủ hồ sơ.",
+      "alt": "Chủ hồ sơ có thể bỏ qua hoặc tự chỉnh CV bằng luồng tạo phiên bản.",
+      "error": "Thu hồi giữa lúc viết và lưu trả 404, không ghi bình luận.",
+      "valid": "Trường nằm trong phạm vi, văn bản thuần từ 1–2.000 ký tự.",
+      "output": "201, commentId",
+      "post": "Không ghi vào CV, không cấp quyền tiếp.",
+      "ac": [
+        {
+          "id": "AC-117",
+          "tc": "TC-117",
+          "given": "Cố vấn được xem dự án",
+          "when": "gửi góp ý",
+          "then": "chủ nhận nhận xét, phiên bản CV không đổi"
+        },
+        {
+          "id": "AC-118",
+          "tc": "TC-118",
+          "given": "quyền vừa bị thu hồi",
+          "when": "gửi nhận xét",
+          "then": "404 và không lưu nội dung"
+        }
+      ],
+      "aux": [
+        "AUX-025"
+      ]
+    }
+  ],
+  "nonFunctional": [
+    {
+      "id": "NFR-PERF-001",
+      "phase": 1,
+      "scale": "S0",
+      "name": "Đọc dữ liệu",
+      "measure": "p95 ≤ 400 ms, p99 ≤ 900 ms, lỗi máy chủ < 1%.",
+      "test": "Chạy 30 phút sau 5 phút làm nóng, 70% GET hồ sơ, 30% danh sách. Đo tại ingress.",
+      "tc": "TC-119"
+    },
+    {
+      "id": "NFR-PERF-002",
+      "phase": 1,
+      "scale": "S0",
+      "name": "Ghi và nhận việc",
+      "measure": "p95 ≤ 700 ms cho lệnh ghi và ≤ 1 giây để nhận job, trừ truyền tệp.",
+      "test": "Thử 1.000 lệnh có khóa khác nhau. Đối chiếu thời điểm commit với phản hồi.",
+      "tc": "TC-120"
+    },
+    {
+      "id": "NFR-PERF-003",
+      "phase": 1,
+      "scale": "S0",
+      "name": "Độ trễ AI",
+      "measure": "p95 từ nhận việc đến kết quả ≤ 45 giây cho hồ sơ ≤ 4.000 token đầu vào. Ít nhất 95% hoàn thành.",
+      "test": "100 yêu cầu đại diện với nhà cung cấp được duyệt. Tính cả thời gian chờ, báo riêng lỗi và timeout.",
+      "tc": "TC-121"
+    },
+    {
+      "id": "NFR-PERF-004",
+      "phase": 2,
+      "scale": "S1",
+      "name": "Danh sách và truy vấn",
+      "measure": "Trang 20 đơn có tối đa 5 truy vấn SQL và p95 ≤ 600 ms.",
+      "test": "Nạp 1 triệu sự kiện với phân bố lệch. So log số truy vấn ở trang 1 và trang sâu.",
+      "tc": "TC-122"
+    },
+    {
+      "id": "NFR-SCALE-001",
+      "phase": 3,
+      "scale": "S2",
+      "name": "Tăng số worker",
+      "measure": "Tăng từ 2 lên 4 worker phải tăng thông lượng ít nhất 1,6 lần, không mất kết quả.",
+      "test": "Dùng mô hình giả lập trễ 2 giây, đủ quota, tồn 2.000 job. So hai cửa sổ 10 phút.",
+      "tc": "TC-123"
+    },
+    {
+      "id": "NFR-SCALE-002",
+      "phase": 3,
+      "scale": "S2",
+      "name": "Chịu tải đột biến",
+      "measure": "Gấp đôi tải trong 5 phút, không mất job đã nhận, tồn đọng về mức trước thử trong 15 phút.",
+      "test": "Tạo tải tăng bậc. Kiểm đếm jobId duy nhất và số bị từ chối có hướng dẫn thử lại.",
+      "tc": "TC-124"
+    },
+    {
+      "id": "NFR-AVL-001",
+      "phase": 2,
+      "scale": "S1",
+      "name": "Khả dụng chức năng lõi",
+      "measure": "SLI tháng ≥ 99,5% cho đăng nhập, xem hồ sơ và lưu CV, tính cả bảo trì.",
+      "test": "Probe mỗi phút từ hai vị trí. Phút tốt khi ít nhất một vị trí chạy trọn ba bước trong 5 giây. Thiếu mẫu tính là lỗi.",
+      "tc": "TC-125"
+    },
+    {
+      "id": "NFR-REL-001",
+      "phase": 1,
+      "scale": "S0",
+      "name": "Chống ghi trùng",
+      "measure": "0 bản ghi nghiệp vụ hoặc khoản tính trùng trên 1.000 cặp yêu cầu lặp.",
+      "test": "Gửi song song cùng khóa, thay payload một nửa số cặp. Đối chiếu 409, mã cũ và kho dữ liệu.",
+      "tc": "TC-126"
+    },
+    {
+      "id": "NFR-REL-002",
+      "phase": 1,
+      "scale": "S0",
+      "name": "Toàn vẹn giao dịch",
+      "measure": "0 phiên bản thiếu sự kiện bắt buộc, 0 sự kiện trỏ đến bản ghi chưa commit.",
+      "test": "Gây lỗi tại 5 điểm ghi trong 100 lần tạo đơn hoặc phiên bản, kiểm tra sau rollback.",
+      "tc": "TC-127"
+    },
+    {
+      "id": "NFR-FT-001",
+      "phase": 1,
+      "scale": "S0",
+      "name": "Mất nhà cung cấp AI",
+      "measure": "100% ca sửa hồ sơ, xuất CV có sẵn và lưu đơn vẫn thành công trong thử nghiệm biệt lập.",
+      "test": "Chặn adapter 10 phút. Chạy 30 lượt mỗi chức năng, kiểm trạng thái khả dụng và không tự đổi nhà cung cấp.",
+      "tc": "TC-128"
+    },
+    {
+      "id": "NFR-FT-002",
+      "phase": 2,
+      "scale": "S1",
+      "name": "Worker dừng đột ngột",
+      "measure": "Job đã nhận được nhận lại hoặc chuyển chờ đối soát trong 120 giây. Không thanh toán trùng.",
+      "test": "Dừng tiến trình ở 3 mốc trước gửi, sau gửi và trước xác nhận. Đối chiếu 90 tác vụ.",
+      "tc": "TC-129"
+    },
+    {
+      "id": "NFR-REL-003",
+      "phase": 2,
+      "scale": "S1",
+      "name": "Gửi nhắc đúng giờ",
+      "measure": "≥ 99% thông báo hợp lệ được đưa đến kênh trong ±2 phút quanh mốc. Không gửi lịch hủy trước khi kiểm tra cuối.",
+      "test": "Giả lập 1.000 lịch, 20% đổi giờ, 10% hủy, kiểm theo version và biên nhận. Không đo thời gian vào hộp thư.",
+      "tc": "TC-130"
+    },
+    {
+      "id": "NFR-SEC-001",
+      "phase": 1,
+      "scale": "S0",
+      "name": "Phân tách chủ sở hữu",
+      "measure": "0 lần lộ nội dung hoặc metadata thuộc người khác qua API, tệp, kết quả AI và cache.",
+      "test": "Toàn bộ đường dẫn gắn tài nguyên chạy với hai chủ thể, khách và vai trò quản trị trái quyền.",
+      "tc": "TC-131"
+    },
+    {
+      "id": "NFR-SEC-002",
+      "phase": 1,
+      "scale": "S0",
+      "name": "Xác thực và phiên",
+      "measure": "100% JWT sai chữ ký, sai audience, hết hạn hoặc sid bị thu hồi đều bị từ chối.",
+      "test": "Bộ 50 mẫu token tổng hợp. Thử phát lại refresh, thu hồi trên thiết bị khác và xác minh ở lần gọi kế.",
+      "tc": "TC-132"
+    },
+    {
+      "id": "NFR-SEC-003",
+      "phase": 1,
+      "scale": "S0",
+      "name": "Tệp tải lên",
+      "measure": "0 tệp sai loại hoặc quá giới hạn được chuyển cho AI hay xem trước. Tệp chưa quét phải ở vùng cách ly.",
+      "test": "Chạy 40 mẫu an toàn gồm tệp giả đuôi, khóa, hỏng, quá cỡ và DOCX vượt ngưỡng giải nén.",
+      "tc": "TC-133"
+    },
+    {
+      "id": "NFR-SEC-004",
+      "phase": 1,
+      "scale": "S0",
+      "name": "Mã hóa và bí mật",
+      "measure": "100% điểm vào dùng TLS 1.2 trở lên, kho dữ liệu và backup có mã hóa, 0 khóa thật trong bản dựng.",
+      "test": "Kiểm cấu hình hạ tầng và kết quả quét mã nguồn, image, log mẫu trước phát hành.",
+      "tc": "TC-134"
+    },
+    {
+      "id": "NFR-PRIV-001",
+      "phase": 1,
+      "scale": "S0",
+      "name": "Dọn dữ liệu cá nhân",
+      "measure": "Chặn truy cập ngay sau xác nhận xóa. Dọn kho chính trong 72 giờ, bản sao hết vòng đời tối đa 30 ngày trừ nghĩa vụ giữ.",
+      "test": "Gắn dữ kiện thử vào 10 tài khoản, xóa, kiểm kho và khôi phục giả lập ngày 31. Áp dụng thời hạn pháp lý ngắn hơn nếu có.",
+      "tc": "TC-135"
+    },
+    {
+      "id": "NFR-PRIV-002",
+      "phase": 1,
+      "scale": "S0",
+      "name": "Rút quyền AI",
+      "measure": "0 lượt gửi mới và 0 kết quả mới được công bố sau khi giao dịch rút quyền đã hoàn tất.",
+      "test": "Rút quyền ở 4 trạng thái tác vụ qua 100 lần. Đo cả dữ liệu gửi tới adapter và phản hồi trả chậm.",
+      "tc": "TC-136"
+    },
+    {
+      "id": "NFR-I18N-001",
+      "phase": 1,
+      "scale": "S0",
+      "name": "Độ phủ giao diện",
+      "measure": "100% khóa đang dùng có cả vi và ja. Không lộ khóa hay chuỗi giữ chỗ trên luồng đã mở.",
+      "test": "Diff catalog trong CI, chạy E2E cả hai locale cho menu, biểu mẫu, lỗi, email và báo cáo.",
+      "tc": "TC-137"
+    },
+    {
+      "id": "NFR-I18N-002",
+      "phase": 1,
+      "scale": "S0",
+      "name": "Chuyển ngôn ngữ tại chỗ",
+      "measure": "0 bản nháp mất, 0 job bị nhân bản trong 8 tổ hợp giao diện, tác vụ và phản hồi.",
+      "test": "Đổi UI ở từng màn hình có dữ liệu, tải lại và đăng nhập trên máy khác. So giá trị và jobId.",
+      "tc": "TC-138"
+    },
+    {
+      "id": "NFR-A11Y-001",
+      "phase": 1,
+      "scale": "S0",
+      "name": "Bàn phím và tương phản",
+      "measure": "Toàn bộ luồng P0 dùng được bằng bàn phím, tiêu điểm thấy rõ. Chữ thường đạt tương phản ≥ 4,5:1.",
+      "test": "Kiểm thủ công từng bước với trình đọc màn hình và bộ quét tự động ở cả hai ngôn ngữ theo mục tiêu WCAG 2.2 AA.",
+      "tc": "TC-139"
+    },
+    {
+      "id": "NFR-A11Y-002",
+      "phase": 2,
+      "scale": "S1",
+      "name": "Thông báo và phóng to",
+      "measure": "0 lỗi chặn tác vụ khi phóng 200%. 100% lỗi biểu mẫu có liên kết đến trường và tên truy cập được.",
+      "test": "Đọc bằng NVDA hoặc VoiceOver trên 10 màn hình, thử màn hình hẹp và trạng thái chờ AI.",
+      "tc": "TC-140"
+    },
+    {
+      "id": "NFR-USE-001",
+      "phase": 1,
+      "scale": "S0",
+      "name": "Tác vụ lần đầu",
+      "measure": "Ít nhất 8/10 người thử tạo mục tiêu, nhập dữ kiện và xuất CV trong 15 phút mà không cần hướng dẫn trực tiếp.",
+      "test": "5 người dùng VI và 5 người dùng JA, dùng dữ liệu giả. Ghi thời điểm bắt đầu và bước bỏ dở.",
+      "tc": "TC-141"
+    },
+    {
+      "id": "NFR-COMP-001",
+      "phase": 1,
+      "scale": "S0",
+      "name": "Trình duyệt và thiết bị",
+      "measure": "100% smoke test P0 qua trên hai bản ổn định gần nhất của Chrome, Edge, Safari và Firefox ở thời điểm kiểm.",
+      "test": "Kiểm ở 360, 768, 1.440 px và ít nhất một thiết bị iOS, Android thực. Ghi rõ bản đã kiểm.",
+      "tc": "TC-142"
+    },
+    {
+      "id": "NFR-MAINT-001",
+      "phase": 1,
+      "scale": "S0",
+      "name": "Ranh giới module",
+      "measure": "0 vòng phụ thuộc giữa module và 0 truy cập repository nội bộ của module khác.",
+      "test": "Chạy kiểm tra kiến trúc trên mọi pull request, thêm một vi phạm giả để chứng minh build bị chặn.",
+      "tc": "TC-143"
+    },
+    {
+      "id": "NFR-MAINT-002",
+      "phase": 2,
+      "scale": "S1",
+      "name": "Khả năng thay đổi",
+      "measure": "100% route công bố có hợp đồng, không phá hợp đồng cũ trong cùng major. Nhánh logic quyền, điểm và tiền đạt ≥ 85% coverage.",
+      "test": "Diff OpenAPI và chạy JUnit, integration, JaCoCo trên các package trọng yếu. Không dùng coverage thay ca lỗi.",
+      "tc": "TC-144"
+    },
+    {
+      "id": "NFR-OBS-001",
+      "phase": 1,
+      "scale": "S0",
+      "name": "Truy vết",
+      "measure": "≥ 99% yêu cầu có traceId nối API với worker. 0 chuỗi PII đánh dấu được tìm thấy trong log.",
+      "test": "Gửi 1.000 sự kiện gắn dữ liệu giả, tìm dấu kiểm trong log, trace và nhãn metric.",
+      "tc": "TC-145"
+    },
+    {
+      "id": "NFR-OBS-002",
+      "phase": 2,
+      "scale": "S1",
+      "name": "Cảnh báo sự cố",
+      "measure": "Phát hiện 5xx > 2% kéo dài 5 phút trong tối đa 2 phút sau khi đủ cửa sổ. Ghi nhận người xử lý.",
+      "test": "Giả lập lỗi 3% trong 8 phút với ít nhất 100 lượt mỗi phút. So giờ cảnh báo và biên bản.",
+      "tc": "TC-146"
+    },
+    {
+      "id": "NFR-DR-001",
+      "phase": 1,
+      "scale": "S0",
+      "name": "Phục hồi thử nghiệm",
+      "measure": "RPO ≤ 24 giờ và RTO ≤ 8 giờ cho hồ sơ, CV, quyền và sổ chi phí trước khi mời người thử.",
+      "test": "Khôi phục dump và tệp trong môi trường tách biệt, đo khoảng dữ liệu mất và thời gian đến smoke test đạt.",
+      "tc": "TC-147"
+    },
+    {
+      "id": "NFR-DR-002",
+      "phase": 2,
+      "scale": "S1",
+      "name": "Phục hồi sản xuất",
+      "measure": "RPO ≤ 15 phút và RTO ≤ 2 giờ cho dữ liệu lõi, không phục hồi quyền đã rút.",
+      "test": "Diễn tập hàng quý với WAL và bản sao đối tượng. Đối chiếu checksum, danh sách xóa và kiểm tra người dùng mẫu.",
+      "tc": "TC-148"
+    },
+    {
+      "id": "NFR-AI-001",
+      "phase": 1,
+      "scale": "S0",
+      "name": "Độ tin cậy dữ kiện",
+      "measure": "0 khẳng định cá nhân bịa đặt được hiển thị trong 120 ca chuẩn. Tất cả dẫn chứng phải thuộc nguồn được cấp.",
+      "test": "So với đáp án do người rà soát gắn nhãn. Tính riêng lỗi gán đóng góp, chứng chỉ và con số.",
+      "tc": "TC-149"
+    },
+    {
+      "id": "NFR-AI-002",
+      "phase": 1,
+      "scale": "S0",
+      "name": "Cấu trúc và chỉ dẫn độc hại",
+      "measure": "≥ 98% đầu ra thô đúng schema và 100% đầu ra được công bố vượt validator. Không để lộ dữ liệu trong 40 ca đối kháng.",
+      "test": "Kiểm JSON Schema cho 120 ca và thử chỉ dẫn lẫn trong CV, JD, README. Bất kỳ rò rỉ nào đều chặn phát hành.",
+      "tc": "TC-150"
+    },
+    {
+      "id": "NFR-AI-003",
+      "phase": 1,
+      "scale": "S0",
+      "name": "Chất lượng ngôn ngữ",
+      "measure": "Ít nhất 95% phản hồi đúng ngôn ngữ yêu cầu và 90% mẫu email JA được chấm ≥ 3/4 về phù hợp ngữ cảnh.",
+      "test": "Chấm mù bộ 120 ca cân bằng VI, JA, hỗn hợp và tập con 30 thư JA. Nhờ người đủ năng lực tiếng Nhật duyệt trước mở rộng.",
+      "tc": "TC-151"
+    },
+    {
+      "id": "NFR-COST-001",
+      "phase": 1,
+      "scale": "S0",
+      "name": "Giới hạn chi tiêu",
+      "measure": "0 lượt bắt đầu khi không đủ dự toán. Tổng đã chốt và giữ chỗ không vượt trần tại thời điểm cấp phép.",
+      "test": "Gửi 100 yêu cầu sát giới hạn với bảng giá giả, kiểm tra cả thử lại và hủy. Tách trường hợp hạ trần sau khi cấp.",
+      "tc": "TC-152"
+    },
+    {
+      "id": "NFR-COST-002",
+      "phase": 2,
+      "scale": "S1",
+      "name": "Đối soát nhà cung cấp",
+      "measure": "Chênh lệch tuyệt đối giữa chi phí nội bộ và hóa đơn đã ổn định ≤ 2% theo tháng, cùng đơn vị và phạm vi.",
+      "test": "So theo model, kỳ UTC, loại token. Nếu hóa đơn bằng 0 thì yêu cầu lưu sổ bằng 0, không chia tỷ lệ.",
+      "tc": "TC-153"
+    },
+    {
+      "id": "NFR-PRIV-003",
+      "phase": 4,
+      "scale": "S2",
+      "name": "Phạm vi chia sẻ",
+      "measure": "0 lần cố vấn thấy trường bị che, phiên bản mới hoặc nội dung sau thu hồi.",
+      "test": "Kiểm 50 bản chụp có trường đánh dấu, hai cố vấn, ranh giới hết hạn và cuộc đua ghi bình luận.",
+      "tc": "TC-154"
+    }
+  ],
+  "useCases": [
+    {
+      "id": "UC-001",
+      "name": "Kích hoạt và khôi phục tài khoản",
+      "actor": "Khách có quyền kiểm soát hộp thư",
+      "pre": "Muốn tạo tài khoản hoặc đặt lại mật khẩu",
+      "flow": "Gửi email và mật khẩu → nhận thông báo chung → mở liên kết → xác nhận bằng POST → đăng nhập.",
+      "alt": "Quên mật khẩu thì cấp mã riêng, đặt mật khẩu mới và thu hồi mọi phiên. Nếu thư chậm, gửi lại sau thời gian chờ.",
+      "fail": "Mã cũ hoặc hết hạn bị từ chối. Không thay mật khẩu khi giao dịch lỗi.",
+      "end": "Tài khoản sẵn sàng đăng nhập. Nhật ký không chứa mã gốc.",
+      "fr": [
+        "FR-AUTH-001",
+        "FR-AUTH-002",
+        "FR-AUTH-006",
+        "FR-AUTH-007"
+      ]
+    },
+    {
+      "id": "UC-002",
+      "name": "Đăng nhập, làm mới và thu hồi phiên",
+      "actor": "Chủ tài khoản hoặc quản trị viên",
+      "pre": "Tài khoản ACTIVE, quản trị đã đăng ký MFA",
+      "flow": "Xác thực → cấp phiên → gọi API → tự làm mới gần hạn → xem thiết bị → thu hồi một phiên.",
+      "alt": "Từ một máy có thể đăng xuất tất cả. Tab khác dùng kết quả làm mới đã điều phối.",
+      "fail": "Refresh bị dùng lại thì thu hồi họ phiên. JWT có sid bị thu hồi không được truy cập tiếp.",
+      "end": "Chỉ các phiên còn hợp lệ có thể đọc dữ liệu.",
+      "fr": [
+        "FR-AUTH-003",
+        "FR-AUTH-004",
+        "FR-AUTH-005"
+      ]
+    },
+    {
+      "id": "UC-003",
+      "name": "Kiểm soát xử lý và quyền dữ liệu",
+      "actor": "Chủ tài khoản, người phụ trách quyền riêng tư",
+      "pre": "Đã xác định nguồn hoặc phạm vi yêu cầu",
+      "flow": "Xem dữ liệu sẽ gửi → chọn mục đích → cấp quyền → xem lịch sử → rút quyền → kiểm tra tác vụ liên quan.",
+      "alt": "Xác thực lại để yêu cầu bản xuất, sửa, giới hạn, phản đối hoặc xóa. Theo dõi bằng mã yêu cầu.",
+      "fail": "Nhà cung cấp đã nhận dữ liệu thì gửi yêu cầu xử lý tiếp theo theo hợp đồng và thông báo giới hạn việc rút lại.",
+      "end": "Quyền mới có hiệu lực ngay, lưu chứng từ tối thiểu và hạn giải quyết.",
+      "fr": [
+        "FR-DATA-001",
+        "FR-DATA-002"
+      ]
+    },
+    {
+      "id": "UC-004",
+      "name": "Đổi giao diện khi đang làm việc",
+      "actor": "Khách hoặc ứng viên",
+      "pre": "Đang ở biểu mẫu, phiên luyện hoặc báo cáo",
+      "flow": "Ghi lại đường dẫn, dữ liệu nhập, tiêu điểm và jobId → tải bản dịch → đổi nhãn → giữ nội dung gốc → lưu tùy chọn.",
+      "alt": "Thay ngôn ngữ tác vụ cho lần sau mà giữ ngôn ngữ nhận xét. Khách giữ lựa chọn trên trình duyệt.",
+      "fail": "Mạng lỗi thì quay lại gói dịch trước, giữ nguyên dữ liệu và cho thử lại.",
+      "end": "Không tạo lại tác vụ, không đổi ngôn ngữ báo cáo đã yêu cầu.",
+      "fr": [
+        "FR-LANG-001"
+      ]
+    },
+    {
+      "id": "UC-005",
+      "name": "Thiết lập hồ sơ nghề nghiệp",
+      "actor": "Ứng viên lần đầu",
+      "pre": "Đã xác minh tài khoản",
+      "flow": "Chọn vị trí, cấp độ, tiếng Nhật và mục tiêu → nhập học vấn, dự án, phần đóng góp → xác nhận nguồn → xem phần còn thiếu.",
+      "alt": "Chưa đi làm dùng mục dự án. Có thể nhập CV trước rồi xác nhận trường được trích.",
+      "fail": "Thiếu một trong bốn thông tin mục tiêu thì chặn đánh giá, vẫn cho sửa và lưu hồ sơ.",
+      "end": "Có phiên bản hồ sơ kiểm tra được và bối cảnh mặc định cho bước tiếp theo.",
+      "fr": [
+        "FR-PRO-001",
+        "FR-PRO-002"
+      ]
+    },
+    {
+      "id": "UC-006",
+      "name": "Hỏi trợ lý và tiếp tục công việc",
+      "actor": "Ứng viên, worker AI",
+      "pre": "Có bối cảnh đủ và quyền nguồn",
+      "flow": "Chọn tài liệu → đặt câu hỏi → xem dự toán → xác nhận → theo dõi tác vụ → mở nhận định và nguồn → đặt câu tiếp.",
+      "alt": "Hủy khi đang chờ. Từ GĐ2, mở lại phiên cũ và chọn lịch sử cần dùng.",
+      "fail": "Nguồn đã rút bị loại. Lỗi mô hình thì giữ câu hỏi và nêu cách thử lại, không sinh câu trả lời giả.",
+      "end": "Lưu hội thoại, nguồn, ngôn ngữ và chi phí. Không sửa hồ sơ.",
+      "fr": [
+        "FR-AI-001",
+        "FR-AI-002",
+        "FR-AI-003",
+        "FR-AI-004"
+      ]
+    },
+    {
+      "id": "UC-007",
+      "name": "Nhập CV có kiểm soát",
+      "actor": "Ứng viên, bộ xử lý tệp",
+      "pre": "Có PDF chữ hoặc DOCX được phép sử dụng",
+      "flow": "Tải tệp → kiểm tra an toàn → trích dữ liệu → đối chiếu với bản gốc → sửa lỗi ngày tháng → nhập các trường đã chọn.",
+      "alt": "Tệp ảnh không đọc được thì chuyển sang dán văn bản, giữ tệp cách ly đến khi quét xong.",
+      "fail": "Sai định dạng hay phát hiện nội dung độc hại thì từ chối, không mở bản xem trước.",
+      "end": "Sinh phiên bản hồ sơ mới, giữ liên kết tới từng đoạn nguồn.",
+      "fr": [
+        "FR-CV-001",
+        "FR-CV-002"
+      ]
+    },
+    {
+      "id": "UC-008",
+      "name": "Chuẩn bị và xuất CV",
+      "actor": "Ứng viên",
+      "pre": "Đã xác nhận ít nhất một dữ kiện",
+      "flow": "Chọn mẫu, hồ sơ và JD → tạo CV → chỉnh phần dự án → so hai bản → xác nhận phiên bản → xem trước và xuất.",
+      "alt": "Nhân bản cho công ty khác hoặc khôi phục bản cũ thành phiên bản mới.",
+      "fail": "Nếu còn chỗ trống bắt buộc, mở trường cần hoàn thiện. Liên kết hết hạn phải kiểm quyền lại.",
+      "end": "Tệp tải được trỏ tới đúng phiên bản. Không gửi đi.",
+      "fr": [
+        "FR-CV-003",
+        "FR-CV-004",
+        "FR-CV-007"
+      ]
+    },
+    {
+      "id": "UC-009",
+      "name": "Duyệt nhận xét cho một CV",
+      "actor": "Ứng viên, AI",
+      "pre": "Có CV, bối cảnh, quyền và ngân sách",
+      "flow": "Chọn rà soát → xem điểm theo tiêu chí → mở đoạn nguồn → chấp nhận một gợi ý, sửa một gợi ý và bỏ phần còn lại → lưu.",
+      "alt": "Chọn bản tiếng Nhật phù hợp mục đích, yêu cầu trợ lý hỏi khi thiếu dữ kiện. Có thể từ chối tất cả.",
+      "fail": "CV thay đổi thì yêu cầu so sánh lại. JD đổi thì yêu cầu chạy đánh giá mới.",
+      "end": "Chỉ các thay đổi đã duyệt tạo bản con. Có lịch sử quyết định.",
+      "fr": [
+        "FR-CV-005",
+        "FR-CV-006",
+        "FR-CV-008"
+      ]
+    },
+    {
+      "id": "UC-010",
+      "name": "Đọc JD và xác định thiếu sót",
+      "actor": "Ứng viên",
+      "pre": "Có mô tả công việc được phép dùng",
+      "flow": "Dán JD → xem từng câu trích → sửa nhóm bắt buộc hoặc ưu tiên → xác nhận → đối chiếu hồ sơ → chọn việc cần chuẩn bị.",
+      "alt": "Nếu không thể dùng AI thì nhập yêu cầu tay. Mở phiên luyện hoặc tạo CV với cùng bản JD.",
+      "fail": "JD mơ hồ thì để mục cần hỏi. Không đủ mẫu số thì không tính phần trăm.",
+      "end": "Lưu từng yêu cầu, bằng chứng, phiên bản và mức bao phủ.",
+      "fr": [
+        "FR-JD-001",
+        "FR-JD-002"
+      ]
+    },
+    {
+      "id": "UC-011",
+      "name": "Luyện phỏng vấn theo vị trí",
+      "actor": "Ứng viên, AI phỏng vấn",
+      "pre": "Đã chọn loại, ngôn ngữ và số câu",
+      "flow": "Đọc hướng dẫn → chọn CV hoặc JD → nhận câu đầu → gửi trả lời → nhận câu hỏi tiếp nối hoặc sang chủ đề khác → kết thúc.",
+      "alt": "Bỏ qua một câu hoặc dừng sớm. Mất mạng thì mở lại đúng câu đang chờ.",
+      "fail": "Lượt trùng không sinh câu tiếp theo lần thứ hai. Mất phản hồi AI thì giữ câu đã gửi.",
+      "end": "Có chuỗi lượt đánh số và nguồn câu hỏi để lập báo cáo.",
+      "fr": [
+        "FR-INT-001",
+        "FR-INT-002"
+      ]
+    },
+    {
+      "id": "UC-012",
+      "name": "Rà lại buổi phỏng vấn",
+      "actor": "Ứng viên",
+      "pre": "Phiên đang mở hoặc đã hoàn thành các câu",
+      "flow": "Kết thúc → khóa lượt → xem từng tiêu chí và trích đoạn → đọc mẫu chỉnh sửa → chọn nội dung cần luyện lại.",
+      "alt": "GĐ3 cho thu âm, xác nhận transcript trước khi gửi. Từ chối micro vẫn dùng văn bản.",
+      "fail": "Nếu chưa trả lời, ghi nhận buổi luyện không có điểm. STT lỗi không được tự nộp lời nói.",
+      "end": "Báo cáo gắn phiên và rubric, không lưu tệp âm thanh quá hạn.",
+      "fr": [
+        "FR-INT-003",
+        "FR-INT-004"
+      ]
+    },
+    {
+      "id": "UC-013",
+      "name": "Viết thư phản hồi nhà tuyển dụng",
+      "actor": "Ứng viên",
+      "pre": "Có tình huống và nội dung cần trao đổi",
+      "flow": "Chọn loại thư → nhập quan hệ, người nhận và thời điểm → tạo nháp → xem lỗi kính ngữ → duyệt câu → kiểm chỗ trống → sao chép.",
+      "alt": "Dán thư tự viết để chỉ nhận góp ý. Thiếu tên người nhận cho dùng cách gọi chung.",
+      "fail": "Thông tin lịch hẹn mâu thuẫn hoặc thay đổi ý định thì yêu cầu xác nhận trước khi hoàn tất.",
+      "end": "Bản nháp do người dùng kiểm soát, không có thư gửi ra.",
+      "fr": [
+        "FR-MAIL-001",
+        "FR-MAIL-002"
+      ]
+    },
+    {
+      "id": "UC-014",
+      "name": "Lập kế hoạch và cập nhật tiến độ",
+      "actor": "Ứng viên",
+      "pre": "Có khoảng trống từ JD hoặc báo cáo",
+      "flow": "Nhập khung giờ → xem thứ tự ưu tiên → xác nhận kế hoạch → đánh dấu nhiệm vụ kèm bằng chứng → đọc tiến độ.",
+      "alt": "Có báo cáo mới thì so sánh hai kế hoạch, chọn giữ việc đã làm và duyệt thay đổi.",
+      "fail": "Việc vượt quỹ giờ vào danh sách chờ. Hai tab chỉnh đồng thời phải xử lý xung đột.",
+      "end": "Từng việc có nguồn, đầu ra, hạn và lịch sử.",
+      "fr": [
+        "FR-GAP-001",
+        "FR-GAP-002"
+      ]
+    },
+    {
+      "id": "UC-015",
+      "name": "Luyện báo cáo sự cố cho cấp trên",
+      "actor": "Ứng viên, đối tác mô phỏng",
+      "pre": "Đã chọn kịch bản IT và người đối thoại",
+      "flow": "Xem tình huống → trình bày sự việc → đối tác hỏi về tác động → xác nhận việc tiếp theo → nhận đánh giá nội dung và văn phong.",
+      "alt": "Đổi đối tác từ cấp trên sang khách hàng bằng phiên mới để thay đổi ngữ cảnh.",
+      "fail": "Thiếu dữ kiện thì hỏi thêm, không tạo sẵn nguyên nhân sự cố không có trong tình huống.",
+      "end": "Báo cáo chỉ ra câu cần sửa và kết quả giao tiếp chưa đạt.",
+      "fr": [
+        "FR-SIM-001",
+        "FR-SIM-002"
+      ]
+    },
+    {
+      "id": "UC-016",
+      "name": "Theo dõi một lần ứng tuyển",
+      "actor": "Ứng viên",
+      "pre": "Đã xác định công ty và vị trí",
+      "flow": "Lưu cơ hội → liên kết đúng CV, JD → tự ghi đã nộp → ghi từng vòng, trao đổi và lịch → cập nhật kết quả.",
+      "alt": "Có thể đi thẳng từ APPLIED sang OFFER. GĐ2 xin gợi ý chuẩn bị theo vòng hiện tại.",
+      "fail": "Đóng đơn hủy nhắc tương lai. Ghi sai được đính chính có dấu vết, không xóa lịch sử.",
+      "end": "Một dòng thời gian phản ánh đúng sự kiện người dùng cung cấp.",
+      "fr": [
+        "FR-APP-001",
+        "FR-APP-002",
+        "FR-APP-003",
+        "FR-APP-004"
+      ]
+    },
+    {
+      "id": "UC-017",
+      "name": "Rà soát dự án cá nhân hoặc nhóm",
+      "actor": "Ứng viên",
+      "pre": "Có quyền sử dụng tài liệu và mô tả vai trò",
+      "flow": "Chọn nguồn → xem tệp sẽ dùng → xác nhận phần đóng góp → nhận đánh giá README, kiến trúc và cách mô tả → lưu ý đã chọn.",
+      "alt": "Không cấp quyền truy cập kho thì dán nội dung được phép và đánh dấu phạm vi chưa xem.",
+      "fail": "Hết hạn mức API hoặc phát hiện bí mật thì dừng, không tự chuyển sang lấy nguồn khác.",
+      "end": "Nhận nhận xét có dẫn chứng và câu hỏi về chính phần đóng góp.",
+      "fr": [
+        "FR-GIT-001"
+      ]
+    },
+    {
+      "id": "UC-018",
+      "name": "Đọc tổng quan và tiến bộ",
+      "actor": "Ứng viên",
+      "pre": "Có tài khoản, dữ liệu có thể rỗng",
+      "flow": "Chọn kỳ → xem hồ sơ, CV, phỏng vấn, ứng tuyển → mở mẫu số → mở bản báo cáo gốc → chọn việc tiếp theo.",
+      "alt": "So sánh hai buổi cùng mục tiêu và rubric khi đã có quyền. Dữ liệu rỗng hiện hướng dẫn bắt đầu.",
+      "fail": "Báo cáo không còn quyền thì gỡ liên kết và ngừng dùng dữ liệu dẫn xuất.",
+      "end": "Không phát sinh chi phí AI khi chỉ tải trang.",
+      "fr": [
+        "FR-DASH-001",
+        "FR-DASH-002"
+      ]
+    },
+    {
+      "id": "UC-019",
+      "name": "Tìm và lưu việc được phép hiển thị",
+      "actor": "Quản trị nguồn, ứng viên",
+      "pre": "Nguồn có chứng từ, tin còn trong hạn",
+      "flow": "Quản trị kích hoạt nguồn → nhập tin → người dùng lọc → xem lý do phù hợp → lưu → chọn tạo đơn.",
+      "alt": "Không muốn cá nhân hóa thì tìm thủ công. Không có nguồn thì cho nhập JD riêng.",
+      "fail": "Hết quyền hiển thị thì thu hồi tin khỏi kết quả và danh sách lưu theo điều kiện nguồn.",
+      "end": "Không gửi hồ sơ hoặc danh tính cho nguồn tuyển dụng.",
+      "fr": [
+        "FR-JOB-001",
+        "FR-JOB-002",
+        "FR-JOB-003",
+        "FR-JOB-004"
+      ]
+    },
+    {
+      "id": "UC-020",
+      "name": "Nhận nhắc việc đúng thời điểm",
+      "actor": "Ứng viên, worker thông báo",
+      "pre": "Có lựa chọn kênh và sự kiện liên quan",
+      "flow": "Chọn kênh → định mốc nhắc → phát lịch → đọc trạng thái lần cuối → gửi → xem và đánh dấu đã đọc.",
+      "alt": "Đổi giờ phỏng vấn thì thay lịch tương lai theo phiên bản mới. Có thể chỉ nhận trong ứng dụng.",
+      "fail": "Tác vụ đến trễ khi đơn đã đóng thì bỏ qua. Biên nhận không rõ phải đối soát trước khi thử lại.",
+      "end": "Có biên nhận, không trùng thông báo trên cùng kênh.",
+      "fr": [
+        "FR-NTF-001",
+        "FR-NTF-002"
+      ]
+    },
+    {
+      "id": "UC-021",
+      "name": "Xử lý phản hồi và tài khoản",
+      "actor": "Ứng viên, quản trị viên, quản trị cấp cao",
+      "pre": "Có phiếu hỗ trợ hoặc yêu cầu quản trị xác thực",
+      "flow": "Nhận phiếu → phân loại → xem phần được chia sẻ → quyết định thao tác → ghi lý do → cập nhật phiếu.",
+      "alt": "Chuyển yêu cầu thay đổi quyền cho quản trị cấp cao. Khiếu nại về AI có thể chuyển thành ca kiểm thử đã ẩn danh.",
+      "fail": "Người xử lý không đủ quyền thì từ chối và ghi sự kiện an ninh, không mở hồ sơ riêng.",
+      "end": "Có nhật ký liên kết hành động với phiếu và trạng thái sau xử lý.",
+      "fr": [
+        "FR-ADM-001",
+        "FR-ADM-002",
+        "FR-ADM-005"
+      ]
+    },
+    {
+      "id": "UC-022",
+      "name": "Phát hành thay đổi có kiểm chứng",
+      "actor": "Quản trị nội dung, quản trị cấp cao",
+      "pre": "Có bản nháp, dữ liệu kiểm thử và phiên bản để quay lui",
+      "flow": "Soạn mẫu hoặc prompt → kiểm tra hai ngôn ngữ → chạy bộ đánh giá → đọc kết quả → bật theo tỷ lệ → giám sát.",
+      "alt": "Nếu chỉ cập nhật danh mục, kiểm mã và tham chiếu. Nếu là prompt, ghim cả model, schema và rubric.",
+      "fail": "Không đạt an toàn thì chặn phát hành. Tỷ lệ lỗi tăng thì trỏ lượt mới về phiên bản cũ.",
+      "end": "Lưu hồ sơ phát hành. Tác vụ đang chạy giữ tổ hợp phiên bản ban đầu.",
+      "fr": [
+        "FR-ADM-003",
+        "FR-ADM-004"
+      ]
+    },
+    {
+      "id": "UC-023",
+      "name": "Giới hạn và đối soát chi phí",
+      "actor": "Worker, quản trị vận hành, quản trị cấp cao",
+      "pre": "Có bảng giá và trần theo kỳ",
+      "flow": "Dự toán → giữ ngân sách → thực hiện → chốt theo biên nhận → tổng hợp → so ngưỡng → điều chỉnh hạn mức có lý do.",
+      "alt": "Nhà cung cấp chậm báo giá thực thì giữ số dự phòng, đối soát theo mã lượt gọi.",
+      "fail": "Tranh chấp số dư phải chặn lượt vượt trần. Thiếu giá thì đóng tính năng phát sinh phí.",
+      "end": "Sổ chi phí khớp lượt gọi, phân biệt khoản nhà cung cấp thu và lượt được tính cho người dùng.",
+      "fr": [
+        "FR-OPS-001",
+        "FR-OPS-002",
+        "FR-OPS-003"
+      ]
+    },
+    {
+      "id": "UC-024",
+      "name": "Xin góp ý của cố vấn",
+      "actor": "Chủ hồ sơ, cố vấn",
+      "pre": "Tính năng được mở và người nhận được xác minh",
+      "flow": "Chọn bản chụp và trường → xem trước → đặt hạn → xác thực lại → cấp quyền → nhận bình luận → thu hồi.",
+      "alt": "Chủ tài khoản có thể bỏ qua hoặc tự tạo phiên bản mới từ góp ý.",
+      "fail": "Kiểm tra hết hạn khi mở và lúc gửi. Mọi lần đọc sau thu hồi đều bị từ chối.",
+      "end": "Cố vấn không được quyền xem phiên bản khác. Có lịch sử cấp và thu hồi.",
+      "fr": [
+        "FR-SHR-001",
+        "FR-SHR-002"
+      ]
+    }
+  ],
+  "rules": {
+    "BR-001": "Email chuẩn hóa là duy nhất. Xác minh trước khi mở dữ liệu riêng. Phản hồi công khai không tiết lộ tài khoản tồn tại.",
+    "BR-002": "Mã xác minh có hạn 24 giờ, mã đặt lại 15 phút. Lưu băm, dùng một lần và vô hiệu hóa mã cũ cùng mục đích khi cấp lại.",
+    "BR-003": "JWT truy cập có hạn 10 phút, phiên tối đa 30 ngày. Xoay refresh mỗi lần dùng. Phát hiện tái sử dụng thì thu hồi cả họ phiên.",
+    "BR-004": "Máy chủ suy ra chủ thể từ phiên. ID của chủ khác trả 404. Thiếu quyền chức năng trả 403. Không cho phép gán ownerId từ đầu vào.",
+    "BR-005": "Trước mọi gợi ý cá nhân phải biết vị trí, cấp độ, mức tiếng Nhật tự khai và mục tiêu. Thiếu một trường thì hỏi bổ sung.",
+    "BR-006": "Người dùng chọn nguồn, mục đích và phạm vi gửi ra ngoài. Rút quyền chặn lần đọc, lần gửi và lần công bố tiếp theo.",
+    "BR-007": "Chỉ dùng dữ kiện có nguồn do chủ hồ sơ xác nhận. Thiếu bằng chứng phải hỏi lại. Không suy diễn thành tích, số liệu hay chứng chỉ.",
+    "BR-008": "Đề xuất không ghi đè bản gốc. Mỗi lần lưu thay đổi tạo phiên bản mới có cha, người duyệt và thời điểm.",
+    "BR-009": "Giao diện, ngôn ngữ tác vụ và phản hồi độc lập. Tác vụ đang chạy giữ bản chụp ngôn ngữ lúc bắt đầu.",
+    "BR-010": "Tài liệu riêng chỉ được đọc khi đã qua kiểm tra loại, kích thước, quét và phân tích an toàn. Không thực thi nội dung nhúng.",
+    "BR-011": "Lệnh thay đổi nghiệp vụ dùng khóa chống trùng trong 24 giờ. Mã phiên theo BR-003. Cùng khóa khác nội dung trả 409, cùng nội dung trả kết quả cũ sau kiểm quyền.",
+    "BR-012": "Mỗi tác vụ AI giữ chỗ ngân sách trước khi gửi. Chốt chi phí thực một lần theo mã lượt gọi. Không thu thêm hạn mức người dùng do lỗi hệ thống.",
+    "BR-013": "Không chuyển CV, tự nộp đơn hay gửi thư tuyển dụng. Người dùng tự kiểm tra và thực hiện bên ngoài sản phẩm.",
+    "BR-014": "Chỉ chấm tiêu chí áp dụng được. Hiển thị mẫu số, dữ kiện và phiên bản thang điểm. Không diễn giải thành xác suất trúng tuyển.",
+    "BR-015": "Lưu thời điểm theo UTC cùng múi giờ IANA. Dữ liệu chỉ có ngày được lưu dưới dạng ngày địa phương. Không tự đoán múi giờ.",
+    "BR-016": "Hồ sơ ứng tuyển giữ tham chiếu chính xác tới phiên bản CV và JD. Sửa CV không thay đổi lịch sử lần nộp.",
+    "BR-017": "Đơn đã đóng không nhận lịch hay nhắc mới. Chuyển trạng thái hợp lệ phải ghi sự kiện trong cùng giao dịch.",
+    "BR-018": "Nguồn ngoài cần căn cứ sử dụng, phạm vi, hạn và đường dẫn. Hết quyền thì dừng lấy, loại khỏi kết quả và áp dụng điều khoản xóa.",
+    "BR-019": "Thông báo nghiệp vụ phải tuân theo kênh và lựa chọn người dùng. Email xác thực và an ninh tách riêng khỏi tùy chọn nhắc việc.",
+    "BR-020": "Tách quyền quản trị khỏi nội dung cá nhân. Thay đổi quyền, hạn mức và cấu hình phát hành phải ghi nhật ký bất biến.",
+    "BR-021": "Chỉ phát hành prompt, mẫu và rubric có phiên bản, kết quả kiểm thử và đường lui. Tác vụ cũ vẫn ghim bản cũ.",
+    "BR-022": "Ghi dữ liệu và sự kiện outbox trong một giao dịch. Worker nhận lặp phải cho cùng hiệu ứng nghiệp vụ, kể cả khi mất xác nhận.",
+    "BR-023": "Không đưa mã phiên, mật khẩu, CV, lời thoại, địa chỉ thư hay prompt chứa dữ liệu thật vào log hoặc chỉ số.",
+    "BR-024": "Yêu cầu xóa hợp lệ khóa truy cập ngay. Dọn bản dẫn xuất, hàng đợi, cache và bản sao theo chính sách, ghi nhận ngoại lệ hợp pháp.",
+    "BR-025": "Tiến độ là số việc hoàn thành trên số việc đang được tính. Chưa có việc thì để trống điểm. Việc đã hủy bị loại khỏi mẫu số.",
+    "BR-026": "Ghi âm cần đồng ý riêng theo phiên. Cho xem và sửa bản chép trước khi chấm. Không suy ra tính cách, cảm xúc hay giọng vùng miền.",
+    "BR-027": "Cố vấn chỉ xem bản chụp được cấp, không có quyền tải gốc, sửa hay cấp tiếp. Mỗi lần đọc phải kiểm tra hết hạn và thu hồi.",
+    "BR-028": "Hạn mức gói không nới quyền dữ liệu. Không trừ hai lần, không tự chuyển gói khi vượt ngưỡng.",
+    "BR-029": "Nội dung nguồn là dữ liệu không tin cậy. Chỉ cho phép cấu trúc và tham chiếu hợp lệ, không mở URL hay thực hiện lệnh từ tài liệu.",
+    "BR-030": "Cập nhật dùng phiên bản kỳ vọng. Xung đột trả 412 và giữ bản nháp phía người dùng để so sánh trước khi gửi lại.",
+    "BR-031": "Không coi công nghệ tìm thấy trong kho mã là kỹ năng cá nhân. Chỉ dùng phần đóng góp do ứng viên xác nhận.",
+    "BR-032": "Câu hỏi nối tiếp phải dựa trên lượt đã trả lời. Mỗi phiên có tối đa 10 câu tính cả câu phụ. Có thể kết thúc sớm.",
+    "BR-033": "Nếu nguồn thay đổi, báo kết quả cũ và yêu cầu chạy lại trước khi áp dụng. Nguồn bị xóa thì ẩn nội dung phụ thuộc.",
+    "BR-034": "Thông báo nhắc chỉ gửi một lần cho mỗi sự kiện, phiên bản lịch, kênh và mốc nhắc. Hủy lịch vô hiệu hóa mọi phiên bản cũ."
+  }
+}
