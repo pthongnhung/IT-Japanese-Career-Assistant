@@ -15,12 +15,14 @@ Tài liệu quy chuẩn thiết kế chính thức của dự án **IT Japanese 
 | **Design System ID** | `14990303654192124401` (`assets/14990303654192124401`) |
 | **Tên Design System** | `IJCA Pine Teal & Warm Stone Minimalist Design System` |
 
-### Màn hình đã duyệt & lịch sử tham chiếu trên Stitch (T003B)
+### Màn hình đã duyệt & lịch sử tham chiếu trên Stitch (T003B – T004B)
 
 | Task | Tên màn hình | Screen ID | Thiết bị | Ngôn ngữ | Trạng thái |
 |---|---|---|---|---|---|
 | **T003B (Chính thức Desktop)** | `T003-System-Check-Laptop-Minimal` | `b696de555d1842088b05b1c1a003505e` | Desktop tối ưu laptop 15.6" (`max-w: 1120px`) | Tiếng Việt (`vi`) | ✅ **Đã duyệt & Triển khai** |
 | **T003B (Chính thức Mobile)** | `T003-System-Check-Mobile` | `6afbb687d0c04386921c4c1aced32664` | Mobile (`390 × 884px`, retina `780 × 1768px`) | Tiếng Nhật (`ja`) | ✅ **Đã duyệt & Nghiệm thu** |
+| **T004B (Chính thức Desktop)** | `T004-Preferences-Desktop-VI` | `34fe4e439a0a44239c4d07aa5dbc800c` | Desktop Modal căn giữa (`~500px`, tối ưu laptop 15.6") | Tiếng Việt (`vi`) | ✅ **Đã duyệt, Tinh chỉnh & Triển khai (T004C)** |
+| **T004B (Chính thức Mobile)** | `T004-Preferences-Mobile-JA` | `76172f7e1d834171b1a0b4c10211cbd0` | Mobile Bottom Sheet (`390 × 844px`, bo góc trên `20px`) | Tiếng Nhật (`ja`) | ✅ **Đã duyệt, Tinh chỉnh & Triển khai (T004C)** |
 | T003B (Tham khảo PA A) | `T003-Option-A-Minimalist-Technical` | `e21aec7003804f4397ca121fe000f667` | Desktop (`1440px`) | Tiếng Việt (`vi`) | Tham khảo (gốc trước khi tối ưu 1 màn hình) |
 | T003B (Tham khảo PA B) | `T003-Option-B-Visual-Connection-Flow` | `07c8c15976c44805ab7beb642d2686f7` | Desktop (`1440px`) | Tiếng Việt (`vi`) | Tham khảo |
 

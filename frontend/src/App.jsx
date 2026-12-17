@@ -1,10 +1,11 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import ApiResponseAccordion from './components/ApiResponseAccordion.jsx';
 import Header from './components/Header.jsx';
 import {
   AlertTriangleIcon,
   BrowserIcon,
   CheckCircleIcon,
+  CloseIcon,
   DatabaseIcon,
   MinusCircleIcon,
   RefreshIcon,
@@ -12,11 +13,13 @@ import {
   SpinnerIcon,
   XCircleIcon,
 } from './components/Icons.jsx';
+import PreferencesDialog from './components/PreferencesDialog.jsx';
 import StatusBadge from './components/StatusBadge.jsx';
-import { formatCheckedTimestamp, TRANSLATIONS } from './i18n/translations.js';
+import { usePreferences } from './hooks/usePreferences.js';
+import { formatCheckedTimestamp } from './i18n/translations.js';
 import { API_BASE_URL, checkSystemConnectivity } from './services/systemApi.js';
 
-function OverallStatusBar({ state, message, timestampText, t }) {
+function OverallStatusBar({ state, message, timestampText, timeZone, t }) {
   const styles = {
     loading: {
       container: 'border-[#DCE3DF] bg-[#E8EFEB]/70 text-[#203432]',
@@ -59,7 +62,9 @@ function OverallStatusBar({ state, message, timestampText, t }) {
       </div>
       <div className="text-[13px] text-[#526763]">
         <span>{t.lastCheckedLabel}: </span>
-        <span className="font-mono text-[#203432]">{timestampText}</span>
+        <span data-testid="checked-timestamp" data-timezone={timeZone} className="font-mono text-[#203432]">
+          {timestampText}
+        </span>
       </div>
     </div>
   );
@@ -90,16 +95,24 @@ function ServiceRow({ icon, name, stack, technicalInfo, state, statusLabels }) {
 }
 
 export default function App() {
-  const [lang, setLang] = useState('vi');
+  const {
+    preferences,
+    activeUiLang,
+    t,
+    isLoadingLanguage,
+    languageError,
+    toast,
+    quickSwitchUiLang,
+    retryLanguageLoad,
+    clearLanguageError,
+    dismissToast,
+  } = usePreferences();
+
   const [loading, setLoading] = useState(true);
   const [result, setResult] = useState(null);
+  const [isSettingsOpen, setIsSettingsOpen] = useState(false);
 
-  const t = TRANSLATIONS[lang] || TRANSLATIONS.vi;
-
-  useEffect(() => {
-    document.documentElement.lang = lang;
-    document.title = t.documentTitle;
-  }, [lang, t.documentTitle]);
+  const settingsButtonRef = useRef(null);
 
   const runCheck = useCallback(async () => {
     setLoading(true);
@@ -176,13 +189,61 @@ export default function App() {
           ? `${dbInfo.databaseName} · ${t.services.querySuccess}`
           : `${dbInfo?.databaseName && dbInfo.databaseName !== 'N/A' ? `${dbInfo.databaseName} · ` : ''}${t.services.queryFailed}`;
 
-  const timestampText = formatCheckedTimestamp(result?.checkedAt, lang);
+  const timestampText = formatCheckedTimestamp(
+    result?.checkedAt,
+    activeUiLang,
+    preferences.zone,
+    t.noTimestamp
+  );
 
   return (
     <div className="min-h-screen bg-[#F2F3EF] text-[#203432]">
-      <Header lang={lang} onChangeLang={setLang} t={t} />
+      <Header
+        lang={activeUiLang}
+        onChangeLang={quickSwitchUiLang}
+        onOpenSettings={() => setIsSettingsOpen(true)}
+        settingsButtonRef={settingsButtonRef}
+        isLoadingLanguage={isLoadingLanguage}
+        t={t}
+      />
 
       <main className="mx-auto max-w-[1120px] space-y-4 px-4 py-5 sm:space-y-5 sm:px-6 sm:py-6">
+        {/* Thông báo lỗi tải gói ngôn ngữ từ Header (TC-020) */}
+        {languageError && (
+          <div
+            role="alert"
+            data-testid="language-load-error"
+            className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#E8CACA] bg-[#FBF3F3] px-4 py-3 text-sm text-[#203432]"
+          >
+            <div className="flex min-w-0 items-start gap-2.5">
+              <XCircleIcon className="mt-0.5 h-4 w-4 shrink-0 text-[#B34F4F]" />
+              <div className="min-w-0">
+                <p className="font-medium text-[#B34F4F]">{t.preferences.languageLoadErrorTitle}</p>
+                <p className="mt-0.5 text-[13px] text-[#526763]">
+                  {t.preferences.languageLoadErrorDetail}
+                </p>
+              </div>
+            </div>
+            <div className="flex shrink-0 items-center gap-2">
+              <button
+                type="button"
+                onClick={retryLanguageLoad}
+                className="inline-flex min-h-[36px] cursor-pointer items-center rounded-lg border border-[#DCE3DF] bg-[#FAFBF8] px-3 py-1 text-xs font-medium text-[#285C57] hover:bg-[#E8EFEB]"
+              >
+                {t.preferences.retryButton}
+              </button>
+              <button
+                type="button"
+                onClick={clearLanguageError}
+                aria-label={t.preferences.dismissButton}
+                className="inline-flex min-h-[36px] min-w-[36px] cursor-pointer items-center justify-center rounded-lg text-[#526763] hover:bg-[#F2F3EF]"
+              >
+                <CloseIcon className="h-4 w-4" />
+              </button>
+            </div>
+          </div>
+        )}
+
         {/* Title & Primary Action Row */}
         <section className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div>
@@ -212,6 +273,7 @@ export default function App() {
           state={overallState}
           message={t.overall[overallState]}
           timestampText={timestampText}
+          timeZone={preferences.zone}
           t={t}
         />
 
@@ -274,6 +336,36 @@ export default function App() {
           t={t.apiSection}
         />
       </main>
+
+      {/* Toast thông báo lưu tùy chọn thành công */}
+      {toast && (
+        <div
+          role="status"
+          aria-live="polite"
+          data-testid="preferences-toast"
+          className="fixed right-4 bottom-4 left-4 z-40 mx-auto flex max-w-md items-center justify-between gap-2.5 rounded-xl border border-[#DCE3DF] bg-[#FAFBF8] px-4 py-3 text-sm text-[#203432] shadow-[0_8px_24px_rgba(32,52,50,0.12)] sm:left-auto"
+        >
+          <span className="flex min-w-0 items-center gap-2">
+            <CheckCircleIcon className="h-4 w-4 shrink-0 text-[#287052]" />
+            <span>{toast.message}</span>
+          </span>
+          <button
+            type="button"
+            onClick={dismissToast}
+            aria-label={t.preferences.dismissButton}
+            className="inline-flex h-7 w-7 shrink-0 cursor-pointer items-center justify-center rounded-md text-[#526763] hover:bg-[#F2F3EF]"
+          >
+            <CloseIcon className="h-3.5 w-3.5" />
+          </button>
+        </div>
+      )}
+
+      {/* Hộp thoại Cài đặt Ngôn ngữ & Múi giờ (Desktop Modal / Mobile Bottom Sheet) */}
+      <PreferencesDialog
+        isOpen={isSettingsOpen}
+        onClose={() => setIsSettingsOpen(false)}
+        triggerRef={settingsButtonRef}
+      />
     </div>
   );
 }

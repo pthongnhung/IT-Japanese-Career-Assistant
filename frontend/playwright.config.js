@@ -11,7 +11,7 @@ export default defineConfig({
   },
   reporter: [
     ['list'],
-    ['json', { outputFile: '../docs/ijca/testing/T003B/after/playwright-results.json' }],
+    ['json', { outputFile: '../docs/ijca/testing/T004C/playwright-results.json' }],
   ],
   use: {
     baseURL: process.env.E2E_BASE_URL || 'http://localhost:5173',
