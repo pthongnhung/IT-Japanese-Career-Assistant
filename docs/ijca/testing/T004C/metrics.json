@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-17T07:10:59.080Z",
+  "generatedAt": "2026-12-24T10:47:24.372Z",
   "viewports": [
     {
       "group": "mobile",
@@ -457,6 +457,24 @@
     {
       "id": "localstorage-quota-exceeded-safe-handling",
       "status": "PASS"
+    },
+    {
+      "id": "I18N-04-ime-mid-composition-cdp",
+      "status": "PASS",
+      "method": "Chromium CDP Input.imeSetComposition + Input.insertText",
+      "duringComposition": {
+        "activeTestId": "draft-answer",
+        "imeLog": "start",
+        "htmlLang": "vi"
+      },
+      "afterCommit": {
+        "noReload": true,
+        "activeTestId": "draft-answer",
+        "value": "Spring Bootで予約",
+        "selectionStart": 14,
+        "selectionEnd": 14,
+        "scrollTop": 140
+      }
     }
   ]
 }

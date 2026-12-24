@@ -41,16 +41,83 @@ export function PreferencesProvider({ children, accountAdapter = null }) {
   const isMountedRef = useRef(true);
   // Bộ đếm tuần tự ngăn thao tác tải gói dịch bất đồng bộ cũ ghi đè lựa chọn mới hoặc sau khi Hủy
   const languageSwitchSeqRef = useRef(0);
+  // Theo dõi trạng thái ghép ký tự bộ gõ (IME - I18N-04) để hoàn tất phiên nhập trước khi dựng lại nhãn
+  const isComposingRef = useRef(false);
+  const pendingCompositionSwitchRef = useRef(null);
+  const preferencesRef = useRef(preferences);
+  const accountAdapterRef = useRef(accountAdapter);
+
+  useEffect(() => {
+    preferencesRef.current = preferences;
+  }, [preferences]);
+
+  useEffect(() => {
+    accountAdapterRef.current = accountAdapter;
+  }, [accountAdapter]);
+
+  const commitQuickSwitchBundle = useCallback(({ nextLang, bundle }) => {
+    setActiveBundle(bundle);
+    setActiveUiLang(nextLang);
+    setLanguageError(null);
+
+    const currentPrefs = preferencesRef.current;
+    const nextPreferences = {
+      uiLang: nextLang,
+      taskLang: currentPrefs.taskLang,
+      feedbackLang: currentPrefs.feedbackLang,
+      zone: currentPrefs.zone,
+    };
+
+    let storageError = false;
+    if (!accountAdapterRef.current) {
+      try {
+        saveGuestPreferences(nextPreferences);
+      } catch {
+        // Trình duyệt từ chối localStorage hoặc hết dung lượng -> vẫn giữ đổi ngôn ngữ trong phiên hiện tại
+        storageError = true;
+      }
+    }
+    preferencesRef.current = nextPreferences;
+    setPreferences(nextPreferences);
+    return { nextPreferences, storageError };
+  }, []);
 
   useEffect(() => {
     isMountedRef.current = true;
+
+    const handleCompositionStart = () => {
+      isComposingRef.current = true;
+    };
+
+    const handleCompositionEnd = () => {
+      isComposingRef.current = false;
+      const pending = pendingCompositionSwitchRef.current;
+      if (!pending) {
+        return;
+      }
+      pendingCompositionSwitchRef.current = null;
+      // Đợi trình duyệt & React hoàn tất ghi giá trị đã chốt (onChange) trước khi dựng lại nhãn (I18N-04)
+      window.setTimeout(() => {
+        if (!isMountedRef.current || pending.reqId !== languageSwitchSeqRef.current) {
+          return;
+        }
+        commitQuickSwitchBundle({ nextLang: pending.nextLang, bundle: pending.bundle });
+      }, 0);
+    };
+
+    document.addEventListener('compositionstart', handleCompositionStart, true);
+    document.addEventListener('compositionend', handleCompositionEnd, true);
+
     return () => {
       isMountedRef.current = false;
+      pendingCompositionSwitchRef.current = null;
+      document.removeEventListener('compositionstart', handleCompositionStart, true);
+      document.removeEventListener('compositionend', handleCompositionEnd, true);
       if (toastTimerRef.current) {
         window.clearTimeout(toastTimerRef.current);
       }
     };
-  }, []);
+  }, [commitQuickSwitchBundle]);
 
   // Nếu người dùng đã lưu uiLang = 'ja' từ lần truy cập trước, nạp gói 'ja' ngay khi khởi động
   useEffect(() => {
@@ -128,33 +195,19 @@ export function PreferencesProvider({ children, accountAdapter = null }) {
       }
 
       const reqId = ++languageSwitchSeqRef.current;
+      pendingCompositionSwitchRef.current = null;
       setIsLoadingLanguage(true);
       try {
         const bundle = await loadTranslationBundle(nextLang);
         if (!isMountedRef.current || reqId !== languageSwitchSeqRef.current) {
           return { ok: false, stale: true };
         }
-        setActiveBundle(bundle);
-        setActiveUiLang(nextLang);
-        setLanguageError(null);
-
-        const nextPreferences = {
-          uiLang: nextLang,
-          taskLang: preferences.taskLang,
-          feedbackLang: preferences.feedbackLang,
-          zone: preferences.zone,
-        };
-
-        let storageError = false;
-        if (!accountAdapter) {
-          try {
-            saveGuestPreferences(nextPreferences);
-          } catch {
-            // Trình duyệt từ chối localStorage hoặc hết dung lượng -> vẫn giữ đổi ngôn ngữ trong phiên hiện tại
-            storageError = true;
-          }
+        // I18N-04: nếu bộ gõ Nhật (IME) đang ghép ký tự, giữ nguyên nhãn hiện tại và chờ compositionend
+        if (isComposingRef.current) {
+          pendingCompositionSwitchRef.current = { nextLang, bundle, reqId };
+          return { ok: true, deferredUntilCompositionEnd: true };
         }
-        setPreferences(nextPreferences);
+        const { nextPreferences, storageError } = commitQuickSwitchBundle({ nextLang, bundle });
         return { ok: true, preferences: nextPreferences, storageError };
       } catch {
         if (!isMountedRef.current || reqId !== languageSwitchSeqRef.current) {
@@ -168,7 +221,7 @@ export function PreferencesProvider({ children, accountAdapter = null }) {
         }
       }
     },
-    [activeUiLang, preferences, languageError, isLoadingLanguage, accountAdapter]
+    [activeUiLang, preferences, languageError, isLoadingLanguage, commitQuickSwitchBundle]
   );
 
   /**

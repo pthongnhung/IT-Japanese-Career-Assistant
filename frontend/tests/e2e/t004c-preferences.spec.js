@@ -799,4 +799,106 @@ test.describe('T004C Functional, Persistence, Timezone, Offline, TC-019, TC-020 
       status: 'PASS',
     });
   });
+
+  test('I18N-04 IME mid-composition: Đổi UI VI → JA khi bộ gõ Nhật đang ghép よやく rồi chốt 予約 không mất/nhân đôi chữ, giữ focus, con trỏ, cuộn và tùy chọn', async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 1366, height: 650 });
+    await page.addInitScript(() => window.localStorage.clear());
+    await page.goto('/tests/e2e/fixtures/t004c-harness.html?mode=guest', { waitUntil: 'networkidle' });
+
+    await expect(page.getByTestId('pref-uiLang')).toHaveText('uiLang=vi');
+    await expect(page.getByTestId('pref-taskLang')).toHaveText('taskLang=ja');
+    await expect(page.getByTestId('pref-feedbackLang')).toHaveText('feedbackLang=vi');
+    await expect(page.getByTestId('pref-zone')).toHaveText('zone=Asia/Ho_Chi_Minh');
+
+    const textarea = page.getByTestId('draft-answer');
+    const prefix = 'Spring Bootで';
+    await textarea.click();
+    await textarea.fill(prefix);
+
+    await page.evaluate(() => {
+      const ta = document.querySelector('[data-testid="draft-answer"]');
+      ta.focus();
+      ta.setSelectionRange(ta.value.length, ta.value.length);
+      const scroller = document.querySelector('[data-testid="scroll-container"]');
+      scroller.scrollTop = 140;
+      window.__noReloadMarker = 'ALIVE_MID_IME';
+    });
+
+    // Dùng cơ chế IME gốc của Chromium qua CDP (Input.imeSetComposition + Input.insertText)
+    const cdp = await page.context().newCDPSession(page);
+
+    // 1. Bắt đầu ghép ký tự tiếng Nhật với "よやく" (chưa kết thúc composition)
+    await cdp.send('Input.imeSetComposition', {
+      text: 'よやく',
+      selectionStart: 3,
+      selectionEnd: 3,
+    });
+
+    await expect(page.getByTestId('ime-log')).toHaveText('start');
+
+    // 2. Bấm nút đổi ngôn ngữ giao diện VI -> JA NGAY KHI composition vẫn đang mở
+    await page.getByRole('button', { name: '日本語' }).click();
+
+    // Đảm bảo vẫn giữ focus tại textarea và chưa làm gián đoạn composition (chưa có 'end')
+    const duringComposition = await page.evaluate(() => ({
+      activeTestId: document.activeElement?.getAttribute('data-testid'),
+      imeLog: document.querySelector('[data-testid="ime-log"]').textContent,
+      htmlLang: document.documentElement.lang,
+    }));
+    expect(duringComposition.activeTestId).toBe('draft-answer');
+    expect(duringComposition.imeLog).toBe('start');
+    // Theo I18N-04 ("Lưu xong thành phần nhập trước khi dựng lại nhãn"): nhãn chờ compositionend
+    expect(duringComposition.htmlLang).toBe('vi');
+
+    // 3. Hoàn tất nhập (convert) từ "よやく" thành "予約"
+    await cdp.send('Input.insertText', { text: '予約' });
+
+    // 4. Sau khi chốt 予約, UI tự động dựng nhãn JA không reload trang
+    await expect(page.locator('html')).toHaveAttribute('lang', 'ja');
+    await expect(page.getByTestId('harness-heading')).toContainText('接続確認');
+    await expect(page.getByTestId('ime-log')).toHaveText('start,end');
+
+    // 5. Xác minh nội dung chính xác (không mất, không nhân đôi よやく予約), focus, con trỏ, scroll & 3 tùy chọn còn lại
+    const expectedFinalText = `${prefix}予約`;
+    await expect(textarea).toHaveValue(expectedFinalText);
+    await expect(page.getByTestId('pref-uiLang')).toHaveText('uiLang=ja');
+    await expect(page.getByTestId('pref-taskLang')).toHaveText('taskLang=ja');
+    await expect(page.getByTestId('pref-feedbackLang')).toHaveText('feedbackLang=vi');
+    await expect(page.getByTestId('pref-zone')).toHaveText('zone=Asia/Ho_Chi_Minh');
+    await expect(page.getByTestId('frozen-task-snapshot')).toContainText(
+      'taskLang=ja, feedbackLang=vi, zone=Asia/Ho_Chi_Minh'
+    );
+
+    const afterCommit = await page.evaluate(() => {
+      const ta = document.querySelector('[data-testid="draft-answer"]');
+      const scroller = document.querySelector('[data-testid="scroll-container"]');
+      return {
+        noReload: window.__noReloadMarker === 'ALIVE_MID_IME',
+        activeTestId: document.activeElement?.getAttribute('data-testid'),
+        value: ta.value,
+        selectionStart: ta.selectionStart,
+        selectionEnd: ta.selectionEnd,
+        scrollTop: scroller.scrollTop,
+      };
+    });
+
+    expect(afterCommit.noReload).toBe(true);
+    expect(afterCommit.activeTestId).toBe('draft-answer');
+    expect(afterCommit.value).toBe(expectedFinalText);
+    expect(afterCommit.selectionStart).toBe(expectedFinalText.length);
+    expect(afterCommit.selectionEnd).toBe(expectedFinalText.length);
+    expect(afterCommit.scrollTop).toBe(140);
+
+    await cdp.detach();
+
+    persistMetric('scenarios', {
+      id: 'I18N-04-ime-mid-composition-cdp',
+      status: 'PASS',
+      method: 'Chromium CDP Input.imeSetComposition + Input.insertText',
+      duringComposition,
+      afterCommit,
+    });
+  });
 });

@@ -35,6 +35,7 @@ export default function Header({
               lang="vi"
               aria-label="Tiếng Việt"
               aria-pressed={lang === 'vi'}
+              onMouseDown={(event) => event.preventDefault()}
               onClick={() => onChangeLang('vi')}
               className={`inline-flex min-h-[44px] min-w-[44px] cursor-pointer items-center justify-center rounded-md px-2 text-xs font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#285C57] sm:min-h-0 sm:min-w-0 sm:px-3 sm:py-1.5 sm:text-[13px] ${
                 lang === 'vi'
@@ -50,6 +51,7 @@ export default function Header({
               lang="ja"
               aria-label="日本語"
               aria-pressed={lang === 'ja'}
+              onMouseDown={(event) => event.preventDefault()}
               onClick={() => onChangeLang('ja')}
               className={`inline-flex min-h-[44px] min-w-[44px] cursor-pointer items-center justify-center rounded-md px-2 text-xs font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#285C57] sm:min-h-0 sm:min-w-0 sm:px-3 sm:py-1.5 sm:text-[13px] ${
                 lang === 'ja'

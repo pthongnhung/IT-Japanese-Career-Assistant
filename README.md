@@ -2,7 +2,9 @@
 
 Ứng dụng web song ngữ **Việt – Nhật** hỗ trợ ứng viên IT chuẩn bị hồ sơ ứng tuyển: đối chiếu mô tả công việc (JD), biên soạn & rà soát CV, luyện phỏng vấn, soạn thư tuyển dụng và theo dõi đơn ứng tuyển.
 
-> **Trạng thái hiện tại:** Đã hoàn thành và nghiệm thu **T001** (khởi tạo dự án & kết nối), **T002** (Database 6 bảng, Flyway `V1`, seed 2 ứng viên mẫu tách biệt), **T003A** (Springdoc OpenAPI 3.1 / Swagger UI cho local, validate `openapi.yaml`, ArchUnit kiểm tra 8 module, GitHub Actions CI), **T003B** (Design System **Pine Teal & Warm Stone** trên Google Stitch gồm màn hình Desktop `b696de555d1842088b05b1c1a003505e` & Mobile `6afbb687d0c04386921c4c1aced32664`, giao diện React + Tailwind song ngữ Việt – Nhật responsive toàn diện đã kiểm thử Playwright 19/19 PASS) và đang hoàn thiện **T004A** trên nhánh `feature/T004-preferences` (Backend quản lý 4 tùy chọn ngôn ngữ & múi giờ độc lập `GET`/`PUT /api/v1/me/preferences`, Flyway `V2` bảng `idempotency_record`, ETag `If-Match`/`If-None-Match`, 36/36 Backend test PASS; chờ lớp JWT Authentication ở T029 và giao diện biểu mẫu ở T004B).
+> **Trạng thái hiện tại:** Đã hoàn thành và nghiệm thu **T001** (khởi tạo dự án & kết nối), **T002** (Database 6 bảng, Flyway `V1`, seed 2 ứng viên mẫu tách biệt), **T003A** (Springdoc OpenAPI 3.1 / Swagger UI cho local, validate `openapi.yaml`, ArchUnit kiểm tra 8 module, GitHub Actions CI), **T003B** (Design System **Pine Teal & Warm Stone** trên Google Stitch gồm màn hình Desktop `b696de555d1842088b05b1c1a003505e` & Mobile `6afbb687d0c04386921c4c1aced32664`, giao diện React + Tailwind song ngữ Việt – Nhật responsive 19/19 PASS) và **T004** (hoàn thiện đầy đủ **T004A** Backend API `GET`/`PUT /api/v1/me/preferences` với Flyway `V2` `idempotency_record`, ETag `If-Match`/`If-None-Match`, 36/36 Backend test PASS; **T004B** thiết kế Google Stitch Desktop Modal `34fe4e439a0a44239c4d07aa5dbc800c` & Mobile Bottom Sheet `76172f7e1d834171b1a0b4c10211cbd0`; **T004C** giao diện React quản lý 4 tùy chọn độc lập `uiLang`, `taskLang`, `feedbackLang`, `zone`, lưu khách `localStorage`, nạp chunk tiếng Nhật động `ja-*.js`, bảo toàn bản nháp/focus/scroll/IME `I18N-04` và kiểm thử Playwright trên cả Development lẫn Production Build `dist/`).
+>
+> **Giới hạn phụ thuộc T029 (Authentication):** Chức năng đồng bộ tùy chọn tài khoản thực tế (`GET`/`PUT /api/v1/me/preferences` kèm AccessJWT và xác nhận đồng bộ tùy chọn khách sau đăng nhập) hiện đang tắt cờ mặc định ở Backend (`app.api.preferences.enabled=false`) và sẽ được nối trực tiếp khi triển khai lớp JWT Authentication ở **T029**. Trước T029, chế độ khách lưu cục bộ qua `localStorage` và phần API client/Backend đã được kiểm thử độc lập bằng Testcontainers + HTTP mock.
 
 ---
 
@@ -174,10 +176,16 @@ npm run dev
      cd frontend
      npm run build
      ```
-   - Chạy kiểm thử Responsive E2E Frontend bằng Playwright Chromium độc lập (yêu cầu PostgreSQL, Backend và Frontend đang chạy):
+   - Chạy kiểm thử Responsive & Preferences E2E Frontend bằng Playwright Chromium độc lập trên Development server (yêu cầu PostgreSQL, Backend và Frontend đang chạy):
      ```powershell
      cd frontend
      npm run test:e2e
+     ```
+   - Chạy kiểm thử Production Build `dist/` qua Vite Preview (kiểm chứng tải chunk `dist/assets/ja-*.js` và khôi phục khi mất mạng `TC-020`):
+     ```powershell
+     cd frontend
+     npm run build
+     npx playwright test --config=playwright.prod.config.js
      ```
 
 ---
