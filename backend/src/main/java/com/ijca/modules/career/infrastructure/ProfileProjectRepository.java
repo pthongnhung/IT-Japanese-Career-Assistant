@@ -24,4 +24,6 @@ public interface ProfileProjectRepository extends JpaRepository<ProfileProject, 
             UUID profileVersionId,
             String projectKey
     );
+
+    boolean existsByIdAndUserIdNot(UUID projectId, UUID userId);
 }

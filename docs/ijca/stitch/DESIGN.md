@@ -15,7 +15,7 @@ Tài liệu quy chuẩn thiết kế chính thức của dự án **IT Japanese 
 | **Design System ID** | `14990303654192124401` (`assets/14990303654192124401`) |
 | **Tên Design System** | `IJCA Pine Teal & Warm Stone Minimalist Design System` |
 
-### Màn hình đã duyệt & lịch sử tham chiếu trên Stitch (T003B – T005B)
+### Màn hình đã duyệt & lịch sử tham chiếu trên Stitch (T003B – T006)
 
 | Task | Tên màn hình | Screen ID | Thiết bị | Ngôn ngữ | Trạng thái |
 |---|---|---|---|---|---|
@@ -23,10 +23,12 @@ Tài liệu quy chuẩn thiết kế chính thức của dự án **IT Japanese 
 | **T003B (Chính thức Mobile)** | `T003-System-Check-Mobile` | `6afbb687d0c04386921c4c1aced32664` | Mobile (`390 × 884px`, retina `780 × 1768px`) | Tiếng Nhật (`ja`) | ✅ **Đã duyệt & Nghiệm thu** |
 | **T004B (Chính thức Desktop)** | `T004-Preferences-Desktop-VI` | `34fe4e439a0a44239c4d07aa5dbc800c` | Desktop Modal căn giữa (`~500px`, tối ưu laptop 15.6") | Tiếng Việt (`vi`) | ✅ **Đã duyệt, Tinh chỉnh & Triển khai (T004C)** |
 | **T004B (Chính thức Mobile)** | `T004-Preferences-Mobile-JA` | `76172f7e1d834171b1a0b4c10211cbd0` | Mobile Bottom Sheet (`390 × 844px`, bo góc trên `20px`) | Tiếng Nhật (`ja`) | ✅ **Đã duyệt, Tinh chỉnh & Triển khai (T004C)** |
-| **T005B (Bước 1 Desktop)** | `T005-CareerTarget-Form-Desktop-VI` | `d2a6fabdacb84eb5be606bac80207f1d` | Desktop (`1366 × 650px`, xuất `2560 × 2048px`) | Tiếng Việt (`vi`) | ✅ **Đã duyệt thiết kế** *(đang triển khai T005C, chưa nghiệm thu mã)* |
-| **T005B (Bước 2 Desktop)** | `T005-CareerTarget-Review-Desktop-VI` | `e9c660cb9d56457c96d0e506030a1a4c` | Desktop (`1366 × 650px`, xuất `2560 × 2048px`) | Tiếng Việt (`vi`) | ✅ **Đã duyệt thiết kế** *(đang triển khai T005C, chưa nghiệm thu mã)* |
-| **T005B (Bước 1 Mobile)** | `T005-CareerTarget-Form-Mobile-JA` | `6bb8d27d47ae426194dd22396ee28a44` | Mobile (`390 × 844px`, xuất `780 × 2230px`) | Tiếng Nhật (`ja`) | ✅ **Đã duyệt thiết kế** *(bản sửa Header 2 dòng, bỏ qua nháp `abf4422074b94f46aff85ccbe54dd47d`; chưa nghiệm thu mã)* |
-| **T005B (Bước 2 Mobile)** | `T005-CareerTarget-Review-Mobile-JA` | `e6c404df7e864db0a7231c200ac14e7b` | Mobile (`390 × 844px`, xuất `780 × 1794px`) | Tiếng Nhật (`ja`) | ✅ **Đã duyệt thiết kế** *(đang triển khai T005C, chưa nghiệm thu mã)* |
+| **T005B (Bước 1 Desktop)** | `T005-CareerTarget-Form-Desktop-VI` | `d2a6fabdacb84eb5be606bac80207f1d` | Desktop (`1366 × 650px`, xuất `2560 × 2048px`) | Tiếng Việt (`vi`) | ✅ **Đã duyệt & Triển khai (T005C)** |
+| **T005B (Bước 2 Desktop)** | `T005-CareerTarget-Review-Desktop-VI` | `e9c660cb9d56457c96d0e506030a1a4c` | Desktop (`1366 × 650px`, xuất `2560 × 2048px`) | Tiếng Việt (`vi`) | ✅ **Đã duyệt & Triển khai (T005C)** |
+| **T005B (Bước 1 Mobile)** | `T005-CareerTarget-Form-Mobile-JA` | `6bb8d27d47ae426194dd22396ee28a44` | Mobile (`390 × 844px`, xuất `780 × 2230px`) | Tiếng Nhật (`ja`) | ✅ **Đã duyệt & Triển khai (T005C)** |
+| **T005B (Bước 2 Mobile)** | `T005-CareerTarget-Review-Mobile-JA` | `e6c404df7e864db0a7231c200ac14e7b` | Mobile (`390 × 844px`, xuất `780 × 1794px`) | Tiếng Nhật (`ja`) | ✅ **Đã duyệt & Triển khai (T005C)** |
+| **T006 (Desktop)** | `T006-Profile-Projects-Desktop-VI` | `260cb6d8e09444f9be55d8777cf5a6e3` | Desktop (`1366 × 650px`, xuất `2560 × 2062px`) | Tiếng Việt (`vi`) | ✅ **Đã thiết kế & Triển khai (T006)** |
+| **T006 (Mobile)** | `T006-Profile-Projects-Mobile-JA` | `863b7569ea954f0c819351c60dbd7c9c` | Mobile (`390 × 844px`, xuất `780 × 2216px`) | Tiếng Nhật (`ja`) | ✅ **Đã thiết kế & Triển khai (T006)** |
 | T003B (Tham khảo PA A) | `T003-Option-A-Minimalist-Technical` | `e21aec7003804f4397ca121fe000f667` | Desktop (`1440px`) | Tiếng Việt (`vi`) | Tham khảo (gốc trước khi tối ưu 1 màn hình) |
 | T003B (Tham khảo PA B) | `T003-Option-B-Visual-Connection-Flow` | `07c8c15976c44805ab7beb642d2686f7` | Desktop (`1440px`) | Tiếng Việt (`vi`) | Tham khảo |
 

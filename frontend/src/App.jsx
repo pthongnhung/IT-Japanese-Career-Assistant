@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import ApiResponseAccordion from './components/ApiResponseAccordion.jsx';
 import CareerTargetPage from './components/CareerTargetPage.jsx';
 import Header from './components/Header.jsx';
+import ProfilePage from './components/ProfilePage.jsx';
 import {
   AlertTriangleIcon,
   BrowserIcon,
@@ -375,6 +376,10 @@ function isCareerTargetRoute(pathname) {
   return pathname === '/onboarding/target' || pathname === '/onboarding/target/';
 }
 
+function isProfileRoute(pathname) {
+  return pathname === '/profile' || pathname === '/profile/';
+}
+
 export default function App() {
   const [locationState, setLocationState] = useState(() => ({
     pathname: typeof window !== 'undefined' ? window.location.pathname : '/',
@@ -392,11 +397,37 @@ export default function App() {
     return () => window.removeEventListener('popstate', syncLocation);
   }, []);
 
+  const navigateTo = useCallback((nextPath, nextSearch = '') => {
+    if (typeof window === 'undefined') {
+      return;
+    }
+    const target = `${nextPath}${nextSearch}`;
+    window.history.pushState({}, '', target);
+    setLocationState({ pathname: nextPath, search: nextSearch });
+  }, []);
+
+  // Chế độ xem thử CHỈ hoạt động trong Vite DEV khi bật tường minh ?demo=1 (tắt hoàn toàn ở production build)
+  const isDemoPreview =
+    import.meta.env.DEV && new URLSearchParams(locationState.search).get('demo') === '1';
+
   if (isCareerTargetRoute(locationState.pathname)) {
-    // Chế độ xem thử CHỈ hoạt động trong Vite DEV khi bật tường minh ?demo=1 (tắt hoàn toàn ở production build)
-    const isDemoPreview =
-      import.meta.env.DEV && new URLSearchParams(locationState.search).get('demo') === '1';
-    return <CareerTargetPage isDemoPreview={isDemoPreview} />;
+    return (
+      <CareerTargetPage
+        isDemoPreview={isDemoPreview}
+        onSkipToManualProfile={null}
+      />
+    );
+  }
+
+  if (isProfileRoute(locationState.pathname)) {
+    return (
+      <ProfilePage
+        isDemoPreview={isDemoPreview}
+        onNavigateToTarget={() =>
+          navigateTo('/onboarding/target', isDemoPreview ? '?demo=1' : '')
+        }
+      />
+    );
   }
 
   return <SystemCheckPage />;

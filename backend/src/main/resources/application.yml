@@ -77,6 +77,9 @@ app:
     career-target:
       # Tắt mặc định cho đến khi T029 hoàn thiện lớp xác thực JWT (API-011 PUT /api/v1/me/target).
       enabled: false
+    profile:
+      # Tắt mặc định cho đến khi T029 hoàn thiện lớp xác thực JWT (API-012 / AUX-006 GET/PUT /api/v1/me/profile).
+      enabled: false
   seed:
     demo:
       # Mặc định TẮT ở cấu hình chung (production an toàn tuyệt đối).

@@ -1,0 +1,135 @@
+{
+  "generatedAt": "2026-12-25T08:30:15.362Z",
+  "viewports": [
+    {
+      "id": "desktop-1366x650-vi",
+      "viewport": "1366x650",
+      "lang": "vi",
+      "overflowXHtml": "visible",
+      "overflowXBody": "visible",
+      "docScrollWidth": 1366,
+      "docClientWidth": 1366,
+      "hasHorizontalOverflow": false,
+      "brandTruncated": false,
+      "status": "PASS"
+    },
+    {
+      "id": "desktop-1366x650-ja",
+      "viewport": "1366x650",
+      "lang": "ja",
+      "overflowXHtml": "visible",
+      "overflowXBody": "visible",
+      "docScrollWidth": 1366,
+      "docClientWidth": 1366,
+      "hasHorizontalOverflow": false,
+      "brandTruncated": false,
+      "status": "PASS"
+    },
+    {
+      "id": "desktop-1280x620-vi",
+      "viewport": "1280x620",
+      "lang": "vi",
+      "overflowXHtml": "visible",
+      "overflowXBody": "visible",
+      "docScrollWidth": 1280,
+      "docClientWidth": 1280,
+      "hasHorizontalOverflow": false,
+      "brandTruncated": false,
+      "status": "PASS"
+    },
+    {
+      "id": "desktop-1280x620-ja",
+      "viewport": "1280x620",
+      "lang": "ja",
+      "overflowXHtml": "visible",
+      "overflowXBody": "visible",
+      "docScrollWidth": 1280,
+      "docClientWidth": 1280,
+      "hasHorizontalOverflow": false,
+      "brandTruncated": false,
+      "status": "PASS"
+    },
+    {
+      "id": "tablet-768x1024-vi",
+      "viewport": "768x1024",
+      "lang": "vi",
+      "overflowXHtml": "visible",
+      "overflowXBody": "visible",
+      "docScrollWidth": 768,
+      "docClientWidth": 768,
+      "hasHorizontalOverflow": false,
+      "brandTruncated": false,
+      "status": "PASS"
+    },
+    {
+      "id": "tablet-768x1024-ja",
+      "viewport": "768x1024",
+      "lang": "ja",
+      "overflowXHtml": "visible",
+      "overflowXBody": "visible",
+      "docScrollWidth": 768,
+      "docClientWidth": 768,
+      "hasHorizontalOverflow": false,
+      "brandTruncated": false,
+      "status": "PASS"
+    },
+    {
+      "id": "mobile-390x844-vi",
+      "viewport": "390x844",
+      "lang": "vi",
+      "overflowXHtml": "visible",
+      "overflowXBody": "visible",
+      "docScrollWidth": 390,
+      "docClientWidth": 390,
+      "hasHorizontalOverflow": false,
+      "brandTruncated": false,
+      "status": "PASS"
+    },
+    {
+      "id": "mobile-390x844-ja",
+      "viewport": "390x844",
+      "lang": "ja",
+      "overflowXHtml": "visible",
+      "overflowXBody": "visible",
+      "docScrollWidth": 390,
+      "docClientWidth": 390,
+      "hasHorizontalOverflow": false,
+      "brandTruncated": false,
+      "status": "PASS"
+    },
+    {
+      "id": "mobile-360x800-vi",
+      "viewport": "360x800",
+      "lang": "vi",
+      "overflowXHtml": "visible",
+      "overflowXBody": "visible",
+      "docScrollWidth": 360,
+      "docClientWidth": 360,
+      "hasHorizontalOverflow": false,
+      "brandTruncated": false,
+      "status": "PASS"
+    },
+    {
+      "id": "mobile-360x800-ja",
+      "viewport": "360x800",
+      "lang": "ja",
+      "overflowXHtml": "visible",
+      "overflowXBody": "visible",
+      "docScrollWidth": 360,
+      "docClientWidth": 360,
+      "hasHorizontalOverflow": false,
+      "brandTruncated": false,
+      "status": "PASS"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "t005-skip-tc023-tc024-demo-reload",
+      "status": "PASS"
+    },
+    {
+      "id": "validation-contradictions-i18n04-ime",
+      "status": "PASS"
+    }
+  ]
+}

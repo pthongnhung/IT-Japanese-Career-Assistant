@@ -105,4 +105,8 @@ public class ProfileVersion {
     public Instant getCreatedAt() {
         return createdAt;
     }
+
+    public String toEtag() {
+        return "\"v" + rev + "\"";
+    }
 }

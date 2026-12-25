@@ -23,4 +23,6 @@ public interface ProfileFactRepository extends JpaRepository<ProfileFact, UUID> 
     );
 
     Optional<ProfileFact> findByIdAndUserId(UUID factId, UUID userId);
+
+    boolean existsByIdAndUserIdNot(UUID factId, UUID userId);
 }

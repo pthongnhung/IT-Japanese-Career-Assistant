@@ -483,13 +483,31 @@ export default function CareerTargetPage({
                         <p className="mt-0.5 text-[#526763]">{ct.skipNoticeDetail}</p>
                       </div>
                     </div>
-                    <button
-                      type="button"
-                      onClick={() => setSkippedNotice(false)}
-                      className="inline-flex min-h-[36px] shrink-0 cursor-pointer items-center rounded-lg border border-[#DCE3DF] bg-[#FAFBF8] px-3 text-xs font-medium text-[#285C57] hover:bg-[#E8EFEB]"
-                    >
-                      {ct.resumeTargetButton}
-                    </button>
+                    <div className="flex flex-wrap items-center gap-2">
+                      <button
+                        type="button"
+                        data-testid="skip-go-to-profile-btn"
+                        onClick={() => {
+                          if (typeof onSkipToManualProfile === 'function') {
+                            onSkipToManualProfile();
+                            return;
+                          }
+                          if (typeof window !== 'undefined') {
+                            window.location.assign(isDemoPreview ? '/profile?demo=1' : '/profile');
+                          }
+                        }}
+                        className="inline-flex min-h-[36px] shrink-0 cursor-pointer items-center rounded-lg bg-[#285C57] px-3 text-xs font-medium text-white hover:bg-[#204A46]"
+                      >
+                        {ct.skipGoToProfileButton}
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setSkippedNotice(false)}
+                        className="inline-flex min-h-[36px] shrink-0 cursor-pointer items-center rounded-lg border border-[#DCE3DF] bg-[#FAFBF8] px-3 text-xs font-medium text-[#285C57] hover:bg-[#E8EFEB]"
+                      >
+                        {ct.resumeTargetButton}
+                      </button>
+                    </div>
                   </div>
                 )}
 
