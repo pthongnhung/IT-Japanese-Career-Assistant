@@ -35,6 +35,18 @@ test.describe('T004C Production Build (dist/ via Vite Preview) — TC-020', () =
       }
     });
 
+    const unexpectedNetworkFailures = [];
+    page.on('requestfailed', (req) => {
+      if (!/\/assets\/ja-[^/]+\.js/.test(req.url())) {
+        unexpectedNetworkFailures.push(`FAILED ${req.method()} ${req.url()} (${req.failure()?.errorText || 'unknown'})`);
+      }
+    });
+    page.on('response', (res) => {
+      if (res.status() >= 400) {
+        unexpectedNetworkFailures.push(`HTTP_${res.status()} ${res.request().method()} ${res.url()}`);
+      }
+    });
+
     await page.goto('/');
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('Kiểm tra kết nối');
 
@@ -46,8 +58,9 @@ test.describe('T004C Production Build (dist/ via Vite Preview) — TC-020', () =
     // Đổi sang JA khi chunk thực tế dist/assets/ja-*.js bị chặn mạng
     await page.getByRole('button', { name: '日本語' }).click();
 
-    const alert = page.getByRole('alert');
+    const alert = page.getByTestId('language-load-error');
     await expect(alert).toBeVisible();
+    await expect(alert).toHaveAttribute('role', 'alert');
     await expect(alert).toContainText('Không thể tải gói ngôn ngữ');
 
     // Xác nhận đã chặn đúng chunk thật trong dist/assets/
@@ -89,6 +102,10 @@ test.describe('T004C Production Build (dist/ via Vite Preview) — TC-020', () =
       feedbackLang: 'vi',
       zone: 'Asia/Ho_Chi_Minh',
     });
+
+    if (unexpectedNetworkFailures.length > 0) {
+      console.log('[PROD_NET_AUDIT_TEST1]', JSON.stringify(unexpectedNetworkFailures));
+    }
   });
 
   test('Prod dist/: Chặn chunk ja-*.js khi xem trước trong hộp thoại -> giữ giao diện VI + bản nháp + không ghi đè -> Thử lại thành công không reload', async ({
@@ -120,6 +137,18 @@ test.describe('T004C Production Build (dist/ via Vite Preview) — TC-020', () =
         await route.abort('failed');
       } else {
         await route.continue();
+      }
+    });
+
+    const unexpectedNetworkFailures = [];
+    page.on('requestfailed', (req) => {
+      if (!/\/assets\/ja-[^/]+\.js/.test(req.url())) {
+        unexpectedNetworkFailures.push(`FAILED ${req.method()} ${req.url()} (${req.failure()?.errorText || 'unknown'})`);
+      }
+    });
+    page.on('response', (res) => {
+      if (res.status() >= 400) {
+        unexpectedNetworkFailures.push(`HTTP_${res.status()} ${res.request().method()} ${res.url()}`);
       }
     });
 
@@ -187,5 +216,9 @@ test.describe('T004C Production Build (dist/ via Vite Preview) — TC-020', () =
       'true'
     );
     await expect(dialog.getByRole('combobox')).toContainText('Asia/Tokyo');
+
+    if (unexpectedNetworkFailures.length > 0) {
+      console.log('[PROD_NET_AUDIT_TEST2]', JSON.stringify(unexpectedNetworkFailures));
+    }
   });
 });

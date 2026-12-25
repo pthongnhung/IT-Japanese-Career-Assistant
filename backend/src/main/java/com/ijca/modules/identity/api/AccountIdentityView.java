@@ -19,4 +19,11 @@ public record AccountIdentityView(
         String zone,
         Integer preferenceRev
 ) {
+    /**
+     * Trả về true khi tài khoản ở trạng thái ACTIVE và đã xác minh email (verifiedAt != null).
+     * Giúp các module khác kiểm tra điều kiện tài khoản mà không cần import AccountStatus nội bộ.
+     */
+    public boolean isVerifiedActive() {
+        return status == AccountStatus.ACTIVE && verifiedAt != null;
+    }
 }

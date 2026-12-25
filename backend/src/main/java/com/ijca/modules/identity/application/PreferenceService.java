@@ -2,30 +2,26 @@ package com.ijca.modules.identity.application;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.ijca.modules.identity.api.IdempotencyPort;
+import com.ijca.modules.identity.api.IdempotencyStoreCommand;
 import com.ijca.modules.identity.api.PreferenceUseCase;
 import com.ijca.modules.identity.api.PreferencesResponse;
 import com.ijca.modules.identity.api.PreferencesResult;
+import com.ijca.modules.identity.api.StoredIdempotencyResponse;
 import com.ijca.modules.identity.api.UpdatePreferencesRequest;
 import com.ijca.modules.identity.domain.Account;
 import com.ijca.modules.identity.domain.AccountStatus;
-import com.ijca.modules.identity.domain.IdempotencyRecord;
 import com.ijca.modules.identity.domain.Preference;
 import com.ijca.modules.identity.domain.PreferenceValidationRules;
 import com.ijca.modules.identity.infrastructure.AccountRepository;
-import com.ijca.modules.identity.infrastructure.IdempotencyRecordRepository;
 import com.ijca.modules.identity.infrastructure.PreferenceRepository;
 import com.ijca.shared.api.ApiException;
-import java.nio.charset.StandardCharsets;
-import java.security.MessageDigest;
-import java.security.NoSuchAlgorithmException;
-import java.time.Duration;
+import com.ijca.shared.api.IdempotencyHeaderSupport;
+import com.ijca.shared.api.VersionPrecondition;
 import java.time.Instant;
-import java.util.HexFormat;
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
@@ -44,25 +40,21 @@ import org.springframework.transaction.annotation.Transactional;
 public class PreferenceService implements PreferenceUseCase {
 
     static final String OPERATION_PUT_PREFERENCES = "PUT /api/v1/me/preferences";
-    private static final Duration IDEMPOTENCY_TTL = Duration.ofHours(24);
-    private static final int IDEMPOTENCY_KEY_MIN = 16;
-    private static final int IDEMPOTENCY_KEY_MAX = 128;
-    private static final Pattern STRONG_ETAG_PATTERN = Pattern.compile("^\"v([1-9][0-9]*)\"$");
 
     private final AccountRepository accountRepository;
     private final PreferenceRepository preferenceRepository;
-    private final IdempotencyRecordRepository idempotencyRecordRepository;
+    private final IdempotencyPort idempotencyPort;
     private final ObjectMapper objectMapper;
 
     public PreferenceService(
             AccountRepository accountRepository,
             PreferenceRepository preferenceRepository,
-            IdempotencyRecordRepository idempotencyRecordRepository,
+            IdempotencyPort idempotencyPort,
             ObjectMapper objectMapper
     ) {
         this.accountRepository = accountRepository;
         this.preferenceRepository = preferenceRepository;
-        this.idempotencyRecordRepository = idempotencyRecordRepository;
+        this.idempotencyPort = idempotencyPort;
         this.objectMapper = objectMapper;
     }
 
@@ -94,34 +86,34 @@ public class PreferenceService implements PreferenceUseCase {
     ) {
         requireVerifiedActiveAccount(ownerId);
 
-        String normalizedKey = validateIdempotencyKey(idempotencyKey);
+        String normalizedKey = IdempotencyHeaderSupport.requireValidKey(idempotencyKey);
         validatePayload(request);
-        Precondition precondition = parsePrecondition(ifMatch, ifNoneMatch);
+        VersionPrecondition precondition = VersionPrecondition.parse(
+                ifMatch,
+                ifNoneMatch,
+                "preferences.precondition.required",
+                "preferences.version.mismatch"
+        );
 
         Instant now = Instant.now();
-        String requestHash = sha256Payload(request);
+        String requestHash = IdempotencyHeaderSupport.sha256Canonical(
+                request.uiLang(),
+                request.taskLang(),
+                request.feedbackLang(),
+                request.zone()
+        );
 
-        Optional<IdempotencyRecord> existingRecordOpt = idempotencyRecordRepository
-                .findByUserIdAndOperationAndIdempotencyKey(ownerId, OPERATION_PUT_PREFERENCES, normalizedKey);
-
-        if (existingRecordOpt.isPresent()) {
-            IdempotencyRecord existingRecord = existingRecordOpt.get();
-            if (!existingRecord.isExpiredAt(now)) {
-                if (!existingRecord.getRequestHash().equals(requestHash)) {
-                    throw new ApiException(
-                            HttpStatus.CONFLICT,
-                            "IDEMPOTENCY_CONFLICT",
-                            "idempotency.key.reused_with_different_payload",
-                            List.of("Idempotency-Key"),
-                            false
-                    );
-                }
-                PreferencesResponse cachedResponse = deserializeResponse(existingRecord.getResponseBody());
-                return new PreferencesResult(cachedResponse, existingRecord.getResponseEtag(), true);
-            }
-            // Bản ghi đã quá hạn 24 giờ -> dọn trước khi ghi bản mới
-            idempotencyRecordRepository.delete(existingRecord);
-            idempotencyRecordRepository.flush();
+        Optional<StoredIdempotencyResponse> replayedOpt = idempotencyPort.findReplayOrRejectConflict(
+                ownerId,
+                OPERATION_PUT_PREFERENCES,
+                normalizedKey,
+                requestHash,
+                now
+        );
+        if (replayedOpt.isPresent()) {
+            StoredIdempotencyResponse stored = replayedOpt.get();
+            PreferencesResponse cachedResponse = deserializeResponse(stored.responseBodyJson());
+            return new PreferencesResult(cachedResponse, stored.etag(), true);
         }
 
         PreferencesResult result;
@@ -131,7 +123,16 @@ public class PreferenceService implements PreferenceUseCase {
             result = updateExistingPreferences(ownerId, request, precondition.expectedRev(), now);
         }
 
-        persistIdempotencyRecord(ownerId, normalizedKey, requestHash, result, now);
+        idempotencyPort.storeRecord(new IdempotencyStoreCommand(
+                ownerId,
+                OPERATION_PUT_PREFERENCES,
+                normalizedKey,
+                requestHash,
+                HttpStatus.OK.value(),
+                result.etag(),
+                serializeResponse(result.body()),
+                now
+        ));
         return result;
     }
 
@@ -210,39 +211,7 @@ public class PreferenceService implements PreferenceUseCase {
                 request.feedbackLang(),
                 request.zone()
         );
-        return new PreferencesResult(body, "\"v" + nextRev + "\"", false);
-    }
-
-    private void persistIdempotencyRecord(
-            UUID ownerId,
-            String idempotencyKey,
-            String requestHash,
-            PreferencesResult result,
-            Instant now
-    ) {
-        IdempotencyRecord record = new IdempotencyRecord(
-                UUID.randomUUID(),
-                ownerId,
-                OPERATION_PUT_PREFERENCES,
-                idempotencyKey,
-                requestHash,
-                HttpStatus.OK.value(),
-                result.etag(),
-                serializeResponse(result.body()),
-                now,
-                now.plus(IDEMPOTENCY_TTL)
-        );
-        try {
-            idempotencyRecordRepository.saveAndFlush(record);
-        } catch (DataIntegrityViolationException ex) {
-            throw new ApiException(
-                    HttpStatus.CONFLICT,
-                    "IDEMPOTENCY_CONFLICT",
-                    "idempotency.key.concurrent_conflict",
-                    List.of("Idempotency-Key"),
-                    true
-            );
-        }
+        return new PreferencesResult(body, VersionPrecondition.formatEtag(nextRev), false);
     }
 
     private void requireVerifiedActiveAccount(UUID ownerId) {
@@ -276,29 +245,6 @@ public class PreferenceService implements PreferenceUseCase {
         }
     }
 
-    private String validateIdempotencyKey(String idempotencyKey) {
-        if (idempotencyKey == null || idempotencyKey.isBlank()) {
-            throw new ApiException(
-                    HttpStatus.BAD_REQUEST,
-                    "INVALID_IDEMPOTENCY_KEY",
-                    "idempotency.key.required",
-                    List.of("Idempotency-Key"),
-                    false
-            );
-        }
-        String trimmed = idempotencyKey.trim();
-        if (trimmed.length() < IDEMPOTENCY_KEY_MIN || trimmed.length() > IDEMPOTENCY_KEY_MAX) {
-            throw new ApiException(
-                    HttpStatus.BAD_REQUEST,
-                    "INVALID_IDEMPOTENCY_KEY",
-                    "idempotency.key.invalid_length",
-                    List.of("Idempotency-Key"),
-                    false
-            );
-        }
-        return trimmed;
-    }
-
     private void validatePayload(UpdatePreferencesRequest request) {
         if (request == null) {
             throw new ApiException(
@@ -328,70 +274,6 @@ public class PreferenceService implements PreferenceUseCase {
         }
     }
 
-    private Precondition parsePrecondition(String ifMatch, String ifNoneMatch) {
-        boolean hasIfMatch = ifMatch != null && !ifMatch.isBlank();
-        boolean hasIfNoneMatch = ifNoneMatch != null && !ifNoneMatch.isBlank();
-
-        if (hasIfMatch && hasIfNoneMatch) {
-            throw new ApiException(
-                    HttpStatus.BAD_REQUEST,
-                    "INVALID_PRECONDITION_HEADERS",
-                    "precondition.mutually_exclusive",
-                    List.of("If-Match", "If-None-Match"),
-                    false
-            );
-        }
-
-        if (!hasIfMatch && !hasIfNoneMatch) {
-            throw new ApiException(
-                    HttpStatus.PRECONDITION_FAILED,
-                    "PRECONDITION_REQUIRED",
-                    "preferences.precondition.required",
-                    List.of("If-Match"),
-                    false
-            );
-        }
-
-        if (hasIfNoneMatch) {
-            if (!"*".equals(ifNoneMatch.trim())) {
-                throw new ApiException(
-                        HttpStatus.BAD_REQUEST,
-                        "INVALID_IF_NONE_MATCH",
-                        "precondition.if_none_match.wildcard_only",
-                        List.of("If-None-Match"),
-                        false
-                );
-            }
-            return new Precondition(true, null);
-        }
-
-        Matcher matcher = STRONG_ETAG_PATTERN.matcher(ifMatch.trim());
-        if (!matcher.matches()) {
-            throw new ApiException(
-                    HttpStatus.PRECONDITION_FAILED,
-                    "VERSION_CONFLICT",
-                    "preferences.version.mismatch",
-                    List.of("If-Match"),
-                    false
-            );
-        }
-        return new Precondition(false, Integer.parseInt(matcher.group(1)));
-    }
-
-    private String sha256Payload(UpdatePreferencesRequest request) {
-        String canonical = request.uiLang()
-                + "|" + request.taskLang()
-                + "|" + request.feedbackLang()
-                + "|" + request.zone();
-        try {
-            MessageDigest digest = MessageDigest.getInstance("SHA-256");
-            byte[] hash = digest.digest(canonical.getBytes(StandardCharsets.UTF_8));
-            return HexFormat.of().formatHex(hash);
-        } catch (NoSuchAlgorithmException ex) {
-            throw new IllegalStateException("SHA-256 algorithm not available", ex);
-        }
-    }
-
     private String serializeResponse(PreferencesResponse response) {
         try {
             return objectMapper.writeValueAsString(response);
@@ -415,8 +297,5 @@ public class PreferenceService implements PreferenceUseCase {
                 preference.getFeedbackLang(),
                 preference.getZone()
         );
-    }
-
-    private record Precondition(boolean createOnly, Integer expectedRev) {
     }
 }

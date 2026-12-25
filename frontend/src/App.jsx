@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import ApiResponseAccordion from './components/ApiResponseAccordion.jsx';
+import CareerTargetPage from './components/CareerTargetPage.jsx';
 import Header from './components/Header.jsx';
 import {
   AlertTriangleIcon,
@@ -94,7 +95,7 @@ function ServiceRow({ icon, name, stack, technicalInfo, state, statusLabels }) {
   );
 }
 
-export default function App() {
+function SystemCheckPage() {
   const {
     preferences,
     activeUiLang,
@@ -368,4 +369,35 @@ export default function App() {
       />
     </div>
   );
+}
+
+function isCareerTargetRoute(pathname) {
+  return pathname === '/onboarding/target' || pathname === '/onboarding/target/';
+}
+
+export default function App() {
+  const [locationState, setLocationState] = useState(() => ({
+    pathname: typeof window !== 'undefined' ? window.location.pathname : '/',
+    search: typeof window !== 'undefined' ? window.location.search : '',
+  }));
+
+  useEffect(() => {
+    const syncLocation = () => {
+      setLocationState({
+        pathname: window.location.pathname,
+        search: window.location.search,
+      });
+    };
+    window.addEventListener('popstate', syncLocation);
+    return () => window.removeEventListener('popstate', syncLocation);
+  }, []);
+
+  if (isCareerTargetRoute(locationState.pathname)) {
+    // Chế độ xem thử CHỈ hoạt động trong Vite DEV khi bật tường minh ?demo=1 (tắt hoàn toàn ở production build)
+    const isDemoPreview =
+      import.meta.env.DEV && new URLSearchParams(locationState.search).get('demo') === '1';
+    return <CareerTargetPage isDemoPreview={isDemoPreview} />;
+  }
+
+  return <SystemCheckPage />;
 }

@@ -87,6 +87,94 @@ const viBundle = {
       'Phiên bản đã lưu mới hơn bản gốc bạn đang chỉnh sửa. Bản nháp hiện tại vẫn được giữ để bạn đối chiếu trước khi lưu lại.',
     offlineNotice: 'Đang ngoại tuyến — thay đổi được lưu cục bộ trên thiết bị này.',
   },
+  careerTarget: {
+    documentTitle: 'IT Japanese Career Assistant · Mục tiêu ứng tuyển',
+    demoBanner: 'Bản xem thử • Dữ liệu chưa được lưu',
+    demoBannerHint:
+      'Chế độ xem thử giao diện trong môi trường phát triển. Không gửi dữ liệu thật và không ghi vào bộ nhớ trình duyệt.',
+    guestAuthNoticeTitle: 'Chưa kết nối tài khoản đã xác minh',
+    guestAuthNoticeDetail:
+      'Bạn có thể nhập và xem lại toàn bộ biểu mẫu tại đây. Việc lưu chính thức lên máy chủ sẽ mở sau khi tích hợp đăng nhập xác minh ở T029.',
+    step1Label: 'Bước 1 / 2',
+    step2Label: 'Bước 2 / 2',
+    progressAriaLabel: 'Tiến trình thiết lập mục tiêu ứng tuyển',
+    formTitle: 'Mục tiêu ứng tuyển',
+    formSubtitle: 'Bạn muốn ứng tuyển vị trí nào? Hãy cho biết bạn muốn chuẩn bị điều gì.',
+    reviewTitle: 'Xác nhận mục tiêu',
+    reviewSubtitle:
+      'Kiểm tra lại thông tin trước khi lưu. Bạn có thể quay lại chỉnh sửa mà không mất nội dung đã nhập.',
+    roleLabel: 'Vị trí ứng tuyển',
+    rolePlaceholder: 'Tìm hoặc chọn vị trí ứng tuyển…',
+    roleSearchPlaceholder: 'Nhập tên vị trí để tìm nhanh…',
+    roleNoMatch: 'Không tìm thấy vị trí phù hợp.',
+    roleClearSearch: 'Xóa từ khóa',
+    levelLabel: 'Cấp độ ứng tuyển',
+    japaneseLevelLabel: 'Trình độ tiếng Nhật tự đánh giá',
+    japaneseLevelHint: 'Mức tự đánh giá, không thay thế chứng chỉ JLPT.',
+    selfAssessedTag: 'Tự đánh giá',
+    goalLabel: 'Mục tiêu nghề nghiệp',
+    goalPlaceholder: 'Ví dụ: Chuẩn bị phỏng vấn Backend Intern bằng tiếng Nhật.',
+    viewExamplesLink: 'Xem ví dụ',
+    hideExamplesLink: 'Ẩn ví dụ',
+    examplesHeading: 'Ví dụ tham khảo phù hợp cấp độ',
+    examplesNoOverwriteNote: 'Ví dụ chỉ để tham khảo, không tự ghi đè nội dung bạn đang nhập.',
+    useExampleButton: 'Chèn vào ô trống',
+    skipButton: 'Bỏ qua lúc này',
+    skipHelper: 'Bạn có thể bổ sung sau.',
+    reviewButton: 'Xem lại',
+    editButton: 'Chỉnh sửa',
+    saveButton: 'Xác nhận và lưu',
+    savingButton: 'Đang lưu…',
+    retryButton: 'Thử lại',
+    backToFormButton: 'Quay lại chỉnh sửa',
+    skipNoticeTitle: 'Đã tạm bỏ qua bước mục tiêu ứng tuyển',
+    skipNoticeDetail:
+      'Hệ thống không lưu dữ liệu thiếu và chưa mở các tính năng đánh giá cá nhân hóa AI. Điểm chuyển sang màn hình nhập hồ sơ thủ công sẽ nối ở T006.',
+    resumeTargetButton: 'Tiếp tục thiết lập mục tiêu',
+    aiNextStepReadyNotice: 'Sau khi lưu, bạn sẽ chuyển sang bước chọn dữ liệu cho AI.',
+    aiNextStepPendingNotice:
+      'Sau khi lưu thành công, hệ thống sẽ sẵn sàng kết nối sang bước chọn dữ liệu cho AI khi màn hình đó được mở.',
+    savedSuccessTitle: 'Đã lưu mục tiêu ứng tuyển thành công',
+    savedSuccessDetail: 'Phiên bản mục tiêu mới đã được ghi nhận trên máy chủ.',
+    savedRevisionLabel: 'Phiên bản',
+    demoSaveBlockedTitle: 'Bản xem thử không lưu lên máy chủ',
+    demoSaveBlockedDetail:
+      'Bản xem thử chỉ dùng để kiểm tra giao diện hai bước và đổi ngôn ngữ. Không có yêu cầu lưu nào được gửi đi và dữ liệu không bị ghi vào localStorage.',
+    validation: {
+      roleRequired: 'Hãy chọn vị trí ứng tuyển.',
+      levelRequired: 'Hãy chọn cấp độ ứng tuyển.',
+      japaneseLevelRequired: 'Hãy chọn trình độ tiếng Nhật tự đánh giá.',
+      goalRequired: 'Hãy nhập mục tiêu nghề nghiệp của bạn.',
+      goalTooShort: 'Mục tiêu nghề nghiệp cần tối thiểu 5 ký tự (không tính khoảng trắng đầu cuối).',
+      goalTooLong: 'Mục tiêu nghề nghiệp tối đa 500 ký tự (không tính khoảng trắng đầu cuối).',
+      summaryAlert: 'Vui lòng kiểm tra lại các trường còn thiếu hoặc chưa hợp lệ trước khi tiếp tục.',
+    },
+    errors: {
+      unauthorizedTitle: 'Cần đăng nhập tài khoản đã xác minh',
+      unauthorizedDetail:
+        'Khách chưa xác thực không thể lưu mục tiêu vào tài khoản. Bản nháp của bạn vẫn được giữ nguyên.',
+      forbiddenTitle: 'Tài khoản chưa đủ quyền lưu mục tiêu',
+      forbiddenDetail:
+        'Vui lòng xác minh email tài khoản trước khi lưu mục tiêu. Bản nháp vẫn được giữ nguyên.',
+      notFoundTitle: 'Tính năng lưu mục tiêu chưa được bật trên máy chủ',
+      notFoundDetail:
+        'API lưu mục tiêu hiện đang tắt mặc định trước khi hoàn thiện đăng nhập (T029). Bản nháp của bạn không bị mất.',
+      validationTitle: 'Thông tin mục tiêu chưa đáp ứng điều kiện',
+      validationDetail: 'Hãy quay lại chỉnh sửa các trường được đánh dấu lỗi. Bản nháp vẫn được giữ nguyên.',
+      conflict412Title: 'Phiên bản mục tiêu đã thay đổi ở nơi khác',
+      conflict412Detail:
+        'Bản gốc bạn đang sửa không còn là mới nhất nên hệ thống không tự ghi đè. Bản nháp vẫn được giữ nguyên; cần nguồn tải phiên bản mới nhất để đối chiếu trước khi lưu lại.',
+      conflict409Title: 'Yêu cầu lưu bị xung đột khóa gửi',
+      conflict409Detail:
+        'Nội dung đã thay đổi so với lần gửi trước. Hãy kiểm tra lại thông tin và thử lưu lại.',
+      networkTitle: 'Không thể kết nối tới máy chủ',
+      networkDetail:
+        'Kiểm tra kết nối mạng rồi bấm Thử lại. Bản nháp của bạn vẫn được giữ nguyên và tránh gửi trùng.',
+      serverTitle: 'Máy chủ đang gặp sự cố tạm thời',
+      serverDetail: 'Không thể lưu lúc này. Bản nháp vẫn được giữ nguyên, bạn có thể thử lại sau.',
+      compareCurrentTitle: 'Bản mục tiêu hiện hành trên máy chủ',
+    },
+  },
 };
 
 export default viBundle;

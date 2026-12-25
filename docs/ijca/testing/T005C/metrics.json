@@ -1,0 +1,1153 @@
+{
+  "generatedAt": "2026-12-25T07:20:22.056Z",
+  "viewports": [
+    {
+      "id": "mobile-360x800-vi",
+      "viewport": "360x800",
+      "lang": "vi",
+      "emptyStep1": {
+        "overflowXHtml": "visible",
+        "overflowXBody": "visible",
+        "docScrollWidth": 360,
+        "docClientWidth": 360,
+        "hasHorizontalOverflow": false,
+        "innerHeight": 800,
+        "scrollY": 0,
+        "primaryBtnBottom": 767,
+        "primaryBtnVisibleAboveFold": true,
+        "progressBox": {
+          "x": 33,
+          "y": 88,
+          "width": 294
+        },
+        "headerHeight": 57,
+        "brandTruncated": false,
+        "brandLinesApprox": 2,
+        "jpRow2Aligned": true,
+        "minTouchHeight": 44
+      },
+      "filledStep1": {
+        "overflowXHtml": "visible",
+        "overflowXBody": "visible",
+        "docScrollWidth": 360,
+        "docClientWidth": 360,
+        "hasHorizontalOverflow": false,
+        "innerHeight": 800,
+        "scrollY": 0,
+        "primaryBtnBottom": 767,
+        "primaryBtnVisibleAboveFold": true,
+        "progressBox": {
+          "x": 33,
+          "y": 88,
+          "width": 294
+        },
+        "headerHeight": 57,
+        "brandTruncated": false,
+        "brandLinesApprox": 2,
+        "jpRow2Aligned": true,
+        "minTouchHeight": 44
+      },
+      "step2": {
+        "overflowXHtml": "visible",
+        "overflowXBody": "visible",
+        "docScrollWidth": 360,
+        "docClientWidth": 360,
+        "hasHorizontalOverflow": false,
+        "innerHeight": 800,
+        "scrollY": 0,
+        "primaryBtnBottom": 674,
+        "primaryBtnVisibleAboveFold": true,
+        "progressBox": {
+          "x": 33,
+          "y": 88,
+          "width": 294
+        },
+        "headerHeight": 57,
+        "brandTruncated": false,
+        "brandLinesApprox": 2,
+        "jpRow2Aligned": null,
+        "minTouchHeight": 44
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "mobile-360x800-ja",
+      "viewport": "360x800",
+      "lang": "ja",
+      "emptyStep1": {
+        "overflowXHtml": "visible",
+        "overflowXBody": "visible",
+        "docScrollWidth": 360,
+        "docClientWidth": 360,
+        "hasHorizontalOverflow": false,
+        "innerHeight": 800,
+        "scrollY": 0,
+        "primaryBtnBottom": 833,
+        "primaryBtnVisibleAboveFold": false,
+        "progressBox": {
+          "x": 33,
+          "y": 88,
+          "width": 294
+        },
+        "headerHeight": 57,
+        "brandTruncated": false,
+        "brandLinesApprox": 2,
+        "jpRow2Aligned": true,
+        "minTouchHeight": 44
+      },
+      "filledStep1": {
+        "overflowXHtml": "visible",
+        "overflowXBody": "visible",
+        "docScrollWidth": 360,
+        "docClientWidth": 360,
+        "hasHorizontalOverflow": false,
+        "innerHeight": 800,
+        "scrollY": 0,
+        "primaryBtnBottom": 833,
+        "primaryBtnVisibleAboveFold": false,
+        "progressBox": {
+          "x": 33,
+          "y": 88,
+          "width": 294
+        },
+        "headerHeight": 57,
+        "brandTruncated": false,
+        "brandLinesApprox": 2,
+        "jpRow2Aligned": true,
+        "minTouchHeight": 44
+      },
+      "step2": {
+        "overflowXHtml": "visible",
+        "overflowXBody": "visible",
+        "docScrollWidth": 360,
+        "docClientWidth": 360,
+        "hasHorizontalOverflow": false,
+        "innerHeight": 800,
+        "scrollY": 0,
+        "primaryBtnBottom": 661,
+        "primaryBtnVisibleAboveFold": true,
+        "progressBox": {
+          "x": 33,
+          "y": 88,
+          "width": 294
+        },
+        "headerHeight": 57,
+        "brandTruncated": false,
+        "brandLinesApprox": 2,
+        "jpRow2Aligned": null,
+        "minTouchHeight": 44
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "mobile-390x844-vi",
+      "viewport": "390x844",
+      "lang": "vi",
+      "emptyStep1": {
+        "overflowXHtml": "visible",
+        "overflowXBody": "visible",
+        "docScrollWidth": 390,
+        "docClientWidth": 390,
+        "hasHorizontalOverflow": false,
+        "innerHeight": 844,
+        "scrollY": 0,
+        "primaryBtnBottom": 767,
+        "primaryBtnVisibleAboveFold": true,
+        "progressBox": {
+          "x": 33,
+          "y": 88,
+          "width": 324
+        },
+        "headerHeight": 57,
+        "brandTruncated": false,
+        "brandLinesApprox": 2,
+        "jpRow2Aligned": true,
+        "minTouchHeight": 44
+      },
+      "filledStep1": {
+        "overflowXHtml": "visible",
+        "overflowXBody": "visible",
+        "docScrollWidth": 390,
+        "docClientWidth": 390,
+        "hasHorizontalOverflow": false,
+        "innerHeight": 844,
+        "scrollY": 0,
+        "primaryBtnBottom": 767,
+        "primaryBtnVisibleAboveFold": true,
+        "progressBox": {
+          "x": 33,
+          "y": 88,
+          "width": 324
+        },
+        "headerHeight": 57,
+        "brandTruncated": false,
+        "brandLinesApprox": 2,
+        "jpRow2Aligned": true,
+        "minTouchHeight": 44
+      },
+      "step2": {
+        "overflowXHtml": "visible",
+        "overflowXBody": "visible",
+        "docScrollWidth": 390,
+        "docClientWidth": 390,
+        "hasHorizontalOverflow": false,
+        "innerHeight": 844,
+        "scrollY": 0,
+        "primaryBtnBottom": 654,
+        "primaryBtnVisibleAboveFold": true,
+        "progressBox": {
+          "x": 33,
+          "y": 88,
+          "width": 324
+        },
+        "headerHeight": 57,
+        "brandTruncated": false,
+        "brandLinesApprox": 2,
+        "jpRow2Aligned": null,
+        "minTouchHeight": 44
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "mobile-390x844-ja",
+      "viewport": "390x844",
+      "lang": "ja",
+      "emptyStep1": {
+        "overflowXHtml": "visible",
+        "overflowXBody": "visible",
+        "docScrollWidth": 390,
+        "docClientWidth": 390,
+        "hasHorizontalOverflow": false,
+        "innerHeight": 844,
+        "scrollY": 0,
+        "primaryBtnBottom": 783,
+        "primaryBtnVisibleAboveFold": true,
+        "progressBox": {
+          "x": 33,
+          "y": 88,
+          "width": 324
+        },
+        "headerHeight": 57,
+        "brandTruncated": false,
+        "brandLinesApprox": 2,
+        "jpRow2Aligned": true,
+        "minTouchHeight": 44
+      },
+      "filledStep1": {
+        "overflowXHtml": "visible",
+        "overflowXBody": "visible",
+        "docScrollWidth": 390,
+        "docClientWidth": 390,
+        "hasHorizontalOverflow": false,
+        "innerHeight": 844,
+        "scrollY": 0,
+        "primaryBtnBottom": 783,
+        "primaryBtnVisibleAboveFold": true,
+        "progressBox": {
+          "x": 33,
+          "y": 88,
+          "width": 324
+        },
+        "headerHeight": 57,
+        "brandTruncated": false,
+        "brandLinesApprox": 2,
+        "jpRow2Aligned": true,
+        "minTouchHeight": 44
+      },
+      "step2": {
+        "overflowXHtml": "visible",
+        "overflowXBody": "visible",
+        "docScrollWidth": 390,
+        "docClientWidth": 390,
+        "hasHorizontalOverflow": false,
+        "innerHeight": 844,
+        "scrollY": 0,
+        "primaryBtnBottom": 638,
+        "primaryBtnVisibleAboveFold": true,
+        "progressBox": {
+          "x": 33,
+          "y": 88,
+          "width": 324
+        },
+        "headerHeight": 57,
+        "brandTruncated": false,
+        "brandLinesApprox": 2,
+        "jpRow2Aligned": null,
+        "minTouchHeight": 44
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "mobile-430x932-vi",
+      "viewport": "430x932",
+      "lang": "vi",
+      "emptyStep1": {
+        "overflowXHtml": "visible",
+        "overflowXBody": "visible",
+        "docScrollWidth": 430,
+        "docClientWidth": 430,
+        "hasHorizontalOverflow": false,
+        "innerHeight": 932,
+        "scrollY": 0,
+        "primaryBtnBottom": 767,
+        "primaryBtnVisibleAboveFold": true,
+        "progressBox": {
+          "x": 33,
+          "y": 88,
+          "width": 364
+        },
+        "headerHeight": 57,
+        "brandTruncated": false,
+        "brandLinesApprox": 1,
+        "jpRow2Aligned": true,
+        "minTouchHeight": 44
+      },
+      "filledStep1": {
+        "overflowXHtml": "visible",
+        "overflowXBody": "visible",
+        "docScrollWidth": 430,
+        "docClientWidth": 430,
+        "hasHorizontalOverflow": false,
+        "innerHeight": 932,
+        "scrollY": 0,
+        "primaryBtnBottom": 767,
+        "primaryBtnVisibleAboveFold": true,
+        "progressBox": {
+          "x": 33,
+          "y": 88,
+          "width": 364
+        },
+        "headerHeight": 57,
+        "brandTruncated": false,
+        "brandLinesApprox": 1,
+        "jpRow2Aligned": true,
+        "minTouchHeight": 44
+      },
+      "step2": {
+        "overflowXHtml": "visible",
+        "overflowXBody": "visible",
+        "docScrollWidth": 430,
+        "docClientWidth": 430,
+        "hasHorizontalOverflow": false,
+        "innerHeight": 932,
+        "scrollY": 0,
+        "primaryBtnBottom": 654,
+        "primaryBtnVisibleAboveFold": true,
+        "progressBox": {
+          "x": 33,
+          "y": 88,
+          "width": 364
+        },
+        "headerHeight": 57,
+        "brandTruncated": false,
+        "brandLinesApprox": 1,
+        "jpRow2Aligned": null,
+        "minTouchHeight": 44
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "mobile-430x932-ja",
+      "viewport": "430x932",
+      "lang": "ja",
+      "emptyStep1": {
+        "overflowXHtml": "visible",
+        "overflowXBody": "visible",
+        "docScrollWidth": 430,
+        "docClientWidth": 430,
+        "hasHorizontalOverflow": false,
+        "innerHeight": 932,
+        "scrollY": 0,
+        "primaryBtnBottom": 767,
+        "primaryBtnVisibleAboveFold": true,
+        "progressBox": {
+          "x": 33,
+          "y": 88,
+          "width": 364
+        },
+        "headerHeight": 57,
+        "brandTruncated": false,
+        "brandLinesApprox": 1,
+        "jpRow2Aligned": true,
+        "minTouchHeight": 44
+      },
+      "filledStep1": {
+        "overflowXHtml": "visible",
+        "overflowXBody": "visible",
+        "docScrollWidth": 430,
+        "docClientWidth": 430,
+        "hasHorizontalOverflow": false,
+        "innerHeight": 932,
+        "scrollY": 0,
+        "primaryBtnBottom": 767,
+        "primaryBtnVisibleAboveFold": true,
+        "progressBox": {
+          "x": 33,
+          "y": 88,
+          "width": 364
+        },
+        "headerHeight": 57,
+        "brandTruncated": false,
+        "brandLinesApprox": 1,
+        "jpRow2Aligned": true,
+        "minTouchHeight": 44
+      },
+      "step2": {
+        "overflowXHtml": "visible",
+        "overflowXBody": "visible",
+        "docScrollWidth": 430,
+        "docClientWidth": 430,
+        "hasHorizontalOverflow": false,
+        "innerHeight": 932,
+        "scrollY": 0,
+        "primaryBtnBottom": 638,
+        "primaryBtnVisibleAboveFold": true,
+        "progressBox": {
+          "x": 33,
+          "y": 88,
+          "width": 364
+        },
+        "headerHeight": 57,
+        "brandTruncated": false,
+        "brandLinesApprox": 1,
+        "jpRow2Aligned": null,
+        "minTouchHeight": 44
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "tablet-768x1024-vi",
+      "viewport": "768x1024",
+      "lang": "vi",
+      "emptyStep1": {
+        "overflowXHtml": "visible",
+        "overflowXBody": "visible",
+        "docScrollWidth": 768,
+        "docClientWidth": 768,
+        "hasHorizontalOverflow": false,
+        "innerHeight": 1024,
+        "scrollY": 0,
+        "primaryBtnBottom": 596,
+        "primaryBtnVisibleAboveFold": true,
+        "progressBox": {
+          "x": 49,
+          "y": 96,
+          "width": 670
+        },
+        "headerHeight": 65,
+        "brandTruncated": false,
+        "brandLinesApprox": 2,
+        "jpRow2Aligned": true,
+        "minTouchHeight": 29
+      },
+      "filledStep1": {
+        "overflowXHtml": "visible",
+        "overflowXBody": "visible",
+        "docScrollWidth": 768,
+        "docClientWidth": 768,
+        "hasHorizontalOverflow": false,
+        "innerHeight": 1024,
+        "scrollY": 0,
+        "primaryBtnBottom": 596,
+        "primaryBtnVisibleAboveFold": true,
+        "progressBox": {
+          "x": 49,
+          "y": 96,
+          "width": 670
+        },
+        "headerHeight": 65,
+        "brandTruncated": false,
+        "brandLinesApprox": 2,
+        "jpRow2Aligned": true,
+        "minTouchHeight": 29
+      },
+      "step2": {
+        "overflowXHtml": "visible",
+        "overflowXBody": "visible",
+        "docScrollWidth": 768,
+        "docClientWidth": 768,
+        "hasHorizontalOverflow": false,
+        "innerHeight": 1024,
+        "scrollY": 0,
+        "primaryBtnBottom": 523,
+        "primaryBtnVisibleAboveFold": true,
+        "progressBox": {
+          "x": 49,
+          "y": 96,
+          "width": 670
+        },
+        "headerHeight": 65,
+        "brandTruncated": false,
+        "brandLinesApprox": 2,
+        "jpRow2Aligned": null,
+        "minTouchHeight": 29
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "tablet-768x1024-ja",
+      "viewport": "768x1024",
+      "lang": "ja",
+      "emptyStep1": {
+        "overflowXHtml": "visible",
+        "overflowXBody": "visible",
+        "docScrollWidth": 768,
+        "docClientWidth": 768,
+        "hasHorizontalOverflow": false,
+        "innerHeight": 1024,
+        "scrollY": 0,
+        "primaryBtnBottom": 596,
+        "primaryBtnVisibleAboveFold": true,
+        "progressBox": {
+          "x": 49,
+          "y": 96,
+          "width": 670
+        },
+        "headerHeight": 65,
+        "brandTruncated": false,
+        "brandLinesApprox": 2,
+        "jpRow2Aligned": true,
+        "minTouchHeight": 29
+      },
+      "filledStep1": {
+        "overflowXHtml": "visible",
+        "overflowXBody": "visible",
+        "docScrollWidth": 768,
+        "docClientWidth": 768,
+        "hasHorizontalOverflow": false,
+        "innerHeight": 1024,
+        "scrollY": 0,
+        "primaryBtnBottom": 616,
+        "primaryBtnVisibleAboveFold": true,
+        "progressBox": {
+          "x": 49,
+          "y": 96,
+          "width": 670
+        },
+        "headerHeight": 65,
+        "brandTruncated": false,
+        "brandLinesApprox": 2,
+        "jpRow2Aligned": true,
+        "minTouchHeight": 29
+      },
+      "step2": {
+        "overflowXHtml": "visible",
+        "overflowXBody": "visible",
+        "docScrollWidth": 768,
+        "docClientWidth": 768,
+        "hasHorizontalOverflow": false,
+        "innerHeight": 1024,
+        "scrollY": 0,
+        "primaryBtnBottom": 532,
+        "primaryBtnVisibleAboveFold": true,
+        "progressBox": {
+          "x": 49,
+          "y": 96,
+          "width": 670
+        },
+        "headerHeight": 65,
+        "brandTruncated": false,
+        "brandLinesApprox": 2,
+        "jpRow2Aligned": null,
+        "minTouchHeight": 29
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "desktop-1280x620-vi",
+      "viewport": "1280x620",
+      "lang": "vi",
+      "emptyStep1": {
+        "overflowXHtml": "visible",
+        "overflowXBody": "visible",
+        "docScrollWidth": 1280,
+        "docClientWidth": 1280,
+        "hasHorizontalOverflow": false,
+        "innerHeight": 620,
+        "scrollY": 0,
+        "primaryBtnBottom": 596,
+        "primaryBtnVisibleAboveFold": true,
+        "progressBox": {
+          "x": 275,
+          "y": 96,
+          "width": 730
+        },
+        "headerHeight": 65,
+        "brandTruncated": false,
+        "brandLinesApprox": 2,
+        "jpRow2Aligned": true,
+        "minTouchHeight": 29
+      },
+      "filledStep1": {
+        "overflowXHtml": "visible",
+        "overflowXBody": "visible",
+        "docScrollWidth": 1280,
+        "docClientWidth": 1280,
+        "hasHorizontalOverflow": false,
+        "innerHeight": 620,
+        "scrollY": 0,
+        "primaryBtnBottom": 596,
+        "primaryBtnVisibleAboveFold": true,
+        "progressBox": {
+          "x": 275,
+          "y": 96,
+          "width": 730
+        },
+        "headerHeight": 65,
+        "brandTruncated": false,
+        "brandLinesApprox": 2,
+        "jpRow2Aligned": true,
+        "minTouchHeight": 29
+      },
+      "step2": {
+        "overflowXHtml": "visible",
+        "overflowXBody": "visible",
+        "docScrollWidth": 1280,
+        "docClientWidth": 1280,
+        "hasHorizontalOverflow": false,
+        "innerHeight": 620,
+        "scrollY": 0,
+        "primaryBtnBottom": 509,
+        "primaryBtnVisibleAboveFold": true,
+        "progressBox": {
+          "x": 275,
+          "y": 96,
+          "width": 730
+        },
+        "headerHeight": 65,
+        "brandTruncated": false,
+        "brandLinesApprox": 2,
+        "jpRow2Aligned": null,
+        "minTouchHeight": 29
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "desktop-1280x620-ja",
+      "viewport": "1280x620",
+      "lang": "ja",
+      "emptyStep1": {
+        "overflowXHtml": "visible",
+        "overflowXBody": "visible",
+        "docScrollWidth": 1280,
+        "docClientWidth": 1280,
+        "hasHorizontalOverflow": false,
+        "innerHeight": 620,
+        "scrollY": 0,
+        "primaryBtnBottom": 596,
+        "primaryBtnVisibleAboveFold": true,
+        "progressBox": {
+          "x": 275,
+          "y": 96,
+          "width": 730
+        },
+        "headerHeight": 65,
+        "brandTruncated": false,
+        "brandLinesApprox": 2,
+        "jpRow2Aligned": true,
+        "minTouchHeight": 29
+      },
+      "filledStep1": {
+        "overflowXHtml": "visible",
+        "overflowXBody": "visible",
+        "docScrollWidth": 1280,
+        "docClientWidth": 1280,
+        "hasHorizontalOverflow": false,
+        "innerHeight": 620,
+        "scrollY": 0,
+        "primaryBtnBottom": 596,
+        "primaryBtnVisibleAboveFold": true,
+        "progressBox": {
+          "x": 275,
+          "y": 96,
+          "width": 730
+        },
+        "headerHeight": 65,
+        "brandTruncated": false,
+        "brandLinesApprox": 2,
+        "jpRow2Aligned": true,
+        "minTouchHeight": 29
+      },
+      "step2": {
+        "overflowXHtml": "visible",
+        "overflowXBody": "visible",
+        "docScrollWidth": 1280,
+        "docClientWidth": 1280,
+        "hasHorizontalOverflow": false,
+        "innerHeight": 620,
+        "scrollY": 0,
+        "primaryBtnBottom": 509,
+        "primaryBtnVisibleAboveFold": true,
+        "progressBox": {
+          "x": 275,
+          "y": 96,
+          "width": 730
+        },
+        "headerHeight": 65,
+        "brandTruncated": false,
+        "brandLinesApprox": 2,
+        "jpRow2Aligned": null,
+        "minTouchHeight": 29
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "desktop-1366x650-vi",
+      "viewport": "1366x650",
+      "lang": "vi",
+      "emptyStep1": {
+        "overflowXHtml": "visible",
+        "overflowXBody": "visible",
+        "docScrollWidth": 1366,
+        "docClientWidth": 1366,
+        "hasHorizontalOverflow": false,
+        "innerHeight": 650,
+        "scrollY": 0,
+        "primaryBtnBottom": 596,
+        "primaryBtnVisibleAboveFold": true,
+        "progressBox": {
+          "x": 318,
+          "y": 96,
+          "width": 730
+        },
+        "headerHeight": 65,
+        "brandTruncated": false,
+        "brandLinesApprox": 2,
+        "jpRow2Aligned": true,
+        "minTouchHeight": 29
+      },
+      "filledStep1": {
+        "overflowXHtml": "visible",
+        "overflowXBody": "visible",
+        "docScrollWidth": 1366,
+        "docClientWidth": 1366,
+        "hasHorizontalOverflow": false,
+        "innerHeight": 650,
+        "scrollY": 0,
+        "primaryBtnBottom": 596,
+        "primaryBtnVisibleAboveFold": true,
+        "progressBox": {
+          "x": 318,
+          "y": 96,
+          "width": 730
+        },
+        "headerHeight": 65,
+        "brandTruncated": false,
+        "brandLinesApprox": 2,
+        "jpRow2Aligned": true,
+        "minTouchHeight": 29
+      },
+      "step2": {
+        "overflowXHtml": "visible",
+        "overflowXBody": "visible",
+        "docScrollWidth": 1366,
+        "docClientWidth": 1366,
+        "hasHorizontalOverflow": false,
+        "innerHeight": 650,
+        "scrollY": 0,
+        "primaryBtnBottom": 509,
+        "primaryBtnVisibleAboveFold": true,
+        "progressBox": {
+          "x": 318,
+          "y": 96,
+          "width": 730
+        },
+        "headerHeight": 65,
+        "brandTruncated": false,
+        "brandLinesApprox": 2,
+        "jpRow2Aligned": null,
+        "minTouchHeight": 29
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "desktop-1366x650-ja",
+      "viewport": "1366x650",
+      "lang": "ja",
+      "emptyStep1": {
+        "overflowXHtml": "visible",
+        "overflowXBody": "visible",
+        "docScrollWidth": 1366,
+        "docClientWidth": 1366,
+        "hasHorizontalOverflow": false,
+        "innerHeight": 650,
+        "scrollY": 0,
+        "primaryBtnBottom": 596,
+        "primaryBtnVisibleAboveFold": true,
+        "progressBox": {
+          "x": 318,
+          "y": 96,
+          "width": 730
+        },
+        "headerHeight": 65,
+        "brandTruncated": false,
+        "brandLinesApprox": 2,
+        "jpRow2Aligned": true,
+        "minTouchHeight": 29
+      },
+      "filledStep1": {
+        "overflowXHtml": "visible",
+        "overflowXBody": "visible",
+        "docScrollWidth": 1366,
+        "docClientWidth": 1366,
+        "hasHorizontalOverflow": false,
+        "innerHeight": 650,
+        "scrollY": 0,
+        "primaryBtnBottom": 596,
+        "primaryBtnVisibleAboveFold": true,
+        "progressBox": {
+          "x": 318,
+          "y": 96,
+          "width": 730
+        },
+        "headerHeight": 65,
+        "brandTruncated": false,
+        "brandLinesApprox": 2,
+        "jpRow2Aligned": true,
+        "minTouchHeight": 29
+      },
+      "step2": {
+        "overflowXHtml": "visible",
+        "overflowXBody": "visible",
+        "docScrollWidth": 1366,
+        "docClientWidth": 1366,
+        "hasHorizontalOverflow": false,
+        "innerHeight": 650,
+        "scrollY": 0,
+        "primaryBtnBottom": 509,
+        "primaryBtnVisibleAboveFold": true,
+        "progressBox": {
+          "x": 318,
+          "y": 96,
+          "width": 730
+        },
+        "headerHeight": 65,
+        "brandTruncated": false,
+        "brandLinesApprox": 2,
+        "jpRow2Aligned": null,
+        "minTouchHeight": 29
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "desktop-1536x730-vi",
+      "viewport": "1536x730",
+      "lang": "vi",
+      "emptyStep1": {
+        "overflowXHtml": "visible",
+        "overflowXBody": "visible",
+        "docScrollWidth": 1536,
+        "docClientWidth": 1536,
+        "hasHorizontalOverflow": false,
+        "innerHeight": 730,
+        "scrollY": 0,
+        "primaryBtnBottom": 596,
+        "primaryBtnVisibleAboveFold": true,
+        "progressBox": {
+          "x": 403,
+          "y": 96,
+          "width": 730
+        },
+        "headerHeight": 65,
+        "brandTruncated": false,
+        "brandLinesApprox": 2,
+        "jpRow2Aligned": true,
+        "minTouchHeight": 29
+      },
+      "filledStep1": {
+        "overflowXHtml": "visible",
+        "overflowXBody": "visible",
+        "docScrollWidth": 1536,
+        "docClientWidth": 1536,
+        "hasHorizontalOverflow": false,
+        "innerHeight": 730,
+        "scrollY": 0,
+        "primaryBtnBottom": 596,
+        "primaryBtnVisibleAboveFold": true,
+        "progressBox": {
+          "x": 403,
+          "y": 96,
+          "width": 730
+        },
+        "headerHeight": 65,
+        "brandTruncated": false,
+        "brandLinesApprox": 2,
+        "jpRow2Aligned": true,
+        "minTouchHeight": 29
+      },
+      "step2": {
+        "overflowXHtml": "visible",
+        "overflowXBody": "visible",
+        "docScrollWidth": 1536,
+        "docClientWidth": 1536,
+        "hasHorizontalOverflow": false,
+        "innerHeight": 730,
+        "scrollY": 0,
+        "primaryBtnBottom": 509,
+        "primaryBtnVisibleAboveFold": true,
+        "progressBox": {
+          "x": 403,
+          "y": 96,
+          "width": 730
+        },
+        "headerHeight": 65,
+        "brandTruncated": false,
+        "brandLinesApprox": 2,
+        "jpRow2Aligned": null,
+        "minTouchHeight": 29
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "desktop-1536x730-ja",
+      "viewport": "1536x730",
+      "lang": "ja",
+      "emptyStep1": {
+        "overflowXHtml": "visible",
+        "overflowXBody": "visible",
+        "docScrollWidth": 1536,
+        "docClientWidth": 1536,
+        "hasHorizontalOverflow": false,
+        "innerHeight": 730,
+        "scrollY": 0,
+        "primaryBtnBottom": 596,
+        "primaryBtnVisibleAboveFold": true,
+        "progressBox": {
+          "x": 403,
+          "y": 96,
+          "width": 730
+        },
+        "headerHeight": 65,
+        "brandTruncated": false,
+        "brandLinesApprox": 2,
+        "jpRow2Aligned": true,
+        "minTouchHeight": 29
+      },
+      "filledStep1": {
+        "overflowXHtml": "visible",
+        "overflowXBody": "visible",
+        "docScrollWidth": 1536,
+        "docClientWidth": 1536,
+        "hasHorizontalOverflow": false,
+        "innerHeight": 730,
+        "scrollY": 0,
+        "primaryBtnBottom": 596,
+        "primaryBtnVisibleAboveFold": true,
+        "progressBox": {
+          "x": 403,
+          "y": 96,
+          "width": 730
+        },
+        "headerHeight": 65,
+        "brandTruncated": false,
+        "brandLinesApprox": 2,
+        "jpRow2Aligned": true,
+        "minTouchHeight": 29
+      },
+      "step2": {
+        "overflowXHtml": "visible",
+        "overflowXBody": "visible",
+        "docScrollWidth": 1536,
+        "docClientWidth": 1536,
+        "hasHorizontalOverflow": false,
+        "innerHeight": 730,
+        "scrollY": 0,
+        "primaryBtnBottom": 509,
+        "primaryBtnVisibleAboveFold": true,
+        "progressBox": {
+          "x": 403,
+          "y": 96,
+          "width": 730
+        },
+        "headerHeight": 65,
+        "brandTruncated": false,
+        "brandLinesApprox": 2,
+        "jpRow2Aligned": null,
+        "minTouchHeight": 29
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "desktop-1920x1080-vi",
+      "viewport": "1920x1080",
+      "lang": "vi",
+      "emptyStep1": {
+        "overflowXHtml": "visible",
+        "overflowXBody": "visible",
+        "docScrollWidth": 1920,
+        "docClientWidth": 1920,
+        "hasHorizontalOverflow": false,
+        "innerHeight": 1080,
+        "scrollY": 0,
+        "primaryBtnBottom": 596,
+        "primaryBtnVisibleAboveFold": true,
+        "progressBox": {
+          "x": 595,
+          "y": 96,
+          "width": 730
+        },
+        "headerHeight": 65,
+        "brandTruncated": false,
+        "brandLinesApprox": 2,
+        "jpRow2Aligned": true,
+        "minTouchHeight": 29
+      },
+      "filledStep1": {
+        "overflowXHtml": "visible",
+        "overflowXBody": "visible",
+        "docScrollWidth": 1920,
+        "docClientWidth": 1920,
+        "hasHorizontalOverflow": false,
+        "innerHeight": 1080,
+        "scrollY": 0,
+        "primaryBtnBottom": 596,
+        "primaryBtnVisibleAboveFold": true,
+        "progressBox": {
+          "x": 595,
+          "y": 96,
+          "width": 730
+        },
+        "headerHeight": 65,
+        "brandTruncated": false,
+        "brandLinesApprox": 2,
+        "jpRow2Aligned": true,
+        "minTouchHeight": 29
+      },
+      "step2": {
+        "overflowXHtml": "visible",
+        "overflowXBody": "visible",
+        "docScrollWidth": 1920,
+        "docClientWidth": 1920,
+        "hasHorizontalOverflow": false,
+        "innerHeight": 1080,
+        "scrollY": 0,
+        "primaryBtnBottom": 509,
+        "primaryBtnVisibleAboveFold": true,
+        "progressBox": {
+          "x": 595,
+          "y": 96,
+          "width": 730
+        },
+        "headerHeight": 65,
+        "brandTruncated": false,
+        "brandLinesApprox": 2,
+        "jpRow2Aligned": null,
+        "minTouchHeight": 29
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "desktop-1920x1080-ja",
+      "viewport": "1920x1080",
+      "lang": "ja",
+      "emptyStep1": {
+        "overflowXHtml": "visible",
+        "overflowXBody": "visible",
+        "docScrollWidth": 1920,
+        "docClientWidth": 1920,
+        "hasHorizontalOverflow": false,
+        "innerHeight": 1080,
+        "scrollY": 0,
+        "primaryBtnBottom": 596,
+        "primaryBtnVisibleAboveFold": true,
+        "progressBox": {
+          "x": 595,
+          "y": 96,
+          "width": 730
+        },
+        "headerHeight": 65,
+        "brandTruncated": false,
+        "brandLinesApprox": 2,
+        "jpRow2Aligned": true,
+        "minTouchHeight": 29
+      },
+      "filledStep1": {
+        "overflowXHtml": "visible",
+        "overflowXBody": "visible",
+        "docScrollWidth": 1920,
+        "docClientWidth": 1920,
+        "hasHorizontalOverflow": false,
+        "innerHeight": 1080,
+        "scrollY": 0,
+        "primaryBtnBottom": 596,
+        "primaryBtnVisibleAboveFold": true,
+        "progressBox": {
+          "x": 595,
+          "y": 96,
+          "width": 730
+        },
+        "headerHeight": 65,
+        "brandTruncated": false,
+        "brandLinesApprox": 2,
+        "jpRow2Aligned": true,
+        "minTouchHeight": 29
+      },
+      "step2": {
+        "overflowXHtml": "visible",
+        "overflowXBody": "visible",
+        "docScrollWidth": 1920,
+        "docClientWidth": 1920,
+        "hasHorizontalOverflow": false,
+        "innerHeight": 1080,
+        "scrollY": 0,
+        "primaryBtnBottom": 509,
+        "primaryBtnVisibleAboveFold": true,
+        "progressBox": {
+          "x": 595,
+          "y": 96,
+          "width": 730
+        },
+        "headerHeight": 65,
+        "brandTruncated": false,
+        "brandLinesApprox": 2,
+        "jpRow2Aligned": null,
+        "minTouchHeight": 29
+      },
+      "status": "PASS"
+    }
+  ],
+  "uiScenarios": [
+    {
+      "id": "empty-load-role-required-focus-and-search-no-match",
+      "status": "PASS"
+    },
+    {
+      "id": "boundaries-emoji-none-examples-edit-skip",
+      "status": "PASS"
+    },
+    {
+      "id": "i18n-04-ime-mid-composition-and-settings-preserve-draft",
+      "status": "PASS",
+      "method": "Chromium CDP Input.imeSetComposition + Input.insertText",
+      "duringIme": {
+        "activeTestId": "goal-textarea",
+        "htmlLang": "vi"
+      },
+      "afterIme": {
+        "noReload": true,
+        "activeTestId": "goal-textarea",
+        "selectionStart": 14,
+        "selectionEnd": 14
+      }
+    }
+  ],
+  "contractScenarios": [
+    {
+      "id": "create-contract-and-double-submit-lock",
+      "status": "PASS",
+      "idempotencyKeyLength": 48
+    },
+    {
+      "id": "update-retry-same-key-and-edit-new-key",
+      "status": "PASS"
+    },
+    {
+      "id": "error-matrix-422-412-409-401-403-404-500-invalid200",
+      "status": "PASS"
+    },
+    {
+      "id": "dev-demo-mode-isolation",
+      "status": "PASS"
+    }
+  ]
+}

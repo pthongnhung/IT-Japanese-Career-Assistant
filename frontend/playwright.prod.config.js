@@ -11,7 +11,14 @@ export default defineConfig({
   },
   reporter: [
     ['list'],
-    ['json', { outputFile: '../docs/ijca/testing/T004C/playwright-prod-results.json' }],
+    [
+      'json',
+      {
+        outputFile:
+          process.env.PROD_PREVIEW_REPORT_FILE ||
+          '../docs/ijca/testing/T004C/playwright-prod-results.json',
+      },
+    ],
   ],
   use: {
     baseURL: 'http://127.0.0.1:4173',
