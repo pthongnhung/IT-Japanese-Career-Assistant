@@ -26,6 +26,9 @@ public class JdVersion {
     @Column(name = "root_id", nullable = false, updatable = false)
     private UUID rootId;
 
+    @Column(name = "parent_id", updatable = false)
+    private UUID parentId;
+
     @Column(name = "rev", nullable = false, updatable = false)
     private int rev;
 
@@ -63,9 +66,26 @@ public class JdVersion {
             Instant approvedAt,
             Instant createdAt
     ) {
+        this(id, userId, rootId, null, rev, originalText, sourceUrl, taskLang, feedbackLang, approvedAt, createdAt);
+    }
+
+    public JdVersion(
+            UUID id,
+            UUID userId,
+            UUID rootId,
+            UUID parentId,
+            int rev,
+            String originalText,
+            String sourceUrl,
+            String taskLang,
+            String feedbackLang,
+            Instant approvedAt,
+            Instant createdAt
+    ) {
         this.id = id != null ? id : UUID.randomUUID();
         this.userId = Objects.requireNonNull(userId, "userId must not be null");
         this.rootId = rootId != null ? rootId : this.id;
+        this.parentId = parentId;
         this.rev = rev;
         // Giữ nguyên văn từng ký tự, xuống dòng, khoảng trắng và Unicode
         this.originalText = Objects.requireNonNull(originalText, "originalText must not be null");
@@ -86,6 +106,10 @@ public class JdVersion {
 
     public UUID getRootId() {
         return rootId;
+    }
+
+    public UUID getParentId() {
+        return parentId;
     }
 
     public int getRev() {

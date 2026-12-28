@@ -2,6 +2,7 @@ package com.ijca.modules.opportunities;
 
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.put;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 import com.ijca.support.PostgresContainerSupport;
@@ -42,6 +43,16 @@ class JobDescriptionApiDisabledByDefaultTest extends PostgresContainerSupport {
                 .andExpect(status().isNotFound());
 
         mockMvc.perform(get("/api/v1/jobs/" + UUID.randomUUID()))
+                .andExpect(status().isNotFound());
+
+        mockMvc.perform(put("/api/v1/job-descriptions/" + UUID.randomUUID() + "/requirements")
+                        .header("Idempotency-Key", "t008-disabled-default-02")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("""
+                                {
+                                  "requirements": []
+                                }
+                                """))
                 .andExpect(status().isNotFound());
     }
 }

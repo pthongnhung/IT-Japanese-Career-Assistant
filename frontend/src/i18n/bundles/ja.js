@@ -437,6 +437,61 @@ const jaBundle = {
       serverDetail: '入力中のJD下書きは保持されていますので再試行してください。',
       retryButton: '再試行',
     },
+    review: {
+      panelTitle: '要件の個別確認・承認',
+      versionBadgeDraft: (rev) => `バージョン：v${rev}（下書き）`,
+      versionBadgeApproved: (rev) => `バージョン：v${rev}（承認済み）`,
+      versionHistoryTitle: 'バージョン履歴',
+      versionChipDraft: (rev) => `v${rev} 下書き`,
+      versionChipApproved: (rev) => `v${rev} 承認済み`,
+      viewingHistoryBanner: (rev) =>
+        `旧バージョン v${rev} を閲覧中です（読み取り専用）。編集・承認を続けるには最新バージョンを選択してください。`,
+      backToLatestVersionButton: '最新バージョンへ戻る',
+      summaryText: (confirmed, removed, pending) =>
+        `確認済み：${confirmed} ・ 除外：${removed} ・ 未処理：${pending}`,
+      filterAllStatus: (n) => `すべての状態 (${n})`,
+      filterPending: (n) => `未処理 (${n})`,
+      filterConfirmed: (n) => `確認済み (${n})`,
+      filterRemoved: (n) => `除外 (${n})`,
+      statusLabel: {
+        pending: '未処理',
+        confirmed: '確認済み',
+        removed: '除外済み',
+      },
+      editedTag: '編集済み',
+      confirmButton: '確認',
+      editButton: '編集',
+      removeButton: '除外',
+      undoButton: '元に戻す',
+      saveEditButton: '編集を反映',
+      cancelEditButton: 'キャンセル',
+      editCategoryLabel: '要件区分',
+      editTextLabel: '要件の内容',
+      editTextRequired: '要件の内容を入力してください（500文字以内）。',
+      editQuoteRequiredForPromote:
+        '原文引用のない項目は「必須」または「歓迎」へ変更できません。',
+      reconfirmHint: '確認済みの項目を編集すると「未処理」に戻り、再確認が必要になります。',
+      pendingBlockerNote: (n) =>
+        `未処理の項目が ${n} 件あります。各項目を確認または除外してから承認してください。`,
+      readyToApproveNote: (confirmed, removed) =>
+        `新バージョンを承認できます：確認済み ${confirmed} 件を保存（除外 ${removed} 件は新版に含めません）。`,
+      approveButton: (confirmed) => `承認して新バージョンを保存（${confirmed}件）`,
+      approvingButton: '承認を保存中…',
+      approvedSuccessTitle: (rev) => `JD バージョン v${rev} を承認して保存しました。`,
+      approvedSuccessDetail: (confirmed, edited, removed) =>
+        `旧バージョンはそのまま保持されています。新版の内訳：確認 ${confirmed} 件・編集 ${edited} 件・除外 ${removed} 件。`,
+      approvedDemoNote:
+        '開発用プレビュー：新バージョンはメモリ内のみで保持され、サーバー送信やブラウザ保存は行いません。',
+      conflictVersionTitle: '元のJDバージョンが更新されています（同時更新の競合）',
+      conflictVersionDetail:
+        '別の場所で新しいバージョンが保存されました。入力中の確認状態は保持されています。内容を確認して再試行してください。',
+      approveErrorTitle: '新バージョンを保存できませんでした',
+      approveNetworkDetail:
+        '通信エラーが発生しました。各行の確認状態は保持されています。再試行を押すと同一の重複防止キーで再送信します。',
+      retryApproveButton: '承認を再試行',
+      reviewFooterNote:
+        '承認版は不変の新バージョンとして保存されます（下書き原本は上書きされません）。プロフィール照合・スコア計算はT009で対応します。',
+    },
   },
 };
 

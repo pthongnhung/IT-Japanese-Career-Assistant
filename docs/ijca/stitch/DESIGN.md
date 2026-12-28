@@ -15,7 +15,7 @@ Tài liệu quy chuẩn thiết kế chính thức của dự án **IT Japanese 
 | **Design System ID** | `14990303654192124401` (`assets/14990303654192124401`) |
 | **Tên Design System** | `IJCA Pine Teal & Warm Stone Minimalist Design System` |
 
-### Màn hình đã duyệt & lịch sử tham chiếu trên Stitch (T003B – T007)
+### Màn hình đã duyệt & lịch sử tham chiếu trên Stitch (T003B – T008)
 
 | Task | Tên màn hình | Screen ID | Thiết bị | Ngôn ngữ | Trạng thái |
 |---|---|---|---|---|---|
@@ -29,8 +29,10 @@ Tài liệu quy chuẩn thiết kế chính thức của dự án **IT Japanese 
 | **T005B (Bước 2 Mobile)** | `T005-CareerTarget-Review-Mobile-JA` | `e6c404df7e864db0a7231c200ac14e7b` | Mobile (`390 × 844px`, xuất `780 × 1794px`) | Tiếng Nhật (`ja`) | ✅ **Đã duyệt & Triển khai (T005C)** |
 | **T006 (Desktop)** | `T006-Profile-Projects-Desktop-VI` | `260cb6d8e09444f9be55d8777cf5a6e3` | Desktop (`1366 × 650px`, xuất `2560 × 2062px`) | Tiếng Việt (`vi`) | ✅ **Đã duyệt & Triển khai (T006)** |
 | **T006 (Mobile)** | `T006-Profile-Projects-Mobile-JA` | `863b7569ea954f0c819351c60dbd7c9c` | Mobile (`390 × 844px`, xuất `780 × 2216px`) | Tiếng Nhật (`ja`) | ✅ **Đã duyệt & Triển khai (T006)** |
-| **T007 (Desktop)** | `T007-JD-Extraction-Desktop-VI` | `829a0d89703c47d7bbfe5bc150ab8e96` | Desktop (`1366 × 650px`, xuất `2560 × 2048px`) | Tiếng Việt (`vi`) | ✅ **Đã thiết kế & Triển khai (T007)** |
-| **T007 (Mobile)** | `T007-JD-Extraction-Mobile-JA` | `99f1b398a66b4f22b9714fd552e56f1f` | Mobile (`390 × 844px`, xuất `780 × 3014px`) | Tiếng Nhật (`ja`) | ✅ **Đã thiết kế & Triển khai (T007)** |
+| **T007 (Desktop)** | `T007-JD-Extraction-Desktop-VI` | `829a0d89703c47d7bbfe5bc150ab8e96` | Desktop (`1366 × 650px`, xuất `2560 × 2048px`) | Tiếng Việt (`vi`) | ✅ **Đã duyệt & Triển khai (T007)** |
+| **T007 (Mobile)** | `T007-JD-Extraction-Mobile-JA` | `99f1b398a66b4f22b9714fd552e56f1f` | Mobile (`390 × 844px`, xuất `780 × 3014px`) | Tiếng Nhật (`ja`) | ✅ **Đã duyệt & Triển khai (T007)** |
+| **T008 (Desktop)** | `T008-JD-Review-Desktop-VI` | `24a779b090244a1697771588f5deca69` | Desktop (`1366 × 650px`, xuất `2560 × 2048px`) | Tiếng Việt (`vi`) | ✅ **Đã thiết kế & Triển khai (T008)** |
+| **T008 (Mobile)** | `T008-JD-Review-Mobile-JA` | `127e5125ada0411a9793e0374b36ae09` | Mobile (`390 × 844px`, xuất `780 × 2576px`) | Tiếng Nhật (`ja`) | ✅ **Đã thiết kế & Triển khai (T008)** |
 | T003B (Tham khảo PA A) | `T003-Option-A-Minimalist-Technical` | `e21aec7003804f4397ca121fe000f667` | Desktop (`1440px`) | Tiếng Việt (`vi`) | Tham khảo (gốc trước khi tối ưu 1 màn hình) |
 | T003B (Tham khảo PA B) | `T003-Option-B-Visual-Connection-Flow` | `07c8c15976c44805ab7beb642d2686f7` | Desktop (`1440px`) | Tiếng Việt (`vi`) | Tham khảo |
 

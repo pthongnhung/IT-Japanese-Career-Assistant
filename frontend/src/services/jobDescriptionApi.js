@@ -44,7 +44,15 @@ export class JobDescriptionApiError extends Error {
   }
 
   get isIdempotencyConflict() {
-    return this.status === 409 || this.code === 'IDEMPOTENCY_CONFLICT';
+    return this.status === 409 && this.code === 'IDEMPOTENCY_CONFLICT';
+  }
+
+  get isVersionConflict() {
+    return (
+      this.status === 412 ||
+      this.code === 'VERSION_CONFLICT' ||
+      (this.status === 409 && this.code !== 'IDEMPOTENCY_CONFLICT')
+    );
   }
 
   get isUnauthorized() {
@@ -83,6 +91,16 @@ export function buildJdRequestSignature({ text, sourceUrl, taskLang, feedbackLan
     taskLang: taskLang || 'ja',
     feedbackLang: feedbackLang || 'vi',
   });
+}
+
+export function buildApproveRequirementsSignature({ jdVersionId, requirements }) {
+  const normalized = (Array.isArray(requirements) ? requirements : []).map((item) => ({
+    id: item.id || null,
+    category: item.category,
+    text: typeof item.text === 'string' ? item.text.trim() : '',
+    quote: item.quote ?? '',
+  }));
+  return JSON.stringify({ jdVersionId: jdVersionId || '', requirements: normalized });
 }
 
 async function parseProblemResponse(response) {
@@ -330,4 +348,114 @@ export async function pollJobUntilDone({
     messageKey: 'jd.job.timeout',
     retryable: true,
   });
+}
+
+/**
+ * AUX-013: PUT /api/v1/job-descriptions/{id}/requirements -> 200 OK tạo phiên bản JD mới đã duyệt.
+ * Chỉ gửi duy nhất trường requirements (0–100 mục theo schema Requirement: id?, category, text, quote).
+ * Không gửi trường thừa (status, ownerId, startOffset, endOffset, skillCode, draft).
+ */
+export async function approveJobDescriptionRequirements({
+  jdVersionId,
+  requirements = [],
+  idempotencyKey = generateJdIdempotencyKey(),
+  ifMatch = null,
+  accessToken,
+  baseUrl = API_BASE_URL,
+  fetchImpl = globalThis.fetch,
+} = {}) {
+  if (!accessToken) {
+    throw new JobDescriptionApiError({
+      status: 401,
+      code: 'UNAUTHORIZED',
+      messageKey: 'auth.required',
+      retryable: false,
+    });
+  }
+
+  const trimmedKey = typeof idempotencyKey === 'string' ? idempotencyKey.trim() : '';
+  if (trimmedKey.length < 16 || trimmedKey.length > 128) {
+    throw new JobDescriptionApiError({
+      status: 400,
+      code: 'INVALID_IDEMPOTENCY_KEY',
+      messageKey: 'idempotency.key.invalid_length',
+      fields: ['Idempotency-Key'],
+      retryable: false,
+    });
+  }
+
+  // Bảo đảm schema AUX-013 strict: chỉ id (nếu có), category, text, quote
+  const sanitizedRequirements = (Array.isArray(requirements) ? requirements : []).map((item) => {
+    const clean = {
+      category: item.category,
+      text: typeof item.text === 'string' ? item.text.trim() : '',
+      quote: typeof item.quote === 'string' ? item.quote : '',
+    };
+    if (typeof item.id === 'string' && item.id.trim().length > 0) {
+      clean.id = item.id.trim();
+    }
+    return clean;
+  });
+
+  const headers = {
+    Accept: 'application/json',
+    'Content-Type': 'application/json',
+    Authorization: `Bearer ${accessToken}`,
+    'Idempotency-Key': trimmedKey,
+  };
+  if (typeof ifMatch === 'string' && ifMatch.trim().length > 0) {
+    headers['If-Match'] = ifMatch.trim();
+  }
+
+  let response;
+  try {
+    response = await fetchImpl(
+      `${baseUrl.replace(/\/+$/, '')}/api/v1/job-descriptions/${encodeURIComponent(jdVersionId)}/requirements`,
+      {
+        method: 'PUT',
+        headers,
+        body: JSON.stringify({ requirements: sanitizedRequirements }),
+      }
+    );
+  } catch {
+    throw new JobDescriptionApiError({
+      status: 0,
+      code: 'NETWORK_ERROR',
+      messageKey: 'jd.network.error',
+      retryable: true,
+    });
+  }
+
+  if (!response.ok) {
+    throw await parseProblemResponse(response);
+  }
+
+  let data;
+  try {
+    data = await response.json();
+  } catch {
+    throw new JobDescriptionApiError({
+      status: 502,
+      code: 'INVALID_RESPONSE',
+      messageKey: 'jd.response.invalid',
+      retryable: true,
+    });
+  }
+
+  const validId = typeof data?.jdVersionId === 'string' && data.jdVersionId.trim().length > 0;
+  const validRev = Number.isInteger(data?.rev) && data.rev >= 2;
+  if (response.status !== 200 || !validId || !validRev) {
+    throw new JobDescriptionApiError({
+      status: response.status,
+      code: 'INVALID_RESPONSE',
+      messageKey: 'jd.response.invalid',
+      retryable: true,
+    });
+  }
+
+  return {
+    ...data,
+    etag: response.headers.get('ETag') || `"v${data.rev}"`,
+    idempotencyKey: trimmedKey,
+  };
 }

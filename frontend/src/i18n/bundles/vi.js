@@ -440,6 +440,61 @@ const viBundle = {
       serverDetail: 'Bản nháp JD của bạn vẫn được giữ nguyên để thử lại.',
       retryButton: 'Thử lại',
     },
+    review: {
+      panelTitle: 'Duyệt từng yêu cầu',
+      versionBadgeDraft: (rev) => `Phiên bản: v${rev} (Nháp)`,
+      versionBadgeApproved: (rev) => `Phiên bản: v${rev} (Đã duyệt)`,
+      versionHistoryTitle: 'Lịch sử phiên bản',
+      versionChipDraft: (rev) => `v${rev} Nháp`,
+      versionChipApproved: (rev) => `v${rev} Đã duyệt`,
+      viewingHistoryBanner: (rev) =>
+        `Đang xem lại phiên bản cũ v${rev} (chỉ đọc). Chọn phiên bản mới nhất để tiếp tục duyệt.`,
+      backToLatestVersionButton: 'Về phiên bản mới nhất',
+      summaryText: (confirmed, removed, pending) =>
+        `Đã xác nhận: ${confirmed} · Đã bỏ: ${removed} · Còn chờ: ${pending}`,
+      filterAllStatus: (n) => `Tất cả trạng thái (${n})`,
+      filterPending: (n) => `Còn chờ (${n})`,
+      filterConfirmed: (n) => `Đã xác nhận (${n})`,
+      filterRemoved: (n) => `Đã bỏ (${n})`,
+      statusLabel: {
+        pending: 'Còn chờ',
+        confirmed: 'Đã xác nhận',
+        removed: 'Đã bỏ',
+      },
+      editedTag: 'Đã chỉnh sửa',
+      confirmButton: 'Xác nhận',
+      editButton: 'Sửa',
+      removeButton: 'Bỏ',
+      undoButton: 'Hoàn tác',
+      saveEditButton: 'Lưu chỉnh sửa',
+      cancelEditButton: 'Hủy',
+      editCategoryLabel: 'Nhóm yêu cầu',
+      editTextLabel: 'Nội dung tiêu chí',
+      editTextRequired: 'Vui lòng nhập nội dung tiêu chí (tối đa 500 ký tự).',
+      editQuoteRequiredForPromote:
+        'Mục chưa có đoạn trích nguồn không thể chuyển sang Bắt buộc hoặc Ưu tiên.',
+      reconfirmHint: 'Sửa lại mục đã xác nhận sẽ chuyển về Còn chờ để bạn xác nhận lại.',
+      pendingBlockerNote: (n) =>
+        `Còn ${n} mục chưa xử lý — hãy xác nhận hoặc bỏ từng dòng trước khi chốt phiên bản.`,
+      readyToApproveNote: (confirmed, removed) =>
+        `Sẵn sàng chốt phiên bản mới: gửi ${confirmed} mục đã xác nhận (${removed} mục đã bỏ không đưa vào bản mới).`,
+      approveButton: (confirmed) => `Chốt phiên bản đã duyệt (${confirmed} mục)`,
+      approvingButton: 'Đang chốt phiên bản…',
+      approvedSuccessTitle: (rev) => `Đã chốt thành công phiên bản JD v${rev}.`,
+      approvedSuccessDetail: (confirmed, edited, removed) =>
+        `Bản cũ vẫn được giữ nguyên vẹn. Phiên bản mới ghi nhận ${confirmed} xác nhận, ${edited} chỉnh sửa, ${removed} đã bỏ.`,
+      approvedDemoNote:
+        'Chế độ xem thử DEV: phiên bản mới chỉ lưu trong bộ nhớ phiên hiện tại, không gọi máy chủ và không ghi vào trình duyệt.',
+      conflictVersionTitle: 'Phiên bản JD gốc đã thay đổi (xung đột đồng thời)',
+      conflictVersionDetail:
+        'Một phiên bản mới hơn đã được lưu ở nơi khác. Toàn bộ chỉnh sửa hiện tại của bạn vẫn được giữ nguyên để đối chiếu trước khi gửi lại.',
+      approveErrorTitle: 'Không thể chốt phiên bản JD lúc này',
+      approveNetworkDetail:
+        'Mất kết nối mạng khi lưu phiên bản mới. Toàn bộ lựa chọn duyệt từng dòng vẫn được giữ nguyên — bấm Thử lại để dùng cùng khóa chống gửi trùng.',
+      retryApproveButton: 'Thử chốt lại',
+      reviewFooterNote:
+        'Phiên bản đã duyệt lưu riêng bất biến (không ghi đè bản nháp gốc). Bước so khớp hồ sơ và chấm điểm thuộc T009.',
+    },
   },
 };
 

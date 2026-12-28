@@ -53,6 +53,9 @@ public class JdRequirement {
     @Column(name = "is_draft", nullable = false, updatable = false)
     private boolean draft = true;
 
+    @Column(name = "source_requirement_id", updatable = false)
+    private UUID sourceRequirementId;
+
     @Column(name = "created_at", nullable = false, updatable = false)
     private Instant createdAt;
 
@@ -74,6 +77,24 @@ public class JdRequirement {
             boolean draft,
             Instant createdAt
     ) {
+        this(id, userId, jdVersionId, seq, category, criterion, quote, startOffset, endOffset, skillCode, draft, null, createdAt);
+    }
+
+    public JdRequirement(
+            UUID id,
+            UUID userId,
+            UUID jdVersionId,
+            int seq,
+            JdRequirementCategory category,
+            String criterion,
+            String quote,
+            Integer startOffset,
+            Integer endOffset,
+            String skillCode,
+            boolean draft,
+            UUID sourceRequirementId,
+            Instant createdAt
+    ) {
         this.id = id != null ? id : UUID.randomUUID();
         this.userId = Objects.requireNonNull(userId, "userId must not be null");
         this.jdVersionId = Objects.requireNonNull(jdVersionId, "jdVersionId must not be null");
@@ -85,6 +106,7 @@ public class JdRequirement {
         this.endOffset = endOffset;
         this.skillCode = skillCode;
         this.draft = draft;
+        this.sourceRequirementId = sourceRequirementId;
         this.createdAt = createdAt != null ? createdAt : Instant.now();
     }
 
@@ -130,6 +152,10 @@ public class JdRequirement {
 
     public boolean isDraft() {
         return draft;
+    }
+
+    public UUID getSourceRequirementId() {
+        return sourceRequirementId;
     }
 
     public Instant getCreatedAt() {
