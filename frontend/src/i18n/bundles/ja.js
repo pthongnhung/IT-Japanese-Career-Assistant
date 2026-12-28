@@ -349,6 +349,95 @@ const jaBundle = {
       retryButton: '再試行',
     },
   },
+  jobDescription: {
+    documentTitle: 'IT Japanese Career Assistant · JD要件抽出',
+    demoBanner: '開発用プレビュー • ローカル模擬抽出（サーバー未保存）',
+    demoBannerHint:
+      '開発環境専用のプレビューです。貼り付けたJD本文をそのままローカルで解析し、サーバー送信やブラウザ保存は行いません。',
+    demoLoadSampleT007: 'サンプルJD（T007）を挿入',
+    demoLoadSampleNoJlpt: 'JLPT未記載JDを挿入',
+    demoClearButton: 'クリア',
+    guestAuthNoticeTitle: '認証済みアカウントおよびデータ権限が未接続です',
+    guestAuthNoticeDetail:
+      'サーバーへのJD送信には、認証済みアカウント（T029）・応募目標の設定（BR-005）・サーバー側のコンテンツ利用権限（FR-DATA-001）が必要です。入力中の下書きは保持されます。',
+    pageTitle: 'JD要件抽出',
+    pageSubtitle:
+      'JD本文をそのまま保存し、必須・歓迎・不明の要件を引用付きで抽出します。項目を選ぶと原文箇所がハイライトされます。',
+    statusBadgeIdle: '状態：未抽出',
+    statusBadgeProcessing: '状態：抽出中',
+    statusBadgeDraft: '状態：下書き',
+    statusBadgeError: '状態：要確認',
+    sourceCardTitle: '求人票（JD）本文',
+    charCounter: (count, max) => `${count.toLocaleString('ja-JP')} / ${max.toLocaleString('ja-JP')}文字`,
+    jdPlaceholder:
+      '日本語またはベトナム語の求人票（JD）本文をそのまま貼り付けてください（50〜30,000文字）…',
+    sourceUrlLabel: '参照URL（任意）',
+    sourceUrlPlaceholder: 'https://careers.example.co.jp/jobs/backend-intern',
+    sourceUrlHint: '参照のみ・自動アクセスしません。',
+    permissionLabel: 'このJD内容を提供する権限があることを確認します',
+    submitButton: '要件を抽出',
+    submittingButton: '送信中…',
+    pollingButton: '抽出処理中…',
+    verbatimViewerTitle: 'JD原文（引用ハイライト）',
+    verbatimSelectedBadge: '1件の引用を選択中',
+    verbatimNoQuoteBadge: '選択項目は原文引用なし',
+    resultsCardTitle: '抽出された要件（下書き）',
+    resultsEmptyTitle: '抽出された要件はまだありません',
+    resultsEmptyDetail:
+      '50文字以上のJD本文を入力し、権限確認にチェックを入れて「要件を抽出」を押してください。',
+    processingTitle: 'JDを受付けました・要件を抽出中（HTTP 202）',
+    processingDetail: (state) =>
+      `JD原文を保存しました。現在のジョブ状態：${state}。完了までお待ちください…`,
+    filterAll: (n) => `すべて (${n})`,
+    filterMust: (n) => `必須 (${n})`,
+    filterPreferred: (n) => `歓迎 (${n})`,
+    filterUnclear: (n) => `不明 (${n})`,
+    categoryLabel: {
+      MUST: '必須',
+      PREFERRED: '歓迎',
+      UNCLEAR: '不明',
+    },
+    highlightingTag: '原文でハイライト中',
+    noSourceQuoteNote: 'JD内に記載がないため推測しません。',
+    draftFooterNote:
+      '一覧は下書き（未承認）です。項目の編集・承認およびプロフィール照合は次のステップ（T008–T009）で対応します。',
+    filterEmptyNote: 'この分類に該当する要件はありません。',
+    validation: {
+      required: '求人票（JD）本文を入力してください。',
+      tooShort: 'JD本文は50文字以上で入力してください。',
+      tooLong: 'JD本文は30,000文字以内で入力してください。',
+      invalidHttps: '参照URLは https:// で始まる正しいURL形式で入力してください。',
+      permissionRequired: 'このJD内容を提供する権限の確認にチェックを入れてください。',
+    },
+    feedback: {
+      authRequiredTitle: 'サーバーへJDを送信するには認証済みアカウントが必要です',
+      authRequiredDetail:
+        'JWT認証はT029で統合予定です。下書きは保持されており、開発環境では /job-descriptions?demo=1 で動作を確認できます。',
+      targetIncompleteTitle: 'JD分析の前に応募目標の設定が必要です（BR-005）',
+      targetIncompleteDetail:
+        '希望職種・レベル・目標を設定してから再度お試しください。入力中のJD本文は保持されています。',
+      goToTargetButton: '応募目標の設定へ',
+      permissionDeniedTitle: 'サーバー側のコンテンツ利用権限がありません（BR-006 / BR-018）',
+      permissionDeniedDetail:
+        'このアカウントにはJD提供・利用権限が付与されていません。入力中の下書きは保持されています。',
+      forbiddenTitle: 'この操作を行う権限がありません',
+      forbiddenDetail: 'アカウントが未認証、または必要な権限が不足しています。',
+      notFoundTitle: '該当する抽出ジョブが見つかりません',
+      notFoundDetail:
+        'ジョブIDが存在しないか、現在のアカウントの範囲外です。下書きから再実行できます。',
+      idempotencyConflictTitle: '重複送信キーの競合を検出しました（HTTP 409）',
+      idempotencyConflictDetail:
+        '別の内容で同じキーが使用されました。再試行を押して新しいキーで送信してください。',
+      validationTitle: '入力内容に確認が必要な項目があります',
+      validationDetail: '文字数（50〜30,000文字）・HTTPS形式・言語設定を確認してください。',
+      networkTitle: 'サーバーに接続できませんでした',
+      networkDetail:
+        '通信状態を確認して再試行してください（重複作成を防ぐため同じ送信キーを再利用します）。',
+      serverTitle: '抽出ジョブで一時的なエラーが発生しました',
+      serverDetail: '入力中のJD下書きは保持されていますので再試行してください。',
+      retryButton: '再試行',
+    },
+  },
 };
 
 export default jaBundle;

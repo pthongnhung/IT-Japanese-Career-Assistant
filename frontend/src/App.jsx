@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import ApiResponseAccordion from './components/ApiResponseAccordion.jsx';
 import CareerTargetPage from './components/CareerTargetPage.jsx';
 import Header from './components/Header.jsx';
+import JobDescriptionPage from './components/JobDescriptionPage.jsx';
 import ProfilePage from './components/ProfilePage.jsx';
 import {
   AlertTriangleIcon,
@@ -380,6 +381,10 @@ function isProfileRoute(pathname) {
   return pathname === '/profile' || pathname === '/profile/';
 }
 
+function isJobDescriptionsRoute(pathname) {
+  return pathname === '/job-descriptions' || pathname === '/job-descriptions/';
+}
+
 export default function App() {
   const [locationState, setLocationState] = useState(() => ({
     pathname: typeof window !== 'undefined' ? window.location.pathname : '/',
@@ -422,6 +427,17 @@ export default function App() {
   if (isProfileRoute(locationState.pathname)) {
     return (
       <ProfilePage
+        isDemoPreview={isDemoPreview}
+        onNavigateToTarget={() =>
+          navigateTo('/onboarding/target', isDemoPreview ? '?demo=1' : '')
+        }
+      />
+    );
+  }
+
+  if (isJobDescriptionsRoute(locationState.pathname)) {
+    return (
+      <JobDescriptionPage
         isDemoPreview={isDemoPreview}
         onNavigateToTarget={() =>
           navigateTo('/onboarding/target', isDemoPreview ? '?demo=1' : '')

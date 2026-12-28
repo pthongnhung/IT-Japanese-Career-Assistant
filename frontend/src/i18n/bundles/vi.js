@@ -352,6 +352,95 @@ const viBundle = {
       retryButton: 'Thử lại',
     },
   },
+  jobDescription: {
+    documentTitle: 'IT Japanese Career Assistant · Phân tích tin tuyển dụng (JD)',
+    demoBanner: 'Bản xem thử DEV • Trích xuất mô phỏng cục bộ (không lưu máy chủ)',
+    demoBannerHint:
+      'Chế độ xem thử chỉ hoạt động trong môi trường phát triển. Bộ trích xuất xử lý trực tiếp văn bản bạn dán, không gọi máy chủ và không ghi JD vào bộ nhớ trình duyệt.',
+    demoLoadSampleT007: 'Dán JD mẫu T007 (JA)',
+    demoLoadSampleNoJlpt: 'Dán JD mẫu không ghi JLPT',
+    demoClearButton: 'Xóa nội dung',
+    guestAuthNoticeTitle: 'Chưa kết nối tài khoản đã xác minh và quyền dữ liệu',
+    guestAuthNoticeDetail:
+      'Gửi JD lên máy chủ yêu cầu tài khoản đã xác minh (T029), mục tiêu nghề nghiệp (BR-005) và xác nhận quyền sử dụng nội dung phía máy chủ (FR-DATA-001). Bản nháp của bạn vẫn được giữ nguyên trên màn hình.',
+    pageTitle: 'Phân tích tin tuyển dụng (JD)',
+    pageSubtitle:
+      'Dán nguyên văn JD để lưu nguồn và tách yêu cầu dạng nháp. Chọn từng mục để đối chiếu đoạn nguồn.',
+    statusBadgeIdle: 'Trạng thái: Chưa trích xuất',
+    statusBadgeProcessing: 'Trạng thái: Đang xử lý',
+    statusBadgeDraft: 'Trạng thái: Nháp',
+    statusBadgeError: 'Trạng thái: Cần kiểm tra lại',
+    sourceCardTitle: 'Nội dung JD nguồn',
+    charCounter: (count, max) => `${count.toLocaleString('vi-VN')} / ${max.toLocaleString('vi-VN')} ký tự`,
+    jdPlaceholder:
+      'Dán nguyên văn nội dung tin tuyển dụng bằng tiếng Việt hoặc tiếng Nhật (từ 50 đến 30.000 ký tự)…',
+    sourceUrlLabel: 'Liên kết tham chiếu HTTPS (tùy chọn)',
+    sourceUrlPlaceholder: 'https://careers.example.co.jp/jobs/backend-intern',
+    sourceUrlHint: 'Chỉ lưu để tham chiếu · hệ thống không tự truy cập liên kết này.',
+    permissionLabel: 'Tôi xác nhận có quyền sử dụng và cung cấp nội dung JD này',
+    submitButton: 'Tách yêu cầu nháp',
+    submittingButton: 'Đang gửi yêu cầu…',
+    pollingButton: 'Đang tách yêu cầu…',
+    verbatimViewerTitle: 'JD nguyên văn (đối chiếu trích dẫn)',
+    verbatimSelectedBadge: 'Đang tô sáng 1 đoạn trích',
+    verbatimNoQuoteBadge: 'Mục đang chọn không có đoạn trích trong JD',
+    resultsCardTitle: 'Yêu cầu trích xuất (Nháp)',
+    resultsEmptyTitle: 'Chưa có yêu cầu trích xuất',
+    resultsEmptyDetail:
+      'Dán nội dung JD (từ 50 ký tự), xác nhận quyền sử dụng nội dung và bấm “Tách yêu cầu nháp” để xem danh sách.',
+    processingTitle: 'Đã tiếp nhận JD và đang tách yêu cầu nháp (HTTP 202)',
+    processingDetail: (state) =>
+      `Hệ thống đã lưu nguyên văn JD gốc. Trạng thái tác vụ hiện tại: ${state}. Vui lòng chờ hoàn tất thăm dò…`,
+    filterAll: (n) => `Tất cả (${n})`,
+    filterMust: (n) => `Bắt buộc (${n})`,
+    filterPreferred: (n) => `Ưu tiên (${n})`,
+    filterUnclear: (n) => `Chưa rõ (${n})`,
+    categoryLabel: {
+      MUST: 'Bắt buộc',
+      PREFERRED: 'Ưu tiên',
+      UNCLEAR: 'Chưa rõ',
+    },
+    highlightingTag: 'Đang tô sáng trong JD nguồn',
+    noSourceQuoteNote: 'Không có trong JD gốc — hệ thống không tự suy đoán.',
+    draftFooterNote:
+      'Danh sách đang ở trạng thái nháp (chưa duyệt); chỉnh sửa, duyệt yêu cầu và so khớp hồ sơ thuộc bước tiếp theo (T008–T009).',
+    filterEmptyNote: 'Không có yêu cầu nào trong nhóm lọc này.',
+    validation: {
+      required: 'Vui lòng dán nội dung tin tuyển dụng.',
+      tooShort: 'Nội dung JD cần tối thiểu 50 ký tự để trích xuất chính xác.',
+      tooLong: 'Nội dung JD không được vượt quá 30.000 ký tự.',
+      invalidHttps: 'Liên kết tham chiếu phải bắt đầu bằng https:// và đúng định dạng URL.',
+      permissionRequired: 'Vui lòng xác nhận bạn có quyền sử dụng và cung cấp nội dung JD này.',
+    },
+    feedback: {
+      authRequiredTitle: 'Cần tài khoản đã xác minh để gửi JD lên máy chủ',
+      authRequiredDetail:
+        'Đăng nhập JWT sẽ được tích hợp ở T029. Bạn vẫn giữ nguyên bản nháp trên màn hình hoặc thử quy trình mô phỏng tại /job-descriptions?demo=1 trong môi trường DEV.',
+      targetIncompleteTitle: 'Cần hoàn thiện mục tiêu nghề nghiệp trước khi phân tích JD (BR-005)',
+      targetIncompleteDetail:
+        'Vui lòng thiết lập vị trí, cấp độ và mục tiêu ứng tuyển rồi quay lại. Nội dung JD bạn dán vẫn được giữ nguyên.',
+      goToTargetButton: 'Đi tới Mục tiêu ứng tuyển',
+      permissionDeniedTitle: 'Thiếu quyền sử dụng nội dung JD phía máy chủ (BR-006 / BR-018)',
+      permissionDeniedDetail:
+        'Tài khoản chưa có quyền cung cấp/sử dụng nội dung JD được kích hoạt trên máy chủ. Bản nháp vẫn được giữ nguyên.',
+      forbiddenTitle: 'Không có quyền thực hiện thao tác này',
+      forbiddenDetail: 'Tài khoản chưa xác minh hoặc không đủ quyền truy cập.',
+      notFoundTitle: 'Không tìm thấy tác vụ trích xuất',
+      notFoundDetail:
+        'Mã tác vụ không tồn tại hoặc không thuộc tài khoản hiện tại. Bạn có thể gửi lại từ bản nháp hiện tại.',
+      idempotencyConflictTitle: 'Xung đột khóa chống gửi trùng (HTTP 409)',
+      idempotencyConflictDetail:
+        'Yêu cầu trùng khóa với nội dung khác. Hãy bấm Thử lại để tạo khóa mới cho bản nháp hiện tại.',
+      validationTitle: 'Nội dung JD chưa đạt điều kiện hợp lệ',
+      validationDetail: 'Kiểm tra lại độ dài 50–30.000 ký tự, liên kết HTTPS (nếu có) và ngôn ngữ.',
+      networkTitle: 'Không thể kết nối tới máy chủ',
+      networkDetail:
+        'Kiểm tra kết nối mạng rồi bấm Thử lại (giữ nguyên khóa chống gửi trùng để không tạo trùng bản ghi).',
+      serverTitle: 'Tác vụ trích xuất gặp sự cố tạm thời',
+      serverDetail: 'Bản nháp JD của bạn vẫn được giữ nguyên để thử lại.',
+      retryButton: 'Thử lại',
+    },
+  },
 };
 
 export default viBundle;

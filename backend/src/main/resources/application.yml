@@ -80,6 +80,9 @@ app:
     profile:
       # Tắt mặc định cho đến khi T029 hoàn thiện lớp xác thực JWT (API-012 / AUX-006 GET/PUT /api/v1/me/profile).
       enabled: false
+    job-descriptions:
+      # Tắt mặc định cho đến khi T029 hoàn thiện lớp xác thực JWT (API-025 POST /api/v1/job-descriptions & API-015 GET /api/v1/jobs/{id}).
+      enabled: false
   seed:
     demo:
       # Mặc định TẮT ở cấu hình chung (production an toàn tuyệt đối).
