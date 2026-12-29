@@ -47,7 +47,7 @@
 
 - **Đối chiếu SRS & OpenAPI:** Luồng chính `FR-CV-003` nhắc *"chọn dữ kiện"*, nhưng `API-019` (`POST /api/v1/cvs`) trong `openapi.yaml` khóa `additionalProperties: false` với đúng 6 trường (`name`, `profileVersionId`, `templateId`, `taskLang`, `jdVersionId?`, `parentId?`) và **không có `selectedFactIds`**.
 - **Mức độ đáp ứng hiện tại:** Đáp ứng chọn phiên bản hồ sơ nguồn (`profileVersionId`), xem trước dữ kiện đã xác nhận và lọc tuyệt đối dữ kiện chưa xác nhận (`BR-007`), dự án tách riêng kinh nghiệm (`TC-023`), loại chứng chỉ chờ kết quả (`TC-024`). **Chưa** hỗ trợ chọn/bỏ chọn từng dữ kiện riêng lẻ ngay tại `POST /api/v1/cvs`.
-- **Ảnh hưởng & phương án:** Xem chi tiết phân tích 2 phương án mở rộng (dùng `API-020` ở T011 hoặc mở rộng có duyệt `selectedFactIds`) trong [T010-cv-builder.md](file:///d:/IT_Japanese_Career_Assistant/docs/api/T010-cv-builder.md).
+- **Ảnh hưởng & phương án:** Xem chi tiết phân tích 2 phương án mở rộng (dùng `API-020` ở T011 hoặc mở rộng có duyệt `selectedFactIds`) trong [T010-cv-builder.md](../../../api/T010-cv-builder.md).
 
 ---
 
