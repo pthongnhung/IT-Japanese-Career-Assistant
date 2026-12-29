@@ -12,6 +12,7 @@ import {
   XCircleIcon,
 } from './Icons.jsx';
 import PreferencesDialog from './PreferencesDialog.jsx';
+import JdMatchPanel from './JdMatchPanel.jsx';
 import {
   JD_MAX_LENGTH,
   SAMPLE_JD_NO_JLPT,
@@ -25,12 +26,18 @@ import {
   JobDescriptionApiError,
   approveJobDescriptionRequirements,
   buildApproveRequirementsSignature,
+  buildJdMatchSignature,
   buildJdRequestSignature,
+  createJdMatch,
   generateJdIdempotencyKey,
   pollJobUntilDone,
   submitJobDescription,
 } from '../services/jobDescriptionApi.js';
 import { API_BASE_URL } from '../services/systemApi.js';
+import {
+  createDemoProfilePreset,
+  evaluateLocalDemoMatch,
+} from '../utils/jdMatching.js';
 
 const MAX_CRITERION_LENGTH = 500;
 
@@ -152,6 +159,8 @@ function toReviewItems(requirements, initialStatus = 'pending') {
 export default function JobDescriptionPage({
   isDemoPreview = false,
   accessToken = null,
+  profileVersionId = null,
+  targetId = null,
   apiBaseUrl = API_BASE_URL,
   fetchImpl = globalThis.fetch,
   pollIntervalMs = 350,
@@ -193,13 +202,22 @@ export default function JobDescriptionPage({
   const [approveState, setApproveState] = useState('idle'); // idle | approving | succeeded | error
   const [approveFeedback, setApproveFeedback] = useState(null);
 
+  // T009: Trạng thái đối chiếu năng lực theo bằng chứng (chỉ chạy trên JD đã chốt)
+  const [matchResult, setMatchResult] = useState(null);
+  const [matchState, setMatchState] = useState('idle'); // idle | matching | succeeded | error
+  const [matchFeedback, setMatchFeedback] = useState(null);
+  const [demoPreset, setDemoPreset] = useState('tc051');
+  const [demoProfile, setDemoProfile] = useState(() => createDemoProfilePreset('tc051'));
+
   const [isSettingsOpen, setIsSettingsOpen] = useState(false);
   const settingsButtonRef = useRef(null);
   const inFlightRef = useRef(false);
   const approveInFlightRef = useRef(false);
+  const matchInFlightRef = useRef(false);
   const abortControllerRef = useRef(null);
   const lastIdempotencyRef = useRef({ signature: null, key: null });
   const lastApproveIdempotencyRef = useRef({ signature: null, key: null });
+  const lastMatchIdempotencyRef = useRef({ signature: null, key: null });
 
   useEffect(() => {
     if (typeof document !== 'undefined' && jdt?.documentTitle) {
@@ -357,7 +375,11 @@ export default function JobDescriptionPage({
     setReviewStatusFilter('ALL');
     setApproveState('idle');
     setApproveFeedback(null);
+    setMatchResult(null);
+    setMatchState('idle');
+    setMatchFeedback(null);
     lastApproveIdempotencyRef.current = { signature: null, key: null };
+    lastMatchIdempotencyRef.current = { signature: null, key: null };
     const firstHighlightable = normalizedItems.find((r) => typeof r.startOffset === 'number');
     setSelectedReqId(firstHighlightable ? firstHighlightable.uid : normalizedItems[0]?.uid || null);
   }, []);
@@ -720,6 +742,18 @@ export default function JobDescriptionPage({
           detail: `${rvt.approvedSuccessDetail(confirmedCount, editedCount, removedCountLocal)} ${rvt.approvedDemoNote}`,
           retryable: false,
         });
+        setMatchResult((prev) =>
+          prev
+            ? {
+                ...prev,
+                stale: true,
+                rerunRequired: true,
+                staleReasons: prev.staleReasons?.includes('JD_VERSION_SUPERSEDED')
+                  ? prev.staleReasons
+                  : [...(prev.staleReasons || []), 'JD_VERSION_SUPERSEDED'],
+              }
+            : null
+        );
         approveInFlightRef.current = false;
         return;
       }
@@ -813,6 +847,18 @@ export default function JobDescriptionPage({
           ),
           retryable: false,
         });
+        setMatchResult((prev) =>
+          prev
+            ? {
+                ...prev,
+                stale: true,
+                rerunRequired: true,
+                staleReasons: prev.staleReasons?.includes('JD_VERSION_SUPERSEDED')
+                  ? prev.staleReasons
+                  : [...(prev.staleReasons || []), 'JD_VERSION_SUPERSEDED'],
+              }
+            : null
+        );
         lastApproveIdempotencyRef.current = { signature: null, key: null };
       } catch (err) {
         const mapped = mapApiErrorToFeedback(err);
@@ -841,6 +887,202 @@ export default function JobDescriptionPage({
       reviewCounts.pending,
       reviewItems,
       rvt,
+    ]
+  );
+
+  // --- T009: Đối chiếu năng lực với yêu cầu JD đã duyệt (API-026 POST /api/v1/job-descriptions/{id}/matches) ---
+
+  const handleDemoPresetChange = useCallback((nextPreset) => {
+    setDemoPreset(nextPreset);
+    setDemoProfile(createDemoProfilePreset(nextPreset));
+    setMatchFeedback(null);
+    setMatchResult((prev) =>
+      prev
+        ? {
+            ...prev,
+            stale: true,
+            rerunRequired: true,
+            staleReasons: prev.staleReasons?.includes('PROFILE_VERSION_SUPERSEDED')
+              ? prev.staleReasons
+              : [...(prev.staleReasons || []), 'PROFILE_VERSION_SUPERSEDED'],
+          }
+        : null
+    );
+  }, []);
+
+  const handleSimulateStaleSource = useCallback(() => {
+    setDemoProfile((prev) => ({
+      ...prev,
+      profileVersionId: `demo-profile-v${prev.profileRev + 1}`,
+      profileRev: prev.profileRev + 1,
+    }));
+    setMatchResult((prev) =>
+      prev
+        ? {
+            ...prev,
+            stale: true,
+            rerunRequired: true,
+            staleReasons: prev.staleReasons?.includes('PROFILE_VERSION_SUPERSEDED')
+              ? prev.staleReasons
+              : [...(prev.staleReasons || []), 'PROFILE_VERSION_SUPERSEDED'],
+          }
+        : null
+    );
+  }, []);
+
+  const handleSimulateDeleteSource = useCallback(() => {
+    const deletedIds = new Set(
+      (demoProfile.facts || [])
+        .filter((f) => f.confirmed)
+        .slice(0, 1)
+        .map((f) => f.id)
+    );
+    if (deletedIds.size === 0) return;
+
+    setDemoProfile((prev) => ({
+      ...prev,
+      facts: (prev.facts || []).filter((f) => !deletedIds.has(f.id)),
+    }));
+    setMatchResult((prev) => {
+      if (!prev) return null;
+      const nextItems = (prev.items || []).map((item) => {
+        const hadDeleted = (item.evidences || []).some((ev) => deletedIds.has(ev.sourceId));
+        if (!hadDeleted) return item;
+        return {
+          ...item,
+          evidences: (item.evidences || []).filter((ev) => !deletedIds.has(ev.sourceId)),
+          matchedPart: null,
+          hiddenDueToDeletedSource: true,
+        };
+      });
+      return {
+        ...prev,
+        stale: true,
+        sourceDeleted: true,
+        rerunRequired: true,
+        staleReasons: prev.staleReasons?.includes('EVIDENCE_SOURCE_DELETED')
+          ? prev.staleReasons
+          : [...(prev.staleReasons || []), 'EVIDENCE_SOURCE_DELETED'],
+        items: nextItems,
+      };
+    });
+  }, [demoProfile.facts]);
+
+  const runJdMatch = useCallback(
+    async ({ forceNewIdempotencyKey = false } = {}) => {
+      if (matchInFlightRef.current || !latestVersion || latestVersion.draft) {
+        return;
+      }
+
+      // Chế độ xem thử DEV (?demo=1): tính động trong bộ nhớ, không gửi mạng, không ghi storage
+      if (isDemoPreview) {
+        matchInFlightRef.current = true;
+        setMatchState('matching');
+        setMatchFeedback(null);
+
+        await new Promise((resolve) => setTimeout(resolve, 40));
+
+        const computed = evaluateLocalDemoMatch({
+          jdVersion: latestVersion,
+          profileSnapshot: demoProfile,
+          feedbackLang: preferences.feedbackLang || activeUiLang,
+        });
+        setMatchResult(computed);
+        setMatchState('succeeded');
+        matchInFlightRef.current = false;
+        return;
+      }
+
+      if (!accessToken) {
+        setMatchState('error');
+        setMatchFeedback({
+          type: 'auth',
+          title: jdt.feedback.authRequiredTitle,
+          detail: jdt.feedback.authRequiredDetail,
+          retryable: false,
+        });
+        return;
+      }
+
+      // Chỉ gửi đúng schema API-026: profileVersionId, targetId, requirements (id bản mới đã duyệt, category, text, quote)
+      const strictRequirements = (latestVersion.requirements || []).map((req) => {
+        const clean = {
+          category: req.category,
+          text: typeof req.text === 'string' ? req.text.trim() : '',
+          quote: typeof req.quote === 'string' ? req.quote : '',
+        };
+        if (req.id) {
+          clean.id = req.id;
+        }
+        return clean;
+      });
+
+      const signature = buildJdMatchSignature({
+        jdVersionId: latestVersion.jdVersionId,
+        profileVersionId,
+        targetId,
+        requirements: strictRequirements,
+      });
+
+      let idempotencyKey;
+      if (
+        !forceNewIdempotencyKey &&
+        lastMatchIdempotencyRef.current.signature === signature &&
+        lastMatchIdempotencyRef.current.key
+      ) {
+        idempotencyKey = lastMatchIdempotencyRef.current.key;
+      } else {
+        idempotencyKey = generateJdIdempotencyKey();
+        lastMatchIdempotencyRef.current = { signature, key: idempotencyKey };
+      }
+
+      matchInFlightRef.current = true;
+      setMatchState('matching');
+      setMatchFeedback(null);
+
+      try {
+        const saved = await createJdMatch({
+          jdVersionId: latestVersion.jdVersionId,
+          profileVersionId,
+          targetId,
+          requirements: strictRequirements,
+          idempotencyKey,
+          accessToken,
+          baseUrl: apiBaseUrl,
+          fetchImpl,
+        });
+        setMatchResult(saved);
+        setMatchState('succeeded');
+        lastMatchIdempotencyRef.current = { signature: null, key: null };
+      } catch (err) {
+        const mapped = mapApiErrorToFeedback(err);
+        if (mapped.resetKey) {
+          lastMatchIdempotencyRef.current = { signature: null, key: null };
+        }
+        if (mapped.type === 'network') {
+          mapped.detail = jdt.matching.matchNetworkDetail;
+        }
+        setMatchFeedback(mapped);
+        setMatchState('error');
+      } finally {
+        matchInFlightRef.current = false;
+      }
+    },
+    [
+      accessToken,
+      activeUiLang,
+      apiBaseUrl,
+      demoProfile,
+      fetchImpl,
+      isDemoPreview,
+      jdt.feedback.authRequiredDetail,
+      jdt.feedback.authRequiredTitle,
+      jdt.matching.matchNetworkDetail,
+      latestVersion,
+      mapApiErrorToFeedback,
+      preferences.feedbackLang,
+      profileVersionId,
+      targetId,
     ]
   );
 
@@ -1752,12 +1994,31 @@ export default function JobDescriptionPage({
               </div>
             )}
 
-            {/* Ghi chú phạm vi T008 (không so khớp/chấm điểm — dành cho T009) */}
+            {/* Ghi chú phạm vi T008–T009 */}
             <p className="mt-4 border-t border-[#DCE3DF] pt-3 text-xs leading-relaxed text-[#526763]">
               {extractionResult ? rvt.reviewFooterNote : jdt.draftFooterNote}
             </p>
           </section>
         </div>
+
+        {/* T009: Khung đối chiếu năng lực theo bằng chứng (hiển thị ngay sau khi đã chốt phiên bản JD) */}
+        {((latestVersion && !latestVersion.draft) || matchResult) && (
+          <JdMatchPanel
+            latestVersion={latestVersion}
+            matchResult={matchResult}
+            matchState={matchState}
+            matchFeedback={matchFeedback}
+            isDemoPreview={isDemoPreview}
+            demoPreset={demoPreset}
+            onDemoPresetChange={handleDemoPresetChange}
+            onSimulateStaleSource={handleSimulateStaleSource}
+            onSimulateDeleteSource={handleSimulateDeleteSource}
+            onRunMatch={() => runJdMatch()}
+            onRetryMatch={(resetKey) => runJdMatch({ forceNewIdempotencyKey: resetKey })}
+            jdt={jdt}
+            uiLang={activeUiLang}
+          />
+        )}
       </main>
 
       {/* Toast thông báo lưu tùy chọn thành công */}

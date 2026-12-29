@@ -1,8 +1,14 @@
 package com.ijca.modules.opportunities.application;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
+import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.ijca.modules.career.api.CareerMatchEvidencePort;
 import com.ijca.modules.career.api.CareerTargetPersonalizationGate;
+import com.ijca.modules.career.api.CareerTargetSnapshot;
+import com.ijca.modules.career.api.ProfileFactItem;
+import com.ijca.modules.career.api.ProfileMatchSnapshot;
+import com.ijca.modules.career.api.ProfileProjectItem;
 import com.ijca.modules.identity.api.AccountIdentityView;
 import com.ijca.modules.identity.api.IdempotencyPort;
 import com.ijca.modules.identity.api.IdempotencyStoreCommand;
@@ -11,6 +17,8 @@ import com.ijca.modules.identity.api.StoredIdempotencyResponse;
 import com.ijca.modules.opportunities.api.ApproveJdRequirementsRequest;
 import com.ijca.modules.opportunities.api.ApproveJdRequirementsResponse;
 import com.ijca.modules.opportunities.api.ApprovedJdRequirementItem;
+import com.ijca.modules.opportunities.api.CreateJdMatchRequest;
+import com.ijca.modules.opportunities.api.CreateJdMatchResponse;
 import com.ijca.modules.opportunities.api.CreateJobDescriptionRequest;
 import com.ijca.modules.opportunities.api.CreateJobDescriptionResponse;
 import com.ijca.modules.opportunities.api.JdContentPermissionPort;
@@ -19,9 +27,21 @@ import com.ijca.modules.opportunities.api.JdRequirementDecisionView;
 import com.ijca.modules.opportunities.api.JdRequirementItem;
 import com.ijca.modules.opportunities.api.JobDescriptionUseCase;
 import com.ijca.modules.opportunities.api.JobStatusResponse;
+import com.ijca.modules.opportunities.api.MatchEvidenceView;
+import com.ijca.modules.opportunities.api.MatchResultItemView;
 import com.ijca.modules.opportunities.api.ReviewRequirementInput;
+import com.ijca.modules.opportunities.domain.JdEvidenceMatchingEngine;
+import com.ijca.modules.opportunities.domain.JdEvidenceMatchingEngine.CandidateEvidenceInput;
+import com.ijca.modules.opportunities.domain.JdEvidenceMatchingEngine.CertEvidenceInput;
+import com.ijca.modules.opportunities.domain.JdEvidenceMatchingEngine.EvaluatedRequirement;
+import com.ijca.modules.opportunities.domain.JdEvidenceMatchingEngine.EvaluationSummary;
+import com.ijca.modules.opportunities.domain.JdEvidenceMatchingEngine.EvidenceCitation;
+import com.ijca.modules.opportunities.domain.JdEvidenceMatchingEngine.FactEvidenceInput;
+import com.ijca.modules.opportunities.domain.JdEvidenceMatchingEngine.ProjectEvidenceInput;
+import com.ijca.modules.opportunities.domain.JdEvidenceMatchingEngine.WorkEvidenceInput;
 import com.ijca.modules.opportunities.domain.JdExtractionJob;
 import com.ijca.modules.opportunities.domain.JdJobState;
+import com.ijca.modules.opportunities.domain.JdMatchStatus;
 import com.ijca.modules.opportunities.domain.JdRequirement;
 import com.ijca.modules.opportunities.domain.JdRequirementCategory;
 import com.ijca.modules.opportunities.domain.JdRequirementDecision;
@@ -30,16 +50,22 @@ import com.ijca.modules.opportunities.domain.JdValidationRules;
 import com.ijca.modules.opportunities.domain.JdVersion;
 import com.ijca.modules.opportunities.domain.LocalSimulatedJdExtractor;
 import com.ijca.modules.opportunities.domain.LocalSimulatedJdExtractor.ExtractedRequirement;
+import com.ijca.modules.opportunities.domain.MatchResult;
+import com.ijca.modules.opportunities.domain.MatchResultItem;
 import com.ijca.modules.opportunities.infrastructure.JdExtractionJobRepository;
 import com.ijca.modules.opportunities.infrastructure.JdRequirementDecisionRepository;
 import com.ijca.modules.opportunities.infrastructure.JdRequirementRepository;
 import com.ijca.modules.opportunities.infrastructure.JdVersionRepository;
+import com.ijca.modules.opportunities.infrastructure.MatchResultItemRepository;
+import com.ijca.modules.opportunities.infrastructure.MatchResultRepository;
 import com.ijca.shared.api.ApiException;
 import com.ijca.shared.api.IdempotencyHeaderSupport;
+import java.math.BigDecimal;
 import java.time.Instant;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.HashSet;
+import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
@@ -69,32 +95,41 @@ public class JobDescriptionService implements JobDescriptionUseCase {
     private final IdentityAccountQuery identityAccountQuery;
     private final IdempotencyPort idempotencyPort;
     private final CareerTargetPersonalizationGate careerTargetPersonalizationGate;
+    private final CareerMatchEvidencePort careerMatchEvidencePort;
     private final JdContentPermissionPort jdContentPermissionPort;
     private final JdVersionRepository jdVersionRepository;
     private final JdRequirementRepository jdRequirementRepository;
     private final JdRequirementDecisionRepository jdRequirementDecisionRepository;
     private final JdExtractionJobRepository jdExtractionJobRepository;
+    private final MatchResultRepository matchResultRepository;
+    private final MatchResultItemRepository matchResultItemRepository;
     private final ObjectMapper objectMapper;
 
     public JobDescriptionService(
             IdentityAccountQuery identityAccountQuery,
             IdempotencyPort idempotencyPort,
             CareerTargetPersonalizationGate careerTargetPersonalizationGate,
+            CareerMatchEvidencePort careerMatchEvidencePort,
             JdContentPermissionPort jdContentPermissionPort,
             JdVersionRepository jdVersionRepository,
             JdRequirementRepository jdRequirementRepository,
             JdRequirementDecisionRepository jdRequirementDecisionRepository,
             JdExtractionJobRepository jdExtractionJobRepository,
+            MatchResultRepository matchResultRepository,
+            MatchResultItemRepository matchResultItemRepository,
             ObjectMapper objectMapper
     ) {
         this.identityAccountQuery = identityAccountQuery;
         this.idempotencyPort = idempotencyPort;
         this.careerTargetPersonalizationGate = careerTargetPersonalizationGate;
+        this.careerMatchEvidencePort = careerMatchEvidencePort;
         this.jdContentPermissionPort = jdContentPermissionPort;
         this.jdVersionRepository = jdVersionRepository;
         this.jdRequirementRepository = jdRequirementRepository;
         this.jdRequirementDecisionRepository = jdRequirementDecisionRepository;
         this.jdExtractionJobRepository = jdExtractionJobRepository;
+        this.matchResultRepository = matchResultRepository;
+        this.matchResultItemRepository = matchResultItemRepository;
         this.objectMapper = objectMapper;
     }
 
@@ -642,6 +677,714 @@ public class JobDescriptionService implements JobDescriptionUseCase {
         return responseBody;
     }
 
+    @Override
+    @Transactional
+    public CreateJdMatchResponse createJdMatch(
+            UUID ownerId,
+            UUID jdVersionId,
+            CreateJdMatchRequest request,
+            String idempotencyKey
+    ) {
+        // 1. Kiểm tra xác thực, khóa chống trùng và quyền nội dung TRƯỚC khi phát lại Idempotency-Key
+        requireVerifiedActiveAccount(ownerId);
+        String normalizedKey = IdempotencyHeaderSupport.requireValidKey(idempotencyKey);
+        requireActiveJdContentPermission(ownerId);
+
+        if (jdVersionId == null) {
+            throw new ApiException(
+                    HttpStatus.NOT_FOUND,
+                    "RESOURCE_NOT_FOUND",
+                    "jd.not_found",
+                    List.of("id"),
+                    false
+            );
+        }
+
+        // 2. Kiểm tra schema API-026 chặt chẽ (profileVersionId, targetId, requirements 0–100, additionalProperties: false)
+        ValidatedMatchRequest validated = validateMatchRequest(request);
+
+        // 3. Kiểm tra chủ sở hữu của TẤT CẢ 3 ID nguồn TRƯỚC khi xử lý và phát lại (BR-004: khác chủ/không tồn tại -> 404)
+        JdVersion jdVersion = jdVersionRepository.findByIdAndUserId(jdVersionId, ownerId)
+                .orElseThrow(() -> new ApiException(
+                        HttpStatus.NOT_FOUND,
+                        "RESOURCE_NOT_FOUND",
+                        "jd.not_found",
+                        List.of("id"),
+                        false
+                ));
+
+        ProfileMatchSnapshot profileSnapshot = careerMatchEvidencePort
+                .findProfileVersionForOwner(ownerId, validated.profileVersionId())
+                .orElseThrow(() -> new ApiException(
+                        HttpStatus.NOT_FOUND,
+                        "RESOURCE_NOT_FOUND",
+                        "profile.version.not_found",
+                        List.of("profileVersionId"),
+                        false
+                ));
+
+        CareerTargetSnapshot targetSnapshot = careerMatchEvidencePort
+                .findTargetForOwner(ownerId, validated.targetId())
+                .orElseThrow(() -> new ApiException(
+                        HttpStatus.NOT_FOUND,
+                        "RESOURCE_NOT_FOUND",
+                        "career.target.not_found",
+                        List.of("targetId"),
+                        false
+                ));
+
+        // 4. Chỉ cho đối chiếu trên phiên bản JD ĐÃ DUYỆT (loại bản nháp)
+        if (jdVersion.getApprovedAt() == null) {
+            throw new ApiException(
+                    HttpStatus.UNPROCESSABLE_ENTITY,
+                    "JD_VERSION_NOT_APPROVED",
+                    "jd.match.draft_not_allowed",
+                    List.of("id"),
+                    false
+            );
+        }
+
+        // 5. Đối chiếu chặt chẽ payload yêu cầu phía máy chủ với bộ yêu cầu đã duyệt của đúng jdVersionId
+        //    Chặn thêm, bớt, trùng, đổi nhóm hoặc tráo dòng để nâng điểm; thiếu id chỉ ghép khi xác định duy nhất.
+        List<JdRequirement> approvedRequirements = jdRequirementRepository
+                .findAllByUserIdAndJdVersionIdOrderBySeqAsc(ownerId, jdVersion.getId());
+        List<JdRequirement> reconciledRequirements = reconcileSubmittedRequirementsAgainstApproved(
+                ownerId,
+                jdVersion.getId(),
+                approvedRequirements,
+                validated.items()
+        );
+
+        // 6. Khóa bi quan hàng gốc JD để tuần tự hóa yêu cầu lưu đồng thời cùng khóa hoặc cùng JD
+        jdVersionRepository.findByIdAndUserIdForUpdate(jdVersion.getRootId(), ownerId)
+                .orElseThrow(() -> new ApiException(
+                        HttpStatus.NOT_FOUND,
+                        "RESOURCE_NOT_FOUND",
+                        "jd.not_found",
+                        List.of("id"),
+                        false
+                ));
+
+        Instant now = Instant.now();
+        String operation = "POST /api/v1/job-descriptions/" + jdVersionId + "/matches";
+        String requestHash = buildMatchRequestHash(validated);
+
+        // 7. Phát lại Idempotency-Key trong 24 giờ (trả cùng matchId) hoặc 409 IDEMPOTENCY_CONFLICT nếu khác nội dung
+        Optional<StoredIdempotencyResponse> replayOpt = idempotencyPort.findReplayOrRejectConflict(
+                ownerId,
+                operation,
+                normalizedKey,
+                requestHash,
+                now
+        );
+        if (replayOpt.isPresent()) {
+            return deserializeJson(replayOpt.get().responseBodyJson(), CreateJdMatchResponse.class);
+        }
+
+        // 8. Chạy bộ máy đối chiếu theo bằng chứng (ánh xạ career.api -> record thuần domain tại tầng application)
+        CandidateEvidenceInput candidateEvidence = toCandidateEvidenceInput(profileSnapshot, targetSnapshot);
+        EvaluationSummary summary = JdEvidenceMatchingEngine.evaluate(
+                reconciledRequirements,
+                candidateEvidence,
+                jdVersion.getFeedbackLang()
+        );
+
+        UUID matchId = UUID.randomUUID();
+        MatchResult matchEntity = new MatchResult(
+                matchId,
+                ownerId,
+                jdVersion.getId(),
+                jdVersion.getRootId(),
+                profileSnapshot.id(),
+                targetSnapshot.id(),
+                summary.ruleVersion(),
+                summary.numerator(),
+                summary.denominator(),
+                summary.score(),
+                now
+        );
+        matchResultRepository.saveAndFlush(matchEntity);
+
+        List<MatchResultItem> itemEntities = new ArrayList<>(summary.items().size());
+        int seqCounter = 1;
+        for (EvaluatedRequirement eval : summary.items()) {
+            itemEntities.add(new MatchResultItem(
+                    UUID.randomUUID(),
+                    ownerId,
+                    matchId,
+                    eval.jdRequirementId(),
+                    seqCounter++,
+                    eval.category(),
+                    eval.weight(),
+                    eval.criterion(),
+                    eval.quote(),
+                    eval.status(),
+                    eval.fulfillment(),
+                    eval.priorityRank(),
+                    eval.reason(),
+                    eval.matchedPart(),
+                    eval.missingPart(),
+                    eval.verificationQuestion(),
+                    eval.preparationAction(),
+                    serializeJson(eval.evidences()),
+                    now
+            ));
+        }
+        if (!itemEntities.isEmpty()) {
+            matchResultItemRepository.saveAllAndFlush(itemEntities);
+        }
+
+        // 9. Kiểm tra trạng thái nguồn mới nhất (BR-033: nếu nguồn đã có phiên bản mới hơn -> báo cũ & yêu cầu chạy lại)
+        int latestJdRev = jdVersionRepository.findMaxRevByRootIdAndUserId(jdVersion.getRootId(), ownerId);
+        List<String> staleReasons = computeStaleReasons(jdVersion, latestJdRev, profileSnapshot, targetSnapshot);
+        boolean stale = !staleReasons.isEmpty();
+
+        CreateJdMatchResponse responseBody = buildMatchResponse(
+                matchEntity,
+                jdVersion.getRev(),
+                profileSnapshot.rev(),
+                targetSnapshot.rev(),
+                itemEntities,
+                stale,
+                false,
+                false,
+                staleReasons,
+                null,
+                jdVersion.getFeedbackLang()
+        );
+
+        idempotencyPort.storeRecord(new IdempotencyStoreCommand(
+                ownerId,
+                operation,
+                normalizedKey,
+                requestHash,
+                HttpStatus.CREATED.value(),
+                null,
+                serializeJson(responseBody),
+                now
+        ));
+
+        return responseBody;
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public CreateJdMatchResponse getMatchResultView(UUID ownerId, UUID matchId) {
+        requireVerifiedActiveAccount(ownerId);
+        if (matchId == null) {
+            throw new ApiException(
+                    HttpStatus.NOT_FOUND,
+                    "RESOURCE_NOT_FOUND",
+                    "jd.match.not_found",
+                    List.of("matchId"),
+                    false
+            );
+        }
+
+        MatchResult match = matchResultRepository.findByIdAndUserId(matchId, ownerId)
+                .orElseThrow(() -> new ApiException(
+                        HttpStatus.NOT_FOUND,
+                        "RESOURCE_NOT_FOUND",
+                        "jd.match.not_found",
+                        List.of("matchId"),
+                        false
+                ));
+
+        Optional<JdVersion> jdOpt = jdVersionRepository.findByIdAndUserId(match.getJdVersionId(), ownerId);
+        Optional<ProfileMatchSnapshot> profileOpt = careerMatchEvidencePort
+                .findProfileVersionForOwner(ownerId, match.getProfileVersionId());
+        Optional<CareerTargetSnapshot> targetOpt = careerMatchEvidencePort
+                .findTargetForOwner(ownerId, match.getTargetId());
+
+        if (jdOpt.isEmpty() || profileOpt.isEmpty() || targetOpt.isEmpty()) {
+            // BR-033: Nguồn chính đã bị xóa -> ẩn toàn bộ nội dung phụ thuộc
+            return new CreateJdMatchResponse(
+                    match.getId(),
+                    match.getJdVersionId(),
+                    match.getJdRootId(),
+                    jdOpt.map(JdVersion::getRev).orElse(0),
+                    match.getProfileVersionId(),
+                    profileOpt.map(ProfileMatchSnapshot::rev).orElse(0),
+                    match.getTargetId(),
+                    targetOpt.map(CareerTargetSnapshot::rev).orElse(0),
+                    match.getRuleVersion(),
+                    BigDecimal.ZERO,
+                    BigDecimal.ZERO,
+                    null,
+                    true,
+                    "jd.match.source_deleted_hidden",
+                    true,
+                    true,
+                    true,
+                    true,
+                    List.of("SOURCE_DELETED"),
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    List.of(),
+                    match.getCreatedAt()
+            );
+        }
+
+        JdVersion jdVersion = jdOpt.get();
+        ProfileMatchSnapshot profileSnapshot = profileOpt.get();
+        CareerTargetSnapshot targetSnapshot = targetOpt.get();
+
+        int latestJdRev = jdVersionRepository.findMaxRevByRootIdAndUserId(jdVersion.getRootId(), ownerId);
+        List<String> staleReasons = new ArrayList<>(computeStaleReasons(
+                jdVersion,
+                latestJdRev,
+                profileSnapshot,
+                targetSnapshot
+        ));
+
+        Set<UUID> existingProfileEvidenceIds = new HashSet<>();
+        for (ProfileProjectItem p : profileSnapshot.projects()) {
+            existingProfileEvidenceIds.add(p.id());
+        }
+        for (ProfileFactItem f : profileSnapshot.facts()) {
+            existingProfileEvidenceIds.add(f.id());
+        }
+
+        List<MatchResultItem> storedItems = matchResultItemRepository
+                .findAllByUserIdAndMatchResultIdOrderByPriorityRankAscSeqAsc(ownerId, match.getId());
+
+        return buildMatchResponse(
+                match,
+                jdVersion.getRev(),
+                profileSnapshot.rev(),
+                targetSnapshot.rev(),
+                storedItems,
+                !staleReasons.isEmpty(),
+                false,
+                false,
+                staleReasons,
+                existingProfileEvidenceIds,
+                jdVersion.getFeedbackLang()
+        );
+    }
+
+    private ValidatedMatchRequest validateMatchRequest(CreateJdMatchRequest request) {
+        if (request == null) {
+            throw new ApiException(
+                    HttpStatus.UNPROCESSABLE_ENTITY,
+                    "VALIDATION_FAILED",
+                    "jd.match.validation.failed",
+                    List.of("profileVersionId", "targetId", "requirements"),
+                    false
+            );
+        }
+
+        if (!request.unknownFields().isEmpty()) {
+            throw new ApiException(
+                    HttpStatus.UNPROCESSABLE_ENTITY,
+                    "VALIDATION_FAILED",
+                    "jd.unknown_fields_not_allowed",
+                    List.copyOf(request.unknownFields().keySet()),
+                    false
+            );
+        }
+
+        List<String> missingFields = new ArrayList<>();
+        if (request.profileVersionId() == null) {
+            missingFields.add("profileVersionId");
+        }
+        if (request.targetId() == null) {
+            missingFields.add("targetId");
+        }
+        if (request.requirements() == null || request.requirements().size() > MAX_APPROVED_REQUIREMENTS) {
+            missingFields.add("requirements");
+        }
+        if (!missingFields.isEmpty()) {
+            throw new ApiException(
+                    HttpStatus.UNPROCESSABLE_ENTITY,
+                    "VALIDATION_FAILED",
+                    "jd.match.validation.failed",
+                    missingFields,
+                    false
+            );
+        }
+
+        // Tái sử dụng đúng quy tắc schema Requirement chặt chẽ của AUX-013 (additionalProperties: false, không trùng ID)
+        List<ValidatedReviewItem> validatedItems = validateApproveRequest(
+                new ApproveJdRequirementsRequest(request.requirements())
+        );
+
+        return new ValidatedMatchRequest(
+                request.profileVersionId(),
+                request.targetId(),
+                validatedItems
+        );
+    }
+
+    private List<JdRequirement> reconcileSubmittedRequirementsAgainstApproved(
+            UUID ownerId,
+            UUID jdVersionId,
+            List<JdRequirement> approvedRequirements,
+            List<ValidatedReviewItem> submittedItems
+    ) {
+        if (submittedItems.size() != approvedRequirements.size()) {
+            throw new ApiException(
+                    HttpStatus.UNPROCESSABLE_ENTITY,
+                    "MATCH_REQUIREMENTS_MISMATCH",
+                    "jd.match.requirements_mismatch",
+                    List.of("requirements"),
+                    false
+            );
+        }
+
+        Map<UUID, JdRequirement> approvedById = new HashMap<>();
+        for (JdRequirement req : approvedRequirements) {
+            approvedById.put(req.getId(), req);
+        }
+
+        Set<UUID> claimedIds = new LinkedHashSet<>();
+        List<JdRequirement> orderedMatched = new ArrayList<>(submittedItems.size());
+
+        // Bước 1: Ghép các dòng có id trước để loại trừ không bị ghép nhầm với dòng thiếu id
+        List<Integer> noIdIndices = new ArrayList<>();
+        Map<Integer, JdRequirement> resolvedByIndex = new HashMap<>();
+
+        for (int i = 0; i < submittedItems.size(); i++) {
+            ValidatedReviewItem sub = submittedItems.get(i);
+            if (sub.sourceId() == null) {
+                noIdIndices.add(i);
+                continue;
+            }
+            JdRequirement approved = approvedById.get(sub.sourceId());
+            if (approved == null) {
+                if (jdRequirementRepository.findByIdAndUserId(sub.sourceId(), ownerId).isPresent()) {
+                    // Thuộc cùng chủ nhưng ở phiên bản JD khác (ví dụ gửi nhầm sourceRequirementId bản cũ)
+                    throw new ApiException(
+                            HttpStatus.UNPROCESSABLE_ENTITY,
+                            "REQUIREMENT_VERSION_MISMATCH",
+                            "jd.requirement.version_mismatch",
+                            List.of("requirements[" + i + "].id"),
+                            false
+                    );
+                }
+                // Thuộc chủ khác hoặc không tồn tại -> 404 theo BR-004
+                throw new ApiException(
+                        HttpStatus.NOT_FOUND,
+                        "RESOURCE_NOT_FOUND",
+                        "jd.requirement.not_found",
+                        List.of("requirements[" + i + "].id"),
+                        false
+                );
+            }
+            if (!matchesApprovedExactly(approved, sub)) {
+                throw new ApiException(
+                        HttpStatus.UNPROCESSABLE_ENTITY,
+                        "MATCH_REQUIREMENTS_TAMPERED",
+                        "jd.match.requirements_tampered",
+                        List.of("requirements[" + i + "]"),
+                        false
+                );
+            }
+            if (!claimedIds.add(approved.getId())) {
+                throw new ApiException(
+                        HttpStatus.UNPROCESSABLE_ENTITY,
+                        "VALIDATION_FAILED",
+                        "jd.requirement.duplicate_id",
+                        List.of("requirements[" + i + "].id"),
+                        false
+                );
+            }
+            resolvedByIndex.put(i, approved);
+        }
+
+        // Bước 2: Với các dòng thiếu id, CHỈ ghép khi xác định DUY NHẤT trong phần còn lại
+        for (int idx : noIdIndices) {
+            ValidatedReviewItem sub = submittedItems.get(idx);
+            List<JdRequirement> candidates = new ArrayList<>();
+            for (JdRequirement approved : approvedRequirements) {
+                if (!claimedIds.contains(approved.getId()) && matchesApprovedExactly(approved, sub)) {
+                    candidates.add(approved);
+                }
+            }
+            if (candidates.isEmpty()) {
+                throw new ApiException(
+                        HttpStatus.UNPROCESSABLE_ENTITY,
+                        "MATCH_REQUIREMENTS_TAMPERED",
+                        "jd.match.requirements_tampered",
+                        List.of("requirements[" + idx + "]"),
+                        false
+                );
+            }
+            if (candidates.size() > 1) {
+                throw new ApiException(
+                        HttpStatus.UNPROCESSABLE_ENTITY,
+                        "MATCH_REQUIREMENT_AMBIGUOUS",
+                        "jd.match.requirement_ambiguous",
+                        List.of("requirements[" + idx + "]"),
+                        false
+                );
+            }
+            JdRequirement uniqueMatch = candidates.get(0);
+            claimedIds.add(uniqueMatch.getId());
+            resolvedByIndex.put(idx, uniqueMatch);
+        }
+
+        if (claimedIds.size() != approvedRequirements.size()) {
+            throw new ApiException(
+                    HttpStatus.UNPROCESSABLE_ENTITY,
+                    "MATCH_REQUIREMENTS_MISMATCH",
+                    "jd.match.requirements_mismatch",
+                    List.of("requirements"),
+                    false
+            );
+        }
+
+        // Giữ nguyên thứ tự seq đã duyệt để đánh giá ổn định, mỗi yêu cầu đúng 1 lần
+        for (JdRequirement approved : approvedRequirements) {
+            orderedMatched.add(approved);
+        }
+        return orderedMatched;
+    }
+
+    private static boolean matchesApprovedExactly(JdRequirement approved, ValidatedReviewItem submitted) {
+        String approvedQuote = approved.getQuote() != null ? approved.getQuote() : "";
+        String submittedQuote = submitted.quote() != null ? submitted.quote() : "";
+        return approved.getCategory() == submitted.category()
+                && approved.getCriterion().trim().equals(submitted.text().trim())
+                && approvedQuote.equals(submittedQuote);
+    }
+
+    private static List<String> computeStaleReasons(
+            JdVersion jdVersion,
+            int latestJdRev,
+            ProfileMatchSnapshot profileSnapshot,
+            CareerTargetSnapshot targetSnapshot
+    ) {
+        List<String> reasons = new ArrayList<>();
+        if (jdVersion.getRev() < latestJdRev) {
+            reasons.add("JD_VERSION_SUPERSEDED");
+        }
+        if (profileSnapshot.isSuperseded()) {
+            reasons.add("PROFILE_VERSION_SUPERSEDED");
+        }
+        if (targetSnapshot.isSuperseded()) {
+            reasons.add("TARGET_SUPERSEDED");
+        }
+        return reasons;
+    }
+
+    private CreateJdMatchResponse buildMatchResponse(
+            MatchResult match,
+            int jdRev,
+            int profileRev,
+            int targetRev,
+            List<MatchResultItem> entities,
+            boolean baseStale,
+            boolean baseSourceDeleted,
+            boolean baseHidden,
+            List<String> initialStaleReasons,
+            Set<UUID> existingProfileEvidenceIds,
+            String feedbackLang
+    ) {
+        boolean ja = "ja".equalsIgnoreCase(feedbackLang);
+        boolean sourceDeleted = baseSourceDeleted;
+        List<String> staleReasons = new ArrayList<>(initialStaleReasons);
+
+        int metCount = 0;
+        int partialCount = 0;
+        int needsVerificationCount = 0;
+        int missingEvidenceCount = 0;
+        int unclearCount = 0;
+
+        List<MatchResultItemView> itemViews = new ArrayList<>(entities.size());
+        for (MatchResultItem entity : entities) {
+            List<EvidenceCitation> storedCitations = deserializeCitations(entity.getEvidencesJson());
+            boolean itemHasDeletedEvidence = false;
+            List<MatchEvidenceView> visibleEvidences = new ArrayList<>();
+
+            for (EvidenceCitation c : storedCitations) {
+                if (existingProfileEvidenceIds != null
+                        && c.sourceId() != null
+                        && !existingProfileEvidenceIds.contains(c.sourceId())) {
+                    itemHasDeletedEvidence = true;
+                    sourceDeleted = true;
+                    continue;
+                }
+                visibleEvidences.add(new MatchEvidenceView(
+                        c.sourceId(),
+                        c.sourceType(),
+                        c.field(),
+                        c.label(),
+                        c.locator(),
+                        c.confirmed(),
+                        c.status()
+                ));
+            }
+
+            switch (entity.getMatchStatus()) {
+                case MET -> metCount++;
+                case PARTIAL -> partialCount++;
+                case NEEDS_VERIFICATION -> needsVerificationCount++;
+                case MISSING_EVIDENCE -> missingEvidenceCount++;
+                case UNCLEAR -> unclearCount++;
+            }
+
+            String effectiveReason = itemHasDeletedEvidence
+                    ? (ja
+                            ? "参照していたプロフィール根拠が削除されたため、この項目の依存内容を非表示にしました。再照合してください。"
+                            : "Dữ kiện bằng chứng nguồn đã bị xóa nên nội dung phụ thuộc của mục này đã được ẩn theo BR-033. Vui lòng đối chiếu lại.")
+                    : entity.getReason();
+
+            itemViews.add(new MatchResultItemView(
+                    entity.getId(),
+                    entity.getJdRequirementId(),
+                    entity.getSeq(),
+                    entity.getCategory().name(),
+                    entity.getWeight(),
+                    entity.getCriterion(),
+                    entity.getQuote(),
+                    entity.getMatchStatus().name(),
+                    entity.getFulfillment(),
+                    entity.getPriorityRank(),
+                    effectiveReason,
+                    itemHasDeletedEvidence ? null : entity.getMatchedPart(),
+                    entity.getMissingPart(),
+                    entity.getVerificationQuestion(),
+                    entity.getPreparationAction(),
+                    List.copyOf(visibleEvidences),
+                    itemHasDeletedEvidence
+            ));
+        }
+
+        if (sourceDeleted && !staleReasons.contains("EVIDENCE_SOURCE_DELETED")) {
+            staleReasons.add("EVIDENCE_SOURCE_DELETED");
+        }
+        boolean stale = baseStale || sourceDeleted;
+        boolean insufficientData = match.getScore() == null;
+        String insufficientReason = null;
+        if (insufficientData) {
+            if (entities.isEmpty()) {
+                insufficientReason = ja
+                        ? "承認済み要件が0件のため、カバレッジを算出できません（N/A）。"
+                        : "Chưa có yêu cầu nào được duyệt (0 mục) nên không thể tính tỷ lệ bao phủ (N/A).";
+            } else {
+                insufficientReason = ja
+                        ? "明確な必須・歓迎要件がなく要確認項目のみのため、0%ではなくN/Aを表示します。確認質問に回答後に再照合してください。"
+                        : "Không có yêu cầu bắt buộc hoặc ưu tiên rõ ràng (chỉ có mục chưa rõ) nên hiển thị N/A thay vì 0%. Hãy xác minh thêm rồi đối chiếu lại.";
+            }
+        }
+
+        return new CreateJdMatchResponse(
+                match.getId(),
+                match.getJdVersionId(),
+                match.getJdRootId(),
+                jdRev,
+                match.getProfileVersionId(),
+                profileRev,
+                match.getTargetId(),
+                targetRev,
+                match.getRuleVersion(),
+                match.getNumerator(),
+                match.getDenominator(),
+                match.getScore(),
+                insufficientData,
+                insufficientReason,
+                stale,
+                sourceDeleted,
+                baseHidden,
+                stale,
+                List.copyOf(staleReasons),
+                metCount,
+                partialCount,
+                needsVerificationCount,
+                missingEvidenceCount,
+                unclearCount,
+                List.copyOf(itemViews),
+                match.getCreatedAt()
+        );
+    }
+
+    private List<EvidenceCitation> deserializeCitations(String json) {
+        if (json == null || json.isBlank()) {
+            return List.of();
+        }
+        try {
+            return objectMapper.readValue(json, new TypeReference<List<EvidenceCitation>>() {
+            });
+        } catch (JsonProcessingException ex) {
+            return List.of();
+        }
+    }
+
+    private static CandidateEvidenceInput toCandidateEvidenceInput(
+            ProfileMatchSnapshot profile,
+            CareerTargetSnapshot target
+    ) {
+        List<ProjectEvidenceInput> projects = profile.projects().stream()
+                .map(p -> new ProjectEvidenceInput(
+                        p.id(),
+                        p.projectKey(),
+                        p.name(),
+                        p.projectCategory(),
+                        p.contribution(),
+                        p.result(),
+                        p.technologies(),
+                        p.confirmed(),
+                        p.locator()
+                ))
+                .toList();
+        List<WorkEvidenceInput> works = profile.workExperiences().stream()
+                .map(w -> new WorkEvidenceInput(
+                        w.id(),
+                        w.company(),
+                        w.role(),
+                        w.description(),
+                        w.confirmed(),
+                        w.locator()
+                ))
+                .toList();
+        List<CertEvidenceInput> certs = profile.certifications().stream()
+                .map(c -> new CertEvidenceInput(
+                        c.id(),
+                        c.name(),
+                        c.level(),
+                        c.status(),
+                        c.confirmed(),
+                        c.locator()
+                ))
+                .toList();
+        List<FactEvidenceInput> facts = profile.facts().stream()
+                .map(f -> new FactEvidenceInput(
+                        f.id(),
+                        f.field(),
+                        f.factKey(),
+                        f.value(),
+                        f.sourceType(),
+                        f.locator(),
+                        f.confirmed()
+                ))
+                .toList();
+        return new CandidateEvidenceInput(
+                target != null ? target.japaneseLevel() : null,
+                projects,
+                works,
+                certs,
+                facts
+        );
+    }
+
+    private static String buildMatchRequestHash(ValidatedMatchRequest req) {
+        List<String> parts = new ArrayList<>(req.items().size() * 4 + 3);
+        parts.add(req.profileVersionId().toString());
+        parts.add(req.targetId().toString());
+        parts.add(String.valueOf(req.items().size()));
+        for (ValidatedReviewItem item : req.items()) {
+            parts.add(item.sourceId() != null ? item.sourceId().toString() : "");
+            parts.add(item.category().name());
+            parts.add(item.text());
+            parts.add(item.quote());
+        }
+        return IdempotencyHeaderSupport.sha256Canonical(parts.toArray(String[]::new));
+    }
+
     private List<ValidatedReviewItem> validateApproveRequest(ApproveJdRequirementsRequest request) {
         if (request == null) {
             throw new ApiException(
@@ -923,6 +1666,13 @@ public class JobDescriptionService implements JobDescriptionUseCase {
             Integer startOffset,
             Integer endOffset,
             String skillCode
+    ) {
+    }
+
+    private record ValidatedMatchRequest(
+            UUID profileVersionId,
+            UUID targetId,
+            List<ValidatedReviewItem> items
     ) {
     }
 }

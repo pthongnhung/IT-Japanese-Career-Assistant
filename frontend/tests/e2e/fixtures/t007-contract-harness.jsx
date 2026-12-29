@@ -7,6 +7,8 @@ import '../../../src/index.css';
 function Harness() {
   const params = new URLSearchParams(window.location.search);
   const mode = params.get('mode') || 'auth';
+  const profileVersionId = params.get('profileVersionId') || null;
+  const targetId = params.get('targetId') || null;
   const [navEvents, setNavEvents] = useState([]);
 
   return (
@@ -14,6 +16,8 @@ function Harness() {
       <JobDescriptionPage
         isDemoPreview={mode === 'demo'}
         accessToken={mode === 'auth' ? 'mock-jwt-token-t007-only-for-playwright' : null}
+        profileVersionId={profileVersionId}
+        targetId={targetId}
         apiBaseUrl={window.location.origin}
         pollIntervalMs={40}
         onNavigateToTarget={() => setNavEvents((prev) => [...prev, 'NAV_TARGET'])}

@@ -493,7 +493,66 @@ const viBundle = {
         'Mất kết nối mạng khi lưu phiên bản mới. Toàn bộ lựa chọn duyệt từng dòng vẫn được giữ nguyên — bấm Thử lại để dùng cùng khóa chống gửi trùng.',
       retryApproveButton: 'Thử chốt lại',
       reviewFooterNote:
-        'Phiên bản đã duyệt lưu riêng bất biến (không ghi đè bản nháp gốc). Bước so khớp hồ sơ và chấm điểm thuộc T009.',
+        'Phiên bản đã duyệt lưu riêng bất biến (không ghi đè bản nháp gốc). Sau khi chốt, bạn có thể chạy đối chiếu theo bằng chứng ở khung bên dưới.',
+    },
+    matching: {
+      sectionTitle: 'Đối chiếu năng lực với yêu cầu JD',
+      metaPill: (jdRev, profileRev, ruleVersion) =>
+        `JD v${jdRev} · Hồ sơ v${profileRev} · Quy tắc ${ruleVersion}`,
+      runMatchButton: 'Đối chiếu với hồ sơ',
+      rerunMatchButton: 'Đối chiếu lại',
+      runningButton: 'Đang đối chiếu…',
+      readyPrompt:
+        'Phiên bản JD đã được duyệt. Bấm “Đối chiếu với hồ sơ” để ghép từng yêu cầu với bằng chứng đã xác nhận (không suy diễn kỹ năng hay kinh nghiệm).',
+      demoProfileLabel: 'Hồ sơ giả xem thử (DEV)',
+      demoPresetTc051: 'Hồ sơ mẫu TC-051 (Java đủ · SQL chỉ SELECT · N3 chờ kết quả)',
+      demoPresetEmpty: 'Hồ sơ trống (chưa có bằng chứng)',
+      demoSimulateStaleButton: 'Giả lập nguồn đổi (Hồ sơ v2)',
+      demoSimulateDeleteButton: 'Giả lập xóa bằng chứng nguồn',
+      coverageLabel: 'Mức độ bao phủ theo bằng chứng',
+      fractionLabel: (num, den) => `Tử/Mẫu: ${num} / ${den}`,
+      weightFormula: 'Trọng số: Bắt buộc ×2 · Ưu tiên ×1 · Chưa rõ loại khỏi mẫu số',
+      disclaimer:
+        'Chỉ đo mức bao phủ bằng chứng hiện có — không phải xác suất trúng tuyển.',
+      naHint:
+        'Khi chỉ có mục Chưa rõ hoặc 0 mục áp dụng: hiển thị N/A kèm câu hỏi xác minh (không hiển thị 0%).',
+      naCardTitle: 'Chưa đủ dữ liệu rõ ràng để tính tỷ lệ (N/A)',
+      counts: {
+        met: (n) => `${n} Đủ`,
+        partial: (n) => `${n} Một phần`,
+        needsVerification: (n) => `${n} Chờ xác minh`,
+        missingEvidence: (n) => `${n} Thiếu bằng chứng`,
+        unclear: (n) => `${n} Chưa rõ`,
+      },
+      statusLabel: {
+        MET: 'Đủ (1,0)',
+        PARTIAL: 'Một phần (0,5)',
+        NEEDS_VERIFICATION: 'Chờ xác minh (0)',
+        MISSING_EVIDENCE: 'Thiếu bằng chứng (0)',
+        UNCLEAR: 'Chưa rõ · Không tính mẫu số',
+      },
+      weightText: (w) => `Trọng số ${w}`,
+      priorityColumnTitle: 'Ưu tiên chuẩn bị & Mục bắt buộc còn thiếu',
+      priorityEmptyText:
+        'Không có mục bắt buộc thiếu bằng chứng hoặc mục cần xác minh ngay.',
+      breakdownColumnTitle: 'Phân rã chi tiết từng yêu cầu',
+      breakdownEmptyText: 'Phiên bản JD đã duyệt hiện có 0 yêu cầu.',
+      matchedPartLabel: 'Có căn cứ:',
+      missingPartLabel: 'Còn thiếu:',
+      evidenceHeading: 'Bằng chứng hồ sơ:',
+      questionHeading: 'Câu hỏi xác minh:',
+      actionHeading: 'Việc cần chuẩn bị:',
+      hiddenSourceBadge: 'Đã ẩn bằng chứng phụ thuộc do nguồn bị xóa (BR-033)',
+      staleBannerTitle: 'Kết quả đối chiếu đã cũ (nguồn dữ liệu thay đổi)',
+      staleBannerDetail:
+        'Phiên bản JD, hồ sơ, mục tiêu hoặc bằng chứng nguồn đã thay đổi sau lần đối chiếu này. Hãy chạy đối chiếu lại trước khi áp dụng cho bước tiếp theo.',
+      staleDeletedDetail:
+        'Một dữ kiện nguồn được tham chiếu đã bị xóa nên nội dung phụ thuộc đã được ẩn theo BR-033. Hãy chạy đối chiếu lại.',
+      matchNetworkDetail:
+        'Mất kết nối mạng khi đối chiếu. Toàn bộ dữ liệu JD đã duyệt vẫn được giữ nguyên — bấm Thử đối chiếu lại để dùng cùng khóa chống gửi trùng.',
+      retryMatchButton: 'Thử đối chiếu lại',
+      demoMatchNote:
+        'Chế độ xem thử DEV: đối chiếu tính động hoàn toàn trong bộ nhớ, không gửi dữ liệu ra mạng và không ghi vào trình duyệt.',
     },
   },
 };

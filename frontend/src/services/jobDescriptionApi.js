@@ -103,6 +103,21 @@ export function buildApproveRequirementsSignature({ jdVersionId, requirements })
   return JSON.stringify({ jdVersionId: jdVersionId || '', requirements: normalized });
 }
 
+export function buildJdMatchSignature({ jdVersionId, profileVersionId, targetId, requirements }) {
+  const normalized = (Array.isArray(requirements) ? requirements : []).map((item) => ({
+    id: item.id || null,
+    category: item.category,
+    text: typeof item.text === 'string' ? item.text.trim() : '',
+    quote: item.quote ?? '',
+  }));
+  return JSON.stringify({
+    jdVersionId: jdVersionId || '',
+    profileVersionId: profileVersionId || '',
+    targetId: targetId || '',
+    requirements: normalized,
+  });
+}
+
 async function parseProblemResponse(response) {
   try {
     const body = await response.json();
@@ -456,6 +471,114 @@ export async function approveJobDescriptionRequirements({
   return {
     ...data,
     etag: response.headers.get('ETag') || `"v${data.rev}"`,
+    idempotencyKey: trimmedKey,
+  };
+}
+
+/**
+ * API-026: POST /api/v1/job-descriptions/{id}/matches -> 201 Created { matchId, ... }.
+ * Body chỉ có đúng 3 trường: profileVersionId, targetId, requirements (0–100 mục, schema Requirement).
+ * Luôn gửi id dòng bản mới đã duyệt khi có; tuyệt đối không gửi sourceRequirementId hay DTO thừa của T008.
+ */
+export async function createJdMatch({
+  jdVersionId,
+  profileVersionId,
+  targetId,
+  requirements = [],
+  idempotencyKey = generateJdIdempotencyKey(),
+  accessToken,
+  baseUrl = API_BASE_URL,
+  fetchImpl = globalThis.fetch,
+} = {}) {
+  if (!accessToken) {
+    throw new JobDescriptionApiError({
+      status: 401,
+      code: 'UNAUTHORIZED',
+      messageKey: 'auth.required',
+      retryable: false,
+    });
+  }
+
+  const trimmedKey = typeof idempotencyKey === 'string' ? idempotencyKey.trim() : '';
+  if (trimmedKey.length < 16 || trimmedKey.length > 128) {
+    throw new JobDescriptionApiError({
+      status: 400,
+      code: 'INVALID_IDEMPOTENCY_KEY',
+      messageKey: 'idempotency.key.invalid_length',
+      fields: ['Idempotency-Key'],
+      retryable: false,
+    });
+  }
+
+  // Bảo đảm schema API-026 strict: chỉ id (nếu có), category, text, quote (KHÔNG sourceRequirementId / DTO thừa)
+  const sanitizedRequirements = (Array.isArray(requirements) ? requirements : []).map((item) => {
+    const clean = {
+      category: item.category,
+      text: typeof item.text === 'string' ? item.text.trim() : '',
+      quote: typeof item.quote === 'string' ? item.quote : '',
+    };
+    if (typeof item.id === 'string' && item.id.trim().length > 0) {
+      clean.id = item.id.trim();
+    }
+    return clean;
+  });
+
+  let response;
+  try {
+    response = await fetchImpl(
+      `${baseUrl.replace(/\/+$/, '')}/api/v1/job-descriptions/${encodeURIComponent(jdVersionId)}/matches`,
+      {
+        method: 'POST',
+        headers: {
+          Accept: 'application/json',
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${accessToken}`,
+          'Idempotency-Key': trimmedKey,
+        },
+        body: JSON.stringify({
+          profileVersionId,
+          targetId,
+          requirements: sanitizedRequirements,
+        }),
+      }
+    );
+  } catch {
+    throw new JobDescriptionApiError({
+      status: 0,
+      code: 'NETWORK_ERROR',
+      messageKey: 'jd.network.error',
+      retryable: true,
+    });
+  }
+
+  if (!response.ok) {
+    throw await parseProblemResponse(response);
+  }
+
+  let data;
+  try {
+    data = await response.json();
+  } catch {
+    throw new JobDescriptionApiError({
+      status: 502,
+      code: 'INVALID_RESPONSE',
+      messageKey: 'jd.response.invalid',
+      retryable: true,
+    });
+  }
+
+  const validMatchId = typeof data?.matchId === 'string' && data.matchId.trim().length > 0;
+  if (response.status !== 201 || !validMatchId) {
+    throw new JobDescriptionApiError({
+      status: response.status,
+      code: 'INVALID_RESPONSE',
+      messageKey: 'jd.response.invalid',
+      retryable: true,
+    });
+  }
+
+  return {
+    ...data,
     idempotencyKey: trimmedKey,
   };
 }

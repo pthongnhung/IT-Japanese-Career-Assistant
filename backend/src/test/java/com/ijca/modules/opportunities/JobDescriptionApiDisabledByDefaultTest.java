@@ -54,5 +54,17 @@ class JobDescriptionApiDisabledByDefaultTest extends PostgresContainerSupport {
                                 }
                                 """))
                 .andExpect(status().isNotFound());
+
+        mockMvc.perform(post("/api/v1/job-descriptions/" + UUID.randomUUID() + "/matches")
+                        .header("Idempotency-Key", "t009-disabled-default-03")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("""
+                                {
+                                  "profileVersionId": "00000000-0000-4000-8000-000000000001",
+                                  "targetId": "00000000-0000-4000-8000-000000000002",
+                                  "requirements": []
+                                }
+                                """))
+                .andExpect(status().isNotFound());
     }
 }

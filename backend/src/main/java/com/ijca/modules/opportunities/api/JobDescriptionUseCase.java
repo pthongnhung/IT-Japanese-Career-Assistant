@@ -3,7 +3,7 @@ package com.ijca.modules.opportunities.api;
 import java.util.UUID;
 
 /**
- * Cổng ứng dụng công khai cho module opportunities (T007 API-025/API-015 & T008 AUX-013).
+ * Cổng ứng dụng công khai cho module opportunities (T007 API-025/API-015, T008 AUX-013 & T009 API-026).
  */
 public interface JobDescriptionUseCase {
 
@@ -22,4 +22,13 @@ public interface JobDescriptionUseCase {
             String idempotencyKey,
             String ifMatch
     );
+
+    CreateJdMatchResponse createJdMatch(
+            UUID ownerId,
+            UUID jdVersionId,
+            CreateJdMatchRequest request,
+            String idempotencyKey
+    );
+
+    CreateJdMatchResponse getMatchResultView(UUID ownerId, UUID matchId);
 }

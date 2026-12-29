@@ -490,7 +490,66 @@ const jaBundle = {
         '通信エラーが発生しました。各行の確認状態は保持されています。再試行を押すと同一の重複防止キーで再送信します。',
       retryApproveButton: '承認を再試行',
       reviewFooterNote:
-        '承認版は不変の新バージョンとして保存されます（下書き原本は上書きされません）。プロフィール照合・スコア計算はT009で対応します。',
+        '承認版は不変の新バージョンとして保存されます（下書き原本は上書きされません）。承認後、下のパネルで根拠ベースの照合を実行できます。',
+    },
+    matching: {
+      sectionTitle: '要件照合結果',
+      metaPill: (jdRev, profileRev, ruleVersion) =>
+        `JD v${jdRev} ・ プロフィール v${profileRev} ・ ${ruleVersion}`,
+      runMatchButton: 'プロフィールと照合',
+      rerunMatchButton: 'プロフィールと再照合',
+      runningButton: '照合を実行中…',
+      readyPrompt:
+        'JDが承認されました。「プロフィールと照合」を押すと、確認済み根拠のみを用いて要件ごとの充足状況を確認できます（推測は行いません）。',
+      demoProfileLabel: '開発用デモプロフィール',
+      demoPresetTc051: 'TC-051サンプル（Java充足・SQLはSELECTのみ・N3結果待ち）',
+      demoPresetEmpty: '空のプロフィール（根拠なし）',
+      demoSimulateStaleButton: 'ソース更新を模擬（プロフィール v2）',
+      demoSimulateDeleteButton: '根拠データ削除を模擬',
+      coverageLabel: '根拠カバレッジ',
+      fractionLabel: (num, den) => `分子/分母: ${num} / ${den}`,
+      weightFormula: '重み: 必須×2 ・ 歓迎×1 ・ 不明は分子・分母から除外',
+      disclaimer:
+        '根拠に基づくカバレッジであり、内定確率ではありません。',
+      naHint:
+        '明確な必須・歓迎要件がない場合は0%ではなくN/Aと確認質問を表示します。',
+      naCardTitle: '算出対象なし（要確認項目のみ・N/A）',
+      counts: {
+        met: (n) => `充足 ${n}`,
+        partial: (n) => `部分一致 ${n}`,
+        needsVerification: (n) => `要確認データ ${n}`,
+        missingEvidence: (n) => `根拠不足 ${n}`,
+        unclear: (n) => `不明 ${n}`,
+      },
+      statusLabel: {
+        MET: '充足 (1.0)',
+        PARTIAL: '部分一致 (0.5)',
+        NEEDS_VERIFICATION: '要確認データ (0)',
+        MISSING_EVIDENCE: '根拠不足 (0)',
+        UNCLEAR: '不明・対象外',
+      },
+      weightText: (w) => `重み ${w}`,
+      priorityColumnTitle: '優先準備・不足している必須要件',
+      priorityEmptyText:
+        '不足している必須要件や要確認データはありません。',
+      breakdownColumnTitle: '要件ごとの詳細内訳',
+      breakdownEmptyText: '承認済み要件が0件です。',
+      matchedPartLabel: '根拠あり:',
+      missingPartLabel: '不足:',
+      evidenceHeading: '参照根拠:',
+      questionHeading: '確認質問:',
+      actionHeading: '準備アクション:',
+      hiddenSourceBadge: '根拠データ削除により依存内容を非表示にしました（BR-033）',
+      staleBannerTitle: '照合結果が最新ではありません（元データが変更されました）',
+      staleBannerDetail:
+        '照合後にJD・プロフィール・目標または根拠データが変更されました。次のステップへ適用する前に再照合してください。',
+      staleDeletedDetail:
+        '参照していた根拠データが削除されたため、依存する表示をBR-033に従い非表示にしました。再照合してください。',
+      matchNetworkDetail:
+        '照合中に通信エラーが発生しました。承認済みJDは保持されています。再試行を押すと同一の重複防止キーで再送信します。',
+      retryMatchButton: '照合を再試行',
+      demoMatchNote:
+        '開発用プレビュー：照合はメモリ内で動的に計算され、外部通信やブラウザ保存は行いません。',
     },
   },
 };

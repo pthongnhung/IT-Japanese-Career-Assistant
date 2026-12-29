@@ -217,6 +217,71 @@ public class JobDescriptionController {
                 .body(response);
     }
 
+    @PostMapping(
+            path = "/job-descriptions/{id}/matches",
+            consumes = MediaType.APPLICATION_JSON_VALUE,
+            produces = MediaType.APPLICATION_JSON_VALUE
+    )
+    @Tag(name = "JD", description = "Phân tích và duyệt yêu cầu tin tuyển dụng (FR-JD-001, FR-JD-002)")
+    @Operation(
+            operationId = "api_026",
+            summary = "Đối chiếu năng lực với yêu cầu",
+            description = "Tài khoản đã xác minh, đủ quyền nội dung (BR-006/BR-018) và sở hữu mọi ID (BR-004). Đối chiếu bộ yêu cầu JD đã duyệt với đúng phiên bản hồ sơ và mục tiêu bằng quy tắc kiểm chứng được (BR-007, BR-014, BR-033). Trả 201 Created kèm matchId và phân rã từng mục."
+    )
+    @ApiResponses({
+            @ApiResponse(
+                    responseCode = "201",
+                    description = "201 Created — matchId và phân rã từng mục",
+                    content = @Content(mediaType = MediaType.APPLICATION_JSON_VALUE, schema = @Schema(implementation = CreateJdMatchResponse.class))
+            ),
+            @ApiResponse(
+                    responseCode = "400",
+                    description = "Thiếu hoặc sai Idempotency-Key / JSON không hợp lệ",
+                    content = @Content(mediaType = MediaType.APPLICATION_PROBLEM_JSON_VALUE, schema = @Schema(implementation = ProblemResponse.class))
+            ),
+            @ApiResponse(
+                    responseCode = "401",
+                    description = "Cần xác thực lại",
+                    content = @Content(mediaType = MediaType.APPLICATION_PROBLEM_JSON_VALUE, schema = @Schema(implementation = ProblemResponse.class))
+            ),
+            @ApiResponse(
+                    responseCode = "403",
+                    description = "Tài khoản chưa xác minh hoặc thiếu quyền sử dụng nội dung (BR-006/BR-018)",
+                    content = @Content(mediaType = MediaType.APPLICATION_PROBLEM_JSON_VALUE, schema = @Schema(implementation = ProblemResponse.class))
+            ),
+            @ApiResponse(
+                    responseCode = "404",
+                    description = "Không tìm thấy JD, phiên bản hồ sơ, mục tiêu hoặc ID dòng yêu cầu trong phạm vi chủ sở hữu (BR-004)",
+                    content = @Content(mediaType = MediaType.APPLICATION_PROBLEM_JSON_VALUE, schema = @Schema(implementation = ProblemResponse.class))
+            ),
+            @ApiResponse(
+                    responseCode = "409",
+                    description = "Xung đột Idempotency-Key với nội dung khác",
+                    content = @Content(mediaType = MediaType.APPLICATION_PROBLEM_JSON_VALUE, schema = @Schema(implementation = ProblemResponse.class))
+            ),
+            @ApiResponse(
+                    responseCode = "422",
+                    description = "JD chưa duyệt (bản nháp), payload yêu cầu sai lệch/chỉnh sửa so với bản đã duyệt, trường thừa hoặc dữ liệu không hợp lệ",
+                    content = @Content(mediaType = MediaType.APPLICATION_PROBLEM_JSON_VALUE, schema = @Schema(implementation = ProblemResponse.class))
+            )
+    })
+    public ResponseEntity<CreateJdMatchResponse> createJdMatch(
+            @Parameter(description = "ID phiên bản JD đã duyệt (jdVersionId)", required = true)
+            @PathVariable("id") UUID jdVersionId,
+            @Parameter(description = "Khóa chống trùng lặp 16–128 ký tự (bắt buộc)", required = true)
+            @RequestHeader(name = "Idempotency-Key", required = false) String idempotencyKey,
+            @RequestBody CreateJdMatchRequest request
+    ) {
+        UUID ownerId = requireAuthenticatedOwnerId();
+        CreateJdMatchResponse response = jobDescriptionUseCase.createJdMatch(
+                ownerId,
+                jdVersionId,
+                request,
+                idempotencyKey
+        );
+        return ResponseEntity.status(HttpStatus.CREATED).body(response);
+    }
+
     private UUID requireAuthenticatedOwnerId() {
         return currentAccountProvider.getCurrentAccountId()
                 .orElseThrow(() -> new ApiException(
