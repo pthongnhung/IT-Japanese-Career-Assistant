@@ -552,6 +552,107 @@ const jaBundle = {
         '開発用プレビュー：照合はメモリ内で動的に計算され、外部通信やブラウザ保存は行いません。',
     },
   },
+  cvBuilder: {
+    pageTitle: '履歴書・CV作成と管理',
+    pageSubtitle:
+      '確認済みデータのみからCVを作成し、応募先ごとに独立コピーできます。',
+    demoBadge: '開発用プレビュー・メモリ内デモデータ（外部通信なし）',
+    listTitle: (n) => `作成済みCV一覧 (${n})`,
+    searchPlaceholder: 'CV名で検索...',
+    searchAriaLabel: 'CV名で検索',
+    emptyListTitle: '作成済みのCVはまだありません',
+    emptyListDetail:
+      '対応言語に合うテンプレートを選び、確認済みのプロフィール根拠から最初のCVを作成してください。',
+    emptySearchDetail: '検索条件に一致するCVは見つかりませんでした。',
+    copyButton: '別の求人用にコピー',
+    copyShortButton: 'コピー',
+    viewPreviewButton: '表示する',
+    selectedBadge: '表示中',
+    copiedBadge: '独立コピー',
+    generalCvBadge: '汎用CV',
+    jdLinkedBadge: 'JD紐づけ',
+    versionBadge: (rev) => `v${rev}`,
+    formTitleCreate: '新しいCVを作成',
+    formTitleCopy: '独立した新しいCVとしてコピー',
+    copyingNotice: (name) =>
+      `「${name}」からコピーを作成中です。新しいCV IDが発行され、元のCVは一切変更されません。`,
+    cancelCopyButton: 'コピーを解除',
+    nameLabel: 'CV名（1〜100文字）',
+    namePlaceholder: '例：履歴書 — 東京バックエンド案件',
+    nameCounter: (current, max) => `${current}/${max}文字`,
+    profileLabel: '参照するプロフィール版',
+    templateLabel: 'テンプレート選択',
+    templateLangBoth: 'VI / JA',
+    templateLangJaOnly: 'JAのみ',
+    templateLangViOnly: 'VIのみ',
+    templateDeprecatedTag: '提供終了',
+    showLegacyToggle: '提供終了テンプレートを表示（409確認用）',
+    taskLangLabel: '作成言語',
+    taskLangVi: 'Tiếng Việt',
+    taskLangJa: '日本語',
+    jdLabel: '紐づけJD（任意）',
+    jdNoneOption: 'JDを紐づけない（汎用CV）',
+    evidenceSummary: (confirmed, unconfirmed, pendingCerts) =>
+      `確認済み${confirmed}件・未確認${unconfirmed}件と結果待ち資格${pendingCerts}件を除外`,
+    evidenceZeroWarning:
+      'このプロフィール版には確認済みデータがないためCVを作成できません（BR-007）。',
+    submitCreateButton: 'CVを作成する',
+    submitCopyButton: '独立コピーを作成する',
+    submittingButton: '作成中...',
+    retryButton: '同一キーで再送信',
+    applyReplacementButton: (code) => `推奨テンプレートへ切替 (${code})`,
+    previewTitle: '確認済みCVプレビュー',
+    previewLiveBadge: 'ライブプレビュー',
+    previewSavedBadge: '保存済みスナップショット',
+    previewSourceMeta: (profileRev, count) =>
+      `プロフィール v${profileRev} から自動構成・確認済み根拠 ${count}件`,
+    previewSkillsHeading: '確認済みスキル',
+    previewProjectsHeading: '学習・個人プロジェクト',
+    previewProjectsSeparationTag: '実務経験とは明確に分離',
+    previewProjectRoleMeta: (role, size) => `担当：${role}・${size}名体制`,
+    previewWorkHeading: '実務経験',
+    previewWorkEmpty:
+      '確認済みの実務経験はありません（学習プロジェクトを実務経験へ自動変換しません）。',
+    previewCertsHeading: '取得済み資格',
+    previewCertAchievedTag: '取得済み',
+    previewCertEmpty: '取得済みの資格はまだありません。',
+    previewExcludedNote: (unconfirmed, pendingCerts) =>
+      `根拠ルール（BR-007）：未確認項目${unconfirmed}件および結果待ち・受験予定の資格${pendingCerts}件を自動除外しています。`,
+    previewJdHeading: '紐づけJD要件コンテキスト',
+    previewNoSkills: '確認済みスキルはありません。',
+    previewNoProjects: '確認済みプロジェクトはありません。',
+    successCreated: (name) => `独立したCV「${name}」を作成しました。`,
+    successCopied: (name) =>
+      `独立コピー「${name}」を作成しました。元のCVは変更されていません。`,
+    errors: {
+      nameInvalid: 'CV名は1〜100文字で入力してください（空白のみ不可）。',
+      languageUnsupportedTitle: '選択した言語はテンプレート非対応です (422)',
+      languageUnsupportedDetail:
+        '選択中のテンプレートは日本語（JA）専用などのため、この作成言語では保存できません。言語を変更するか対応テンプレートを選んでください。',
+      templateDeprecatedTitle: '選択したテンプレートは提供終了です (409)',
+      templateDeprecatedDetail:
+        '提供終了テンプレートのため作成できません。現在の選択は自動変更されません。下のボタンから推奨テンプレートへ手動で切り替えてください。',
+      noConfirmedFactsTitle: '確認済みプロフィール根拠がありません (422)',
+      noConfirmedFactsDetail:
+        'BR-007により確認済みデータのみCVへ反映できます。少なくとも1件のスキル・プロジェクト・実務経験・取得済み資格を確認してください。',
+      idempotencyConflictTitle: '重複防止キーの競合 (409)',
+      idempotencyConflictDetail:
+        '同一のIdempotency-Keyで異なる内容が送信されました。入力内容を確認してください。',
+      unauthorizedTitle: '認証が必要です (401)',
+      unauthorizedDetail:
+        '本番CVの保存には確認済みアカウントのログインセッションが必要です（T029で有効化）。',
+      forbiddenTitle: 'アカウント確認が必要です (403)',
+      forbiddenDetail: 'CV作成前にアカウント確認を完了してください。',
+      notFoundTitle: '対象が見つからないかAPIが無効です (404)',
+      notFoundDetail:
+        '対象リソースにアクセスできないか、T029前の既定設定でCV APIが無効化されています。',
+      networkTitle: '通信エラーが発生しました',
+      networkDetail:
+        '入力内容は保持されています。再送信を押すと同一の重複防止キーで再送します。',
+      genericTitle: 'CVを作成できませんでした',
+      genericDetail: '予期しないエラーが発生しました。入力内容を確認して再度お試しください。',
+    },
+  },
 };
 
 export default jaBundle;

@@ -15,7 +15,7 @@ Tài liệu quy chuẩn thiết kế chính thức của dự án **IT Japanese 
 | **Design System ID** | `14990303654192124401` (`assets/14990303654192124401`) |
 | **Tên Design System** | `IJCA Pine Teal & Warm Stone Minimalist Design System` |
 
-### Màn hình đã duyệt & lịch sử tham chiếu trên Stitch (T003B – T009)
+### Màn hình đã duyệt & lịch sử tham chiếu trên Stitch (T003B – T010)
 
 | Task | Tên màn hình | Screen ID | Thiết bị | Ngôn ngữ | Trạng thái |
 |---|---|---|---|---|---|
@@ -35,6 +35,8 @@ Tài liệu quy chuẩn thiết kế chính thức của dự án **IT Japanese 
 | **T008 (Mobile)** | `T008-JD-Review-Mobile-JA` | `127e5125ada0411a9793e0374b36ae09` | Mobile (`390 × 844px`, xuất `780 × 2576px`) | Tiếng Nhật (`ja`) | ✅ **Đã duyệt & Triển khai (T008)** |
 | **T009 (Desktop)** | `T009-JD-Match-Desktop-VI` | `73c1cff8010b40828c844279171e0c61` | Desktop (`1366 × 650px`, xuất `2560 × 2114px`) | Tiếng Việt (`vi`) | ✅ **Đã thiết kế & Triển khai (T009)** |
 | **T009 (Mobile)** | `T009-JD-Match-Mobile-JA` | `a48f946d44494c81ab2e45b166466e76` | Mobile (`390 × 844px`, xuất `780 × 2984px`) | Tiếng Nhật (`ja`) | ✅ **Đã thiết kế & Triển khai (T009)** |
+| **T010 (Desktop)** | `T010-CV-Builder-Desktop-VI` | `2cb95800192b4851a151ad782dbe7367` | Desktop (`1366 × 650px`, xuất `2560 × 2294px`) | Tiếng Việt (`vi`) | ✅ **Đã thiết kế & Triển khai (T010)** |
+| **T010 (Mobile)** | `T010-CV-Builder-Mobile-JA` | `0d220bfde8364943b5003b558bd17a1e` | Mobile (`390 × 844px`, xuất `780 × 3258px`) | Tiếng Nhật (`ja`) | ✅ **Đã thiết kế & Triển khai (T010)** |
 | T003B (Tham khảo PA A) | `T003-Option-A-Minimalist-Technical` | `e21aec7003804f4397ca121fe000f667` | Desktop (`1440px`) | Tiếng Việt (`vi`) | Tham khảo (gốc trước khi tối ưu 1 màn hình) |
 | T003B (Tham khảo PA B) | `T003-Option-B-Visual-Connection-Flow` | `07c8c15976c44805ab7beb642d2686f7` | Desktop (`1440px`) | Tiếng Việt (`vi`) | Tham khảo |
 

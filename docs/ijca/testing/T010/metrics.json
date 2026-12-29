@@ -1,0 +1,45 @@
+{
+  "task": "T010",
+  "branch": "feature/T010-cv-builder",
+  "baseCommit": "c068f8c3f29f577326cc3892feecf02f0df5106d",
+  "stitch": {
+    "projectId": "7417728964813785770",
+    "designSystemId": "14990303654192124401",
+    "desktopViScreenId": "2cb95800192b4851a151ad782dbe7367",
+    "mobileJaScreenId": "0d220bfde8364943b5003b558bd17a1e"
+  },
+  "automatedTests": {
+    "backendTotal": 100,
+    "backendPassed": 100,
+    "backendArchUnit": 7,
+    "backendT010Total": 14,
+    "playwrightT010": 6,
+    "playwrightProdPreview": 8,
+    "playwrightRegressionsT003BToT009": 129,
+    "grandTotal": 243,
+    "grandPassed": 243,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "buildCheck": {
+    "frontendProdBuild": "PASS",
+    "excludedFromTestCount": true
+  },
+  "issuesResolved": [
+    "T010-L01",
+    "T010-L02",
+    "T010-L03",
+    "T010-L04",
+    "T010-L05",
+    "T010-L06",
+    "T010-L07",
+    "T010-L08"
+  ],
+  "localDbProtection": {
+    "database": "ijca_db",
+    "tables": 11,
+    "flywayVersions": ["1", "2", "3"],
+    "tempPreviewPort8082Open": false
+  }
+}

@@ -555,6 +555,107 @@ const viBundle = {
         'Chế độ xem thử DEV: đối chiếu tính động hoàn toàn trong bộ nhớ, không gửi dữ liệu ra mạng và không ghi vào trình duyệt.',
     },
   },
+  cvBuilder: {
+    pageTitle: 'Tạo và quản lý CV',
+    pageSubtitle:
+      'Lắp ráp CV từ dữ kiện đã xác nhận và sao chép độc lập theo từng vị trí ứng tuyển.',
+    demoBadge: 'Chế độ xem thử DEV · Dữ liệu giả trong bộ nhớ (không gửi ra mạng)',
+    listTitle: (n) => `Danh sách CV của tôi (${n})`,
+    searchPlaceholder: 'Tìm kiếm CV theo tên...',
+    searchAriaLabel: 'Tìm kiếm CV theo tên',
+    emptyListTitle: 'Chưa có CV nào được tạo',
+    emptyListDetail:
+      'Chọn mẫu CV phù hợp ngôn ngữ và tạo CV đầu tiên từ các dữ kiện đã xác nhận trong hồ sơ của bạn.',
+    emptySearchDetail: 'Không tìm thấy CV nào khớp với từ khóa đang tìm.',
+    copyButton: 'Sao chép cho vị trí khác',
+    copyShortButton: 'Sao chép',
+    viewPreviewButton: 'Xem bản này',
+    selectedBadge: 'Đang xem',
+    copiedBadge: 'Bản sao độc lập',
+    generalCvBadge: 'CV chung',
+    jdLinkedBadge: 'Gắn JD',
+    versionBadge: (rev) => `v${rev}`,
+    formTitleCreate: 'Tạo CV mới',
+    formTitleCopy: 'Sao chép thành CV độc lập mới',
+    copyingNotice: (name) =>
+      `Đang sao chép từ "${name}". Bản sao sẽ có mã CV độc lập và không làm thay đổi CV gốc.`,
+    cancelCopyButton: 'Hủy sao chép',
+    nameLabel: 'Tên CV (1–100 ký tự)',
+    namePlaceholder: 'Ví dụ: CV Java Backend — Công ty A',
+    nameCounter: (current, max) => `${current}/${max} ký tự`,
+    profileLabel: 'Phiên bản hồ sơ nguồn',
+    templateLabel: 'Mẫu CV hỗ trợ ngôn ngữ',
+    templateLangBoth: 'VI / JA',
+    templateLangJaOnly: 'Chỉ JA',
+    templateLangViOnly: 'Chỉ VI',
+    templateDeprecatedTag: 'Ngừng phát hành',
+    showLegacyToggle: 'Hiển thị mẫu cũ đã ngừng phát hành (kiểm thử 409)',
+    taskLangLabel: 'Ngôn ngữ nội dung CV',
+    taskLangVi: 'Tiếng Việt',
+    taskLangJa: '日本語',
+    jdLabel: 'Gắn JD mục tiêu (tùy chọn)',
+    jdNoneOption: 'Không gắn JD (CV chung)',
+    evidenceSummary: (confirmed, unconfirmed, pendingCerts) =>
+      `${confirmed} dữ kiện đã xác nhận · loại trừ ${unconfirmed} mục chưa xác nhận và ${pendingCerts} chứng chỉ chờ kết quả`,
+    evidenceZeroWarning:
+      'Phiên bản hồ sơ này chưa có dữ kiện nào đã xác nhận nên chưa thể tạo CV (BR-007).',
+    submitCreateButton: 'Tạo CV mới',
+    submitCopyButton: 'Tạo bản sao CV độc lập',
+    submittingButton: 'Đang tạo CV...',
+    retryButton: 'Thử gửi lại (cùng khóa chống trùng)',
+    applyReplacementButton: (code) => `Chuyển sang mẫu thay thế đề xuất (${code})`,
+    previewTitle: 'Xem trước CV đã lắp ráp',
+    previewLiveBadge: 'Xem trước trực tiếp',
+    previewSavedBadge: 'Ảnh chụp đã lưu',
+    previewSourceMeta: (profileRev, count) =>
+      `Lắp ráp từ hồ sơ v${profileRev} · ${count} dữ kiện đã xác nhận`,
+    previewSkillsHeading: 'Kỹ năng đã xác nhận',
+    previewProjectsHeading: 'Dự án học tập & cá nhân',
+    previewProjectsSeparationTag: 'Tách riêng khỏi kinh nghiệm đi làm',
+    previewProjectRoleMeta: (role, size) => `Vai trò: ${role} · Nhóm ${size} người`,
+    previewWorkHeading: 'Kinh nghiệm làm việc chính thức',
+    previewWorkEmpty:
+      'Chưa có kinh nghiệm đi làm đã xác nhận (hệ thống không tự chuyển dự án học tập thành kinh nghiệm).',
+    previewCertsHeading: 'Chứng chỉ đã đạt',
+    previewCertAchievedTag: 'Đã đạt',
+    previewCertEmpty: 'Chưa có chứng chỉ trạng thái Đã đạt.',
+    previewExcludedNote: (unconfirmed, pendingCerts) =>
+      `Quy tắc bằng chứng (BR-007): đã ẩn ${unconfirmed} mục chưa xác nhận và ${pendingCerts} chứng chỉ đang chờ kết quả / dự kiến.`,
+    previewJdHeading: 'Ngữ cảnh JD gắn kèm',
+    previewNoSkills: 'Chưa có kỹ năng đã xác nhận.',
+    previewNoProjects: 'Chưa có dự án đã xác nhận.',
+    successCreated: (name) => `Đã tạo CV độc lập "${name}".`,
+    successCopied: (name) =>
+      `Đã tạo bản sao độc lập "${name}" — CV gốc được giữ nguyên không đổi.`,
+    errors: {
+      nameInvalid: 'Tên CV bắt buộc từ 1 đến 100 ký tự và không chỉ chứa khoảng trắng.',
+      languageUnsupportedTitle: 'Mẫu CV không hỗ trợ ngôn ngữ đã chọn (422)',
+      languageUnsupportedDetail:
+        'Mẫu bạn chọn chỉ hỗ trợ tiếng Nhật (JA) hoặc không khớp ngôn ngữ nội dung. Hệ thống không lưu CV sai ngôn ngữ — hãy chọn ngôn ngữ phù hợp hoặc đổi sang mẫu hỗ trợ song ngữ.',
+      templateDeprecatedTitle: 'Mẫu CV đã ngừng phát hành (409)',
+      templateDeprecatedDetail:
+        'Mẫu này đã ngừng phát hành nên không thể tạo CV mới. Hệ thống giữ nguyên lựa chọn hiện tại và không tự ý đổi mẫu — bạn có thể bấm nút bên dưới để áp dụng mẫu thay thế đề xuất.',
+      noConfirmedFactsTitle: 'Hồ sơ chưa có dữ kiện đã xác nhận (422)',
+      noConfirmedFactsDetail:
+        'Theo BR-007, CV chỉ được lắp ráp từ dữ kiện có nguồn đã được xác nhận. Hãy xác nhận ít nhất một kỹ năng, dự án, kinh nghiệm hoặc chứng chỉ đã đạt.',
+      idempotencyConflictTitle: 'Xung đột khóa chống gửi trùng (409)',
+      idempotencyConflictDetail:
+        'Yêu cầu mang cùng khóa Idempotency-Key nhưng khác nội dung. Hãy kiểm tra lại thông tin trước khi gửi lại.',
+      unauthorizedTitle: 'Cần đăng nhập tài khoản đã xác minh (401)',
+      unauthorizedDetail:
+        'Chức năng tạo và lưu CV thật yêu cầu phiên đăng nhập hợp lệ (sẽ kích hoạt đầy đủ sau T029).',
+      forbiddenTitle: 'Tài khoản chưa đủ điều kiện hoặc chưa xác minh (403)',
+      forbiddenDetail: 'Hãy xác minh tài khoản trước khi tạo và quản lý CV.',
+      notFoundTitle: 'Không tìm thấy tài nguyên hoặc API chưa bật (404)',
+      notFoundDetail:
+        'Tài nguyên không thuộc phạm vi tài khoản của bạn hoặc API CV đang tắt theo cấu hình mặc định trước T029.',
+      networkTitle: 'Mất kết nối mạng khi gửi yêu cầu tạo CV',
+      networkDetail:
+        'Bản nháp CV của bạn vẫn được giữ nguyên. Bấm Thử gửi lại để dùng lại cùng khóa chống gửi trùng.',
+      genericTitle: 'Không thể tạo CV',
+      genericDetail: 'Đã xảy ra lỗi không mong muốn. Vui lòng kiểm tra dữ liệu và thử lại.',
+    },
+  },
 };
 
 export default viBundle;

@@ -83,6 +83,9 @@ app:
     job-descriptions:
       # Tắt mặc định cho đến khi T029 hoàn thiện lớp xác thực JWT (API-025 POST /api/v1/job-descriptions & API-015 GET /api/v1/jobs/{id}).
       enabled: false
+    cvs:
+      # Tắt mặc định cho đến khi T029 hoàn thiện lớp xác thực JWT (API-019 POST /api/v1/cvs, AUX-009 GET /api/v1/cvs & AUX-026 GET /api/v1/catalog).
+      enabled: false
   seed:
     demo:
       # Mặc định TẮT ở cấu hình chung (production an toàn tuyệt đối).

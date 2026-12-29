@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import ApiResponseAccordion from './components/ApiResponseAccordion.jsx';
 import CareerTargetPage from './components/CareerTargetPage.jsx';
+import CvBuilderPage from './components/CvBuilderPage.jsx';
 import Header from './components/Header.jsx';
 import JobDescriptionPage from './components/JobDescriptionPage.jsx';
 import ProfilePage from './components/ProfilePage.jsx';
@@ -385,6 +386,10 @@ function isJobDescriptionsRoute(pathname) {
   return pathname === '/job-descriptions' || pathname === '/job-descriptions/';
 }
 
+function isCvsRoute(pathname) {
+  return pathname === '/cvs' || pathname === '/cvs/';
+}
+
 export default function App() {
   const [locationState, setLocationState] = useState(() => ({
     pathname: typeof window !== 'undefined' ? window.location.pathname : '/',
@@ -444,6 +449,10 @@ export default function App() {
         }
       />
     );
+  }
+
+  if (isCvsRoute(locationState.pathname)) {
+    return <CvBuilderPage isDemoPreview={isDemoPreview} />;
   }
 
   return <SystemCheckPage />;
