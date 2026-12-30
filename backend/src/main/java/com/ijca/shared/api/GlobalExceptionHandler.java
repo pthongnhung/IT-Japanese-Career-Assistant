@@ -9,8 +9,10 @@ import org.springframework.http.converter.HttpMessageNotReadableException;
 import org.springframework.orm.ObjectOptimisticLockingFailureException;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.MissingRequestHeaderException;
+import org.springframework.web.bind.MissingServletRequestParameterException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
+import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
 
 /**
  * Bộ xử lý ngoại lệ tập trung trả về chuẩn application/problem+json (SRS Chương 16).
@@ -91,6 +93,35 @@ public class GlobalExceptionHandler {
                 false
         );
         return ResponseEntity.status(HttpStatus.PRECONDITION_FAILED)
+                .contentType(PROBLEM_JSON)
+                .body(body);
+    }
+
+    @ExceptionHandler(MissingServletRequestParameterException.class)
+    public ResponseEntity<ProblemResponse> handleMissingParam(MissingServletRequestParameterException ex) {
+        ProblemResponse body = new ProblemResponse(
+                "MISSING_REQUIRED_PARAMETER",
+                "request.parameter.missing",
+                newTraceId(),
+                List.of(ex.getParameterName()),
+                false
+        );
+        return ResponseEntity.status(HttpStatus.BAD_REQUEST)
+                .contentType(PROBLEM_JSON)
+                .body(body);
+    }
+
+    @ExceptionHandler(MethodArgumentTypeMismatchException.class)
+    public ResponseEntity<ProblemResponse> handleTypeMismatch(MethodArgumentTypeMismatchException ex) {
+        String field = ex.getName() != null ? ex.getName() : "parameter";
+        ProblemResponse body = new ProblemResponse(
+                "INVALID_PARAMETER",
+                "request.parameter.invalid",
+                newTraceId(),
+                List.of(field),
+                false
+        );
+        return ResponseEntity.status(HttpStatus.BAD_REQUEST)
                 .contentType(PROBLEM_JSON)
                 .body(body);
     }

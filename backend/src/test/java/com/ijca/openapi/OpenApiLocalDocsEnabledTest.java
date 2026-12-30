@@ -40,11 +40,27 @@ class OpenApiLocalDocsEnabledTest extends PostgresContainerSupport {
     }
 
     @Test
-    void businessV1GroupShouldContainNoFakeEndpointsYet() throws Exception {
+    void businessV1GroupShouldExposeOnlyImplementedS1EndpointsAndNoDisabledOnes() throws Exception {
         mockMvc.perform(get("/v3/api-docs/02-business-api-v1"))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.openapi").value("3.1.0"))
-                .andExpect(jsonPath("$.paths").isEmpty());
+                .andExpect(jsonPath("$.paths['/api/v1/accounts'].post").exists())
+                .andExpect(jsonPath("$.paths['/api/v1/verifications'].post").exists())
+                .andExpect(jsonPath("$.paths['/api/v1/verifications/resend'].post").exists())
+                .andExpect(jsonPath("$.paths['/api/v1/sessions'].post").exists())
+                .andExpect(jsonPath("$.paths['/api/v1/sessions'].get").exists())
+                .andExpect(jsonPath("$.paths['/api/v1/sessions/refresh'].post").exists())
+                .andExpect(jsonPath("$.paths['/api/v1/sessions/{id}'].delete").exists())
+                .andExpect(jsonPath("$.paths['/api/v1/password-resets'].post").exists())
+                .andExpect(jsonPath("$.paths['/api/v1/password-resets/confirm'].post").exists())
+                .andExpect(jsonPath("$.paths['/api/v1/me/grants'].get").exists())
+                .andExpect(jsonPath("$.paths['/api/v1/me/grants/{id}'].put").exists())
+                .andExpect(jsonPath("$.paths['/api/v1/me/grants/{id}'].delete").exists())
+                .andExpect(jsonPath("$.paths['/api/v1/me/preferences']").doesNotExist())
+                .andExpect(jsonPath("$.paths['/api/v1/me/target']").doesNotExist())
+                .andExpect(jsonPath("$.paths['/api/v1/me/profile']").doesNotExist())
+                .andExpect(jsonPath("$.paths['/api/v1/job-descriptions']").doesNotExist())
+                .andExpect(jsonPath("$.paths['/api/v1/cvs']").doesNotExist());
     }
 
     @Test

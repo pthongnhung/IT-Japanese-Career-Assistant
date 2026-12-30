@@ -32,6 +32,16 @@
             <artifactId>spring-boot-starter-web</artifactId>
         </dependency>
 
+        <!-- Spring Security & JOSE/JWT (S1: T027–T033, FR-AUTH-001..007) -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-security</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework.security</groupId>
+            <artifactId>spring-security-oauth2-jose</artifactId>
+        </dependency>
+
         <!-- Database access (Spring Data JPA + Hibernate + HikariCP + JdbcTemplate) -->
         <dependency>
             <groupId>org.springframework.boot</groupId>

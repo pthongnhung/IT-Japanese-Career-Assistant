@@ -37,6 +37,9 @@ Tài liệu quy chuẩn thiết kế chính thức của dự án **IT Japanese 
 | **T009 (Mobile)** | `T009-JD-Match-Mobile-JA` | `a48f946d44494c81ab2e45b166466e76` | Mobile (`390 × 844px`, xuất `780 × 2984px`) | Tiếng Nhật (`ja`) | ✅ **Đã thiết kế & Triển khai (T009)** |
 | **T010 (Desktop)** | `T010-CV-Builder-Desktop-VI` | `2cb95800192b4851a151ad782dbe7367` | Desktop (`1366 × 650px`, xuất `2560 × 2294px`) | Tiếng Việt (`vi`) | ✅ **Đã thiết kế & Triển khai (T010)** |
 | **T010 (Mobile)** | `T010-CV-Builder-Mobile-JA` | `0d220bfde8364943b5003b558bd17a1e` | Mobile (`390 × 844px`, xuất `780 × 3258px`) | Tiếng Nhật (`ja`) | ✅ **Đã thiết kế & Triển khai (T010)** |
+| **S01 (Desktop Auth)** | `S01-Auth-Desktop-VI` | `ef75e7245ae14a789ac3ecdfc6326ef5` | Desktop (`1366 × 650px`, xuất `2560 × 2048px`) | Tiếng Việt (`vi`) | ✅ **Đã thiết kế & Triển khai (Sprint S1)** |
+| **S01 (Desktop Sessions & Consent)** | `S01-Sessions-Consent-Desktop-VI` | `f4d68581203544ce9ba2bd333639f4d7` | Desktop (`1366 × 650px`, xuất `2560 × 2130px`) | Tiếng Việt (`vi`) | ✅ **Đã thiết kế & Triển khai (Sprint S1)** |
+| **S01 (Mobile Auth & Consent)** | `S01-Auth-Consent-Mobile-JA` | `98acffcbc1de4b5d9f08ecafd7469f8a` | Mobile (`390 × 844px`, xuất `780 × 1896px`) | Tiếng Nhật (`ja`) | ✅ **Đã thiết kế & Triển khai (Sprint S1)** |
 | T003B (Tham khảo PA A) | `T003-Option-A-Minimalist-Technical` | `e21aec7003804f4397ca121fe000f667` | Desktop (`1440px`) | Tiếng Việt (`vi`) | Tham khảo (gốc trước khi tối ưu 1 màn hình) |
 | T003B (Tham khảo PA B) | `T003-Option-B-Visual-Connection-Flow` | `07c8c15976c44805ab7beb642d2686f7` | Desktop (`1440px`) | Tiếng Việt (`vi`) | Tham khảo |
 

@@ -41,6 +41,7 @@ public class CorsConfig implements WebMvcConfigurer {
                 .allowedOrigins(origins)
                 .allowedMethods("GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS")
                 .allowedHeaders("*")
-                .exposedHeaders("ETag");
+                .exposedHeaders("ETag", "X-CSRF-Token")
+                .allowCredentials(true);
     }
 }

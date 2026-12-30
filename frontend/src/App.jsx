@@ -1,10 +1,6 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react';
 import ApiResponseAccordion from './components/ApiResponseAccordion.jsx';
-import CareerTargetPage from './components/CareerTargetPage.jsx';
-import CvBuilderPage from './components/CvBuilderPage.jsx';
 import Header from './components/Header.jsx';
-import JobDescriptionPage from './components/JobDescriptionPage.jsx';
-import ProfilePage from './components/ProfilePage.jsx';
 import {
   AlertTriangleIcon,
   BrowserIcon,
@@ -19,9 +15,27 @@ import {
 } from './components/Icons.jsx';
 import PreferencesDialog from './components/PreferencesDialog.jsx';
 import StatusBadge from './components/StatusBadge.jsx';
+import { AuthProvider } from './context/AuthContext.jsx';
 import { usePreferences } from './hooks/usePreferences.js';
 import { formatCheckedTimestamp } from './i18n/translations.js';
 import { API_BASE_URL, checkSystemConnectivity } from './services/systemApi.js';
+
+const CareerTargetPage = lazy(() => import('./components/CareerTargetPage.jsx'));
+const ProfilePage = lazy(() => import('./components/ProfilePage.jsx'));
+const JobDescriptionPage = lazy(() => import('./components/JobDescriptionPage.jsx'));
+const CvBuilderPage = lazy(() => import('./components/CvBuilderPage.jsx'));
+const AuthPage = lazy(() => import('./components/auth/AuthPage.jsx'));
+const SessionsPage = lazy(() => import('./components/auth/SessionsPage.jsx'));
+const DataConsentPage = lazy(() => import('./components/auth/DataConsentPage.jsx'));
+
+function RouteLoadingFallback() {
+  return (
+    <div className="flex min-h-screen items-center justify-center bg-[#F2F3EF] text-sm text-[#526763]">
+      <SpinnerIcon className="mr-2 h-4 w-4 animate-spin text-[#285C57]" />
+      <span>IJCA</span>
+    </div>
+  );
+}
 
 function OverallStatusBar({ state, message, timestampText, timeZone, t }) {
   const styles = {
@@ -212,7 +226,6 @@ function SystemCheckPage() {
       />
 
       <main className="mx-auto max-w-[1120px] space-y-4 px-4 py-5 sm:space-y-5 sm:px-6 sm:py-6">
-        {/* Thông báo lỗi tải gói ngôn ngữ từ Header (TC-020) */}
         {languageError && (
           <div
             role="alert"
@@ -248,7 +261,6 @@ function SystemCheckPage() {
           </div>
         )}
 
-        {/* Title & Primary Action Row */}
         <section className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <h1 className="text-2xl font-semibold tracking-tight text-[#203432] sm:text-[26px]">
@@ -272,7 +284,6 @@ function SystemCheckPage() {
           </button>
         </section>
 
-        {/* Compact Overall Status Strip */}
         <OverallStatusBar
           state={overallState}
           message={t.overall[overallState]}
@@ -281,7 +292,6 @@ function SystemCheckPage() {
           t={t}
         />
 
-        {/* Explicit Error Guidance (only when Backend or Database has an issue) */}
         {!loading && (overallState === 'error' || overallState === 'degraded') && (
           <div
             role="alert"
@@ -297,7 +307,6 @@ function SystemCheckPage() {
           </div>
         )}
 
-        {/* Unified Connection Status Panel (3 compact rows) */}
         <section className="overflow-hidden rounded-xl border border-[#DCE3DF] bg-[#FAFBF8]">
           <div className="border-b border-[#DCE3DF] px-4 py-3 sm:px-5 sm:py-3.5">
             <h2 className="text-base font-semibold text-[#203432] sm:text-[18px]">
@@ -333,7 +342,6 @@ function SystemCheckPage() {
           </div>
         </section>
 
-        {/* Collapsible API Response Accordion (Collapsed by default) */}
         <ApiResponseAccordion
           systemCheck={systemCheck}
           actuatorHealth={actuatorHealth}
@@ -341,7 +349,6 @@ function SystemCheckPage() {
         />
       </main>
 
-      {/* Toast thông báo lưu tùy chọn thành công */}
       {toast && (
         <div
           role="status"
@@ -364,7 +371,6 @@ function SystemCheckPage() {
         </div>
       )}
 
-      {/* Hộp thoại Cài đặt Ngôn ngữ & Múi giờ (Desktop Modal / Mobile Bottom Sheet) */}
       <PreferencesDialog
         isOpen={isSettingsOpen}
         onClose={() => setIsSettingsOpen(false)}
@@ -374,23 +380,12 @@ function SystemCheckPage() {
   );
 }
 
-function isCareerTargetRoute(pathname) {
-  return pathname === '/onboarding/target' || pathname === '/onboarding/target/';
+function normalizePath(pathname) {
+  if (!pathname || pathname === '/') return '/';
+  return pathname.endsWith('/') ? pathname.slice(0, -1) : pathname;
 }
 
-function isProfileRoute(pathname) {
-  return pathname === '/profile' || pathname === '/profile/';
-}
-
-function isJobDescriptionsRoute(pathname) {
-  return pathname === '/job-descriptions' || pathname === '/job-descriptions/';
-}
-
-function isCvsRoute(pathname) {
-  return pathname === '/cvs' || pathname === '/cvs/';
-}
-
-export default function App() {
+function AppRouter() {
   const [locationState, setLocationState] = useState(() => ({
     pathname: typeof window !== 'undefined' ? window.location.pathname : '/',
     search: typeof window !== 'undefined' ? window.location.search : '',
@@ -416,44 +411,106 @@ export default function App() {
     setLocationState({ pathname: nextPath, search: nextSearch });
   }, []);
 
-  // Chế độ xem thử CHỈ hoạt động trong Vite DEV khi bật tường minh ?demo=1 (tắt hoàn toàn ở production build)
   const isDemoPreview =
     import.meta.env.DEV && new URLSearchParams(locationState.search).get('demo') === '1';
 
-  if (isCareerTargetRoute(locationState.pathname)) {
+  const path = normalizePath(locationState.pathname);
+
+  if (path === '/login') {
     return (
-      <CareerTargetPage
-        isDemoPreview={isDemoPreview}
-        onSkipToManualProfile={null}
-      />
+      <Suspense fallback={<RouteLoadingFallback />}>
+        <AuthPage initialMode="login" onNavigate={navigateTo} />
+      </Suspense>
     );
   }
-
-  if (isProfileRoute(locationState.pathname)) {
+  if (path === '/register') {
     return (
-      <ProfilePage
-        isDemoPreview={isDemoPreview}
-        onNavigateToTarget={() =>
-          navigateTo('/onboarding/target', isDemoPreview ? '?demo=1' : '')
-        }
-      />
+      <Suspense fallback={<RouteLoadingFallback />}>
+        <AuthPage initialMode="register" onNavigate={navigateTo} />
+      </Suspense>
     );
   }
-
-  if (isJobDescriptionsRoute(locationState.pathname)) {
+  if (path === '/verify-email') {
     return (
-      <JobDescriptionPage
-        isDemoPreview={isDemoPreview}
-        onNavigateToTarget={() =>
-          navigateTo('/onboarding/target', isDemoPreview ? '?demo=1' : '')
-        }
-      />
+      <Suspense fallback={<RouteLoadingFallback />}>
+        <AuthPage initialMode="verify" onNavigate={navigateTo} />
+      </Suspense>
     );
   }
-
-  if (isCvsRoute(locationState.pathname)) {
-    return <CvBuilderPage isDemoPreview={isDemoPreview} />;
+  if (path === '/forgot-password') {
+    return (
+      <Suspense fallback={<RouteLoadingFallback />}>
+        <AuthPage initialMode="forgot" onNavigate={navigateTo} />
+      </Suspense>
+    );
+  }
+  if (path === '/reset-password') {
+    return (
+      <Suspense fallback={<RouteLoadingFallback />}>
+        <AuthPage initialMode="reset" onNavigate={navigateTo} />
+      </Suspense>
+    );
+  }
+  if (path === '/settings/sessions') {
+    return (
+      <Suspense fallback={<RouteLoadingFallback />}>
+        <SessionsPage onNavigate={navigateTo} />
+      </Suspense>
+    );
+  }
+  if (path === '/settings/privacy') {
+    return (
+      <Suspense fallback={<RouteLoadingFallback />}>
+        <DataConsentPage onNavigate={navigateTo} />
+      </Suspense>
+    );
+  }
+  if (path === '/onboarding/target') {
+    return (
+      <Suspense fallback={<RouteLoadingFallback />}>
+        <CareerTargetPage isDemoPreview={isDemoPreview} onSkipToManualProfile={null} />
+      </Suspense>
+    );
+  }
+  if (path === '/profile') {
+    return (
+      <Suspense fallback={<RouteLoadingFallback />}>
+        <ProfilePage
+          isDemoPreview={isDemoPreview}
+          onNavigateToTarget={() =>
+            navigateTo('/onboarding/target', isDemoPreview ? '?demo=1' : '')
+          }
+        />
+      </Suspense>
+    );
+  }
+  if (path === '/job-descriptions') {
+    return (
+      <Suspense fallback={<RouteLoadingFallback />}>
+        <JobDescriptionPage
+          isDemoPreview={isDemoPreview}
+          onNavigateToTarget={() =>
+            navigateTo('/onboarding/target', isDemoPreview ? '?demo=1' : '')
+          }
+        />
+      </Suspense>
+    );
+  }
+  if (path === '/cvs') {
+    return (
+      <Suspense fallback={<RouteLoadingFallback />}>
+        <CvBuilderPage isDemoPreview={isDemoPreview} />
+      </Suspense>
+    );
   }
 
   return <SystemCheckPage />;
+}
+
+export default function App() {
+  return (
+    <AuthProvider>
+      <AppRouter />
+    </AuthProvider>
+  );
 }

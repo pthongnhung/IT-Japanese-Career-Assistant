@@ -19,7 +19,19 @@ Mọi lỗi phát sinh trong quá trình phát triển từ T010 trở đi đư�
 
 ---
 
-## Mẫu ghi mới cho Sprint S1+
+## Giai đoạn Sprint S1 (`feature/S01-auth-consent` — Đã đóng 5/5)
+
+| Mã | Mức độ | Tệp | Trước khi sửa | Nguyên nhân đã xác minh | Sau khi sửa & Bằng chứng kiểm lại |
+|---|---|---|---|---|---|
+| `S01-L01` | `LOW` | `AuthController.java` | Lỗi biên dịch dòng 148 (`HeadersBuilder<?>` không ép được sang `BodyBuilder`) | `ResponseEntity.noContent()` trả về `HeadersBuilder<?>`. | Đổi kiểu biến sang `ResponseEntity.HeadersBuilder<?>`; biên dịch `203` file sạch + `7/7` ArchUnit PASS. |
+| `S01-L02` | `MEDIUM` | `CandidateNoSeedTest.java` | CI S0 trên Linux (`Run 52484565545`) FAIL `expected: 0 but was: 3` (`account`) | `CandidateNoSeedTest` dùng chung static container `PostgresContainerSupport`; trên Linux JUnit chạy `ProfileApiIntegrationTest` trước để lại 3 dòng `account`. | Cấp riêng `@Container PostgreSQLContainer("postgres:16-alpine")` (`ijca_test_noseed`) để kiểm Flyway V1–V7 từ DB thực sự rỗng, giữ nguyên 100% assertion + thêm kiểm bảng `auth_session`, `data_grant`. `113/113` PASS. |
+| `S01-L03` | `LOW` | `AuthAndSessionApiIntegrationTest.java` | `tc007AndTc008` FAIL `No value at JSON path $.code` trên `Origin: https://evil.example.invalid` | `CorsFilter` của Spring Security chặn sớm origin lạ bằng `403` plain-text trước khi vào controller. | Giữ kiểm `403` cho origin lạ bị CORS chặn và bổ sung ca thiếu header `Origin` kiểm `403 INVALID_ORIGIN` chuẩn `application/problem+json`. `8/8` PASS. |
+| `S01-L04` | `LOW` | `S1CrossModuleJwtIntegrationTest.java` | FAIL `404` ở `GET /me/preferences` và `422` ở `PUT /me/target` & `POST /job-descriptions` | Tài khoản mới chưa khởi tạo `preference` (`PUT If-None-Match: *`), và payload mẫu test lệch tên trường OpenAPI T005/T007 (`roleCode`/`level`/`japaneseLevel`/`goal`, `text`/`taskLang`/`feedbackLang`). | Chỉnh đúng hợp đồng OpenAPI T004/T005/T007 trong test; xác minh JWT thật + `FR-DATA-001` (`403` -> `202` -> `403`). `1/1` PASS. |
+| `S01-L05` | `LOW` | `OpenApiLocalDocsEnabledTest.java` | `businessV1GroupShouldContainNoFakeEndpointsYet` FAIL (`$.paths` không còn rỗng) | Test từ T003A kỳ vọng chưa có endpoint `/api/v1/**`; S1 đã triển khai thật 12 endpoint AUTH/DATA. | Cập nhật kiểm chính xác 12 endpoint S1 đã bật có mặt trong `02-business-api-v1` và 5 nhóm flag đang tắt (`preferences`, `target`, `profile`, `job-descriptions`, `cvs`) không xuất hiện. `3/3` PASS. |
+
+---
+
+## Mẫu ghi mới cho Sprint S2+
 
 ```markdown
 | `S01-L01` | `LOW` | `File.java` | Lỗi trước khi sửa | Nguyên nhân | Cách sửa + lệnh kiểm lại PASS |
